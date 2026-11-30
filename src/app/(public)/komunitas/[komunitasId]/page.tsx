@@ -1,6 +1,7 @@
 import HeroSection from "@/features/komunitas/sections/hero";
-import { DATA_KOMUNITAS } from "@/features/komunitas/data/komunitasData";
+import { komunitas_list } from "@/features/komunitas/data/komunitas";
 import { notFound } from "next/navigation";
+import Jersey from "@/features/komunitas/sections/jersey";
 import Dokumentasi from "@/features/komunitas/sections/dokumentasi";
 
 interface KomunitasDetailPageProps {
@@ -14,8 +15,9 @@ export default async function KomunitasDetailPage({
 }: KomunitasDetailPageProps) {
   const { komunitasId } = await params;
   const decodedId = decodeURIComponent(komunitasId).toLowerCase();
-  const data = DATA_KOMUNITAS[decodedId];
-
+  const data = komunitas_list.find(
+    (komunitas) => komunitas.slug === decodedId
+  );
   if (!data) {
     notFound();
   }
@@ -23,12 +25,12 @@ export default async function KomunitasDetailPage({
   return (
     <main>
       <HeroSection
-        namaKomunitas={data.nama}
-        deskripsi={data.deskripsi}
-        fotoBanner={data.fotoBanner}
+        namaKomunitas={data.name}
+        deskripsi={data.desc}
+        fotoBanner={data.header}
         iconKomunitas={data.icon}
-        titleFontSize={data.titleFontSize || "96px"}
       />
+      <Jersey items={data.jersey} />
       <Dokumentasi komunitasId={decodedId} />
     </main>
   );
