@@ -1,6 +1,7 @@
 import HeroSection from "@/features/komunitas/sections/hero";
 import { get_komunitas } from "@/features/komunitas/data/komunitas";
 import { notFound } from "next/navigation";
+import Pencapaian from "@/features/komunitas/sections/pencapaian";
 import Dokumentasi from "@/features/komunitas/sections/dokumentasi";
 import JoinCTA from "@/features/komunitas/sections/joinCTA";
 
@@ -30,6 +31,7 @@ export default async function KomunitasDetailPage({
         iconKomunitas={data.icon}
         titleFontSize={data.slug === "arak-arakan" ? "86px" : "96px"}
       />
+      <Pencapaian komunitasId={data.slug} />
       <Dokumentasi komunitasId={data.slug} />
       <JoinCTA komunitasId={data.slug}/>
     </main>
