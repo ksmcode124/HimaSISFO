@@ -20,6 +20,11 @@ export async function GET(_: Request, { params }: RouteParams) {
 
     const proker = await prisma.proker.findUnique({
       where: { id_proker: id },
+      include: {
+        detail_anggota: {
+          select: { id_kabinet: true },
+        },
+      },
     });
 
     if (!proker) {
@@ -29,7 +34,10 @@ export async function GET(_: Request, { params }: RouteParams) {
       );
     }
 
-    return NextResponse.json(proker);
+    return NextResponse.json({
+      ...proker,
+      id_kabinet: proker.detail_anggota.id_kabinet,
+    });
   } catch (error: unknown) {
     if (isZodError(error)) {
       return NextResponse.json({ errors: error.flatten() }, { status: 400 });
@@ -53,6 +61,35 @@ export async function PATCH(req: Request, { params }: RouteParams) {
 
     const body = await req.json();
     const data = updateProkerSchema.parse(body);
+
+    const current = await prisma.proker.findUnique({
+      where: { id_proker: id },
+      select: { id_departemen: true },
+    });
+
+    if (!current) {
+      return NextResponse.json(
+        { message: "Proker tidak ditemukan" },
+        { status: 404 },
+      );
+    }
+
+    if (data.id_detail_anggota !== undefined) {
+      const owner = await prisma.detail_anggota.findFirst({
+        where: {
+          id_detail_anggota: data.id_detail_anggota,
+          id_departemen: current.id_departemen,
+        },
+        select: { id_detail_anggota: true },
+      });
+
+      if (!owner) {
+        return NextResponse.json(
+          { message: "Penanggung jawab harus anggota departemen proker" },
+          { status: 400 },
+        );
+      }
+    }
 
     const proker = await prisma.proker.update({
       where: { id_proker: id },

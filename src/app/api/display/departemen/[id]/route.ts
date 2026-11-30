@@ -1,19 +1,11 @@
-// Codingan bagus tapi bagus
-
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { Prisma } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import { DepartemenResponse } from '@/lib/types/interface';
 
-// ngambil tipe data sama relasinya
 type DepartemenWithRelations = Prisma.departemenGetPayload<{
   include: {
-    detailAnggota: {
-      include: {
-        anggota: true;
-        jabatan: true;
-      };
-    };
+    detailAnggota: { include: { anggota: true } };
     proker: true;
   };
 }>;
@@ -33,10 +25,9 @@ export async function GET(
         detailAnggota: {
           include: {
             anggota: true,
-            jabatan: true,
           },
           orderBy: [
-            { jabatan: { nama_jabatan: 'asc' } },
+            { nama_jabatan: 'asc' },
             { anggota: { nama_anggota: 'asc' } },
           ],
         },
@@ -51,7 +42,7 @@ export async function GET(
       );
     }
 
-    // mapping response 
+    // mapping response
     const response: DepartemenResponse = {
       departemen: {
         nama_departemen: departemen.nama_departemen,
@@ -66,9 +57,9 @@ export async function GET(
         deskripsi_proker: p.deskripsi,
       })),
       anggota: departemen.detailAnggota.map((d) => ({
-        id: d.id_detail,
+        id: d.id_detail_anggota,
         nama_anggota: d.anggota.nama_anggota,
-        jabatan: d.jabatan.nama_jabatan,
+        jabatan: d.nama_jabatan,
         foto_anggota: d.foto_anggota,
       })),
     };

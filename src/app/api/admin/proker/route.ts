@@ -12,8 +12,30 @@ export async function POST(req: Request) {
     const body = await req.json();
     const data = createProkerSchema.parse(body);
 
+    const owner = await prisma.detail_anggota.findFirst({
+      where: {
+        id_detail_anggota: data.id_detail_anggota,
+        id_departemen: data.id_departemen,
+        id_kabinet: data.id_kabinet,
+      },
+      select: { id_detail_anggota: true },
+    });
+
+    if (!owner) {
+      return NextResponse.json(
+        { message: "Penanggung jawab harus anggota departemen dan kabinet yang dipilih" },
+        { status: 400 },
+      );
+    }
+
     const proker = await prisma.proker.create({
-      data,
+      data: {
+        id_departemen: data.id_departemen,
+        id_detail_anggota: data.id_detail_anggota,
+        nama_proker: data.nama_proker,
+        deskripsi: data.deskripsi,
+        foto_proker: data.foto_proker,
+      },
     });
 
     return NextResponse.json(proker, { status: 201 });
@@ -48,11 +70,16 @@ export async function GET() {
     const proker = await prisma.proker.findMany({
       include: {
         departemen: true,
-        kabinet: true,
+        detail_anggota: {
+          select: { id_kabinet: true },
+        },
       },
     });
 
-    return NextResponse.json(proker);
+    return NextResponse.json(proker.map((item) => ({
+      ...item,
+      id_kabinet: item.detail_anggota.id_kabinet,
+    })));
   } catch (error: unknown) {
     console.error("GET Proker Error:", error);
     return NextResponse.json(

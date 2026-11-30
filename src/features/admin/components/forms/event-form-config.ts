@@ -18,6 +18,14 @@ export const eventFormFields: FormField[] = [
     side: 'right',
   },
   {
+    name: 'kategori',
+    label: 'Kategori Event',
+    type: 'text',
+    placeholder: 'Masukkan kategori event',
+    required: true,
+    side: 'left',
+  },
+  {
     name: 'tanggal_mulai',
     label: 'Tanggal Mulai',
     type: 'date', // bisa juga pakai datetime-local jika mau jam

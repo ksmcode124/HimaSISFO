@@ -35,8 +35,7 @@ export interface AdminAnggotaRow{
   id: number,
   nama_anggota: string,
   kabinet: string,
-  // id_kabinet: number,
-  id_jabatan: number
+  nama_jabatan: string
 }
 
 export interface AdminKomunitasRow {
@@ -75,17 +74,18 @@ export interface AdminAnggotaDetail{
   nama_anggota: string,
   kabinet: string,
   departemen: string,
-  // id_kabinet: number,
-  id_jabatan: number
+  nama_jabatan: string
 }
 
 export interface AdminEventDetail {
   id: number;
+  id_kabinet: number;
   judul: string;
-  deskripsi: string;
+  deskripsi: string | null;
   tanggal_mulai: string; // bisa juga Date kalau mau langsung parsing
   tanggal_berakhir: string; // bisa juga Date
-  gambar_event: string;
+  gambar_event: string | null;
+  kategori: string;
 }
 
 export interface AdminProkerRow {
@@ -99,6 +99,7 @@ export interface AdminProkerDetail {
   id: number,
   id_kabinet: number,
   id_departemen: number,
+  id_detail_anggota: number,
   nama_proker: string,
   deskripsi: string,
   foto_proker: string
@@ -168,14 +169,13 @@ export interface DepartemenKabinet {
 }
 
 export interface DetailAnggota {
-  id_detail: number;
+  id_detail_anggota: number;
   id_anggota: number;
-  id_jabatan: number;
+  nama_jabatan: string;
   id_kabinet: number;
   id_departemen: number;
   foto_anggota: string | null;
   anggota: Anggota;
-  jabatan: Jabatan;
   departemen: Departemen;
 }
 
@@ -191,9 +191,9 @@ export interface AnggotaResponse {
 }
 
 export interface DetailAnggotaRes {
-  id_detail: number;
+  id_detail_anggota: number;
   id_anggota: number;
-  id_jabatan: number;
+  nama_jabatan: string;
   id_kabinet: number;
   id_departemen: number;
   foto_anggota: string | null;
@@ -206,34 +206,25 @@ export interface AnggotaResponse2 {
 }
 
 export interface DetailAnggotaRes2 {
-  id_detail?: number;
+  id_detail_anggota?: number;
   id_anggota?: number;
-  id_jabatan?: number;
+  nama_jabatan?: string;
   id_kabinet?: number;
   id_departemen?: number;
   foto_anggota?: string | null;
   kabinet?: DepartemenKabinet,
   departemen?: Departemen,
-  jabatan?: {
-    id_jabatan?: number,
-    nama_jabatan?: string,
-  }
-}
-
-export interface Jabatan {
-  id_jabatan: number;
-  nama_jabatan: string;
 }
 
 export interface Event {
   id_event: number;
   id_kabinet: number;
   judul: string;
-  deskripsi: string;
+  deskripsi: string | null;
   tanggal_mulai: string; // ISO 8601 date string
   tanggal_berakhir: string; // ISO 8601 date string
-  gambar_event: string;
-  kategori: string | null;
+  gambar_event: string | null;
+  kategori: string;
 }
 
 export interface ProgramKerja {
@@ -247,11 +238,13 @@ export interface ProgramKerja {
 
 export interface EventResponseAdmin {
   id_event: number;
+  id_kabinet: number;
   judul: string;
-  deskripsi: string;
+  deskripsi: string | null;
   tanggal_mulai: string; // bisa juga Date kalau mau langsung parsing
   tanggal_berakhir: string; // bisa juga Date
-  gambar_event: string;
+  gambar_event: string | null;
+  kategori: string;
   kabinet: EventKabinet;
 }
 

@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { Episode } from "@/lib/types/interface"; // pastiin ini sama antara response dan interfacemya
-
-const prisma = new PrismaClient();
 
 export async function GET(req: Request) {
   const showId = "4ne6bsylYJdVmMrfG3mLCG";
@@ -51,23 +49,24 @@ export async function GET(req: Request) {
     }));
 
     // Get events from DB (limit 3)
-    const events = await prisma.event.findMany({
+    const events = await prisma.agenda.findMany({
       take: 3,
       orderBy: { tanggal_mulai: "desc" },
     });
 
     const mappedEvents = events.map((ev) => ({
-      id: ev.id_event,
+      id: ev.id_agenda,
       title: ev.judul,
       start: ev.tanggal_mulai.toISOString(),
       end: ev.tanggal_berakhir.toISOString(),
-      img: ev.gambar_event ?? null,
+      img: ev.gambar_agenda ?? null,
       description: ev.deskripsi ?? null,
       type: ev.kategori ?? null,
     }));
 
     return NextResponse.json({ episodes, events: mappedEvents });
   } catch (err) {
+    console.error("GET /api/display/home error:", err);
     return NextResponse.json({ error: "Failed to fetch" }, { status: 500 });
   }
 }

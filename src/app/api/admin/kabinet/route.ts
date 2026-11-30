@@ -9,10 +9,11 @@ export async function POST(req: Request) {
 
     // Validasi request
     const data = createKabinetSchema.parse(body)
+    const { deskripsi, ...kabinetData } = data
 
     // Simpan ke database
     const kabinet = await prisma.kabinet.create({
-      data,
+      data: { ...kabinetData, tentang_kabinet: deskripsi },
     })
 
     return NextResponse.json(kabinet, { status: 201 })
@@ -41,21 +42,45 @@ export async function GET() {
   try {
     const data = await prisma.kabinet.findMany({
       include: {
-        elemen_logo: true,
-        departemen: true,
+        elemen_kabinet: true,
+        departemen: { include: { proker: true } },
         detailAnggota: {
           include: {
             anggota: true,
-            jabatan: true,
             departemen: true,
           },
         },
-        event: true,
-        proker: true,
+        agenda: true,
       },
     })
 
-    return NextResponse.json(data)
+    return NextResponse.json(data.map((kabinet) => ({
+      ...kabinet,
+      deskripsi: kabinet.tentang_kabinet,
+      elemen_logo: kabinet.elemen_kabinet.map((item) => ({
+        id_elemen_logo: item.id_elemen_kabinet,
+        id_kabinet: item.id_kabinet,
+        nama_elemen: item.nama_elemen,
+        deskripsi_elemen: item.deskripsi,
+        gambar_elemen: item.gambar_logo,
+      })),
+      event: kabinet.agenda.map((item) => ({
+        id_event: item.id_agenda,
+        id_kabinet: item.id_kabinet,
+        judul: item.judul,
+        deskripsi: item.deskripsi,
+        tanggal_mulai: item.tanggal_mulai,
+        tanggal_berakhir: item.tanggal_berakhir,
+        gambar_event: item.gambar_agenda,
+        kategori: item.kategori,
+      })),
+      proker: kabinet.departemen.flatMap((department) =>
+        department.proker.map((item) => ({
+          ...item,
+          id_kabinet: kabinet.id_kabinet,
+        }))
+      ),
+    })))
   } catch (error: unknown) {
     if (isPrismaError(error)) {
       return NextResponse.json(
