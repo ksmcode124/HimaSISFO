@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
+import { useEffect, useMemo, useState } from 'react'
 import { HeaderSection } from '@/features/admin/components/headerSection'
 import { AdminTable } from '@/features/admin/components/adminTable'
 import { FormModal } from '@/features/admin/components/formModal'
+import type { FormField, SelectOption } from '@/features/admin/components/formModal'
 import { DetailModal } from '@/features/admin/components/detailModal'
 import { ConfirmationModal } from '@/features/admin/components/confirmationModal'
 import { useAdminModal } from '@/features/admin/hooks/useAdminModal'
@@ -28,6 +30,49 @@ export default function ProkerPage() {
 
   const modal = useAdminModal()
   const confirm = useConfirm()
+  const [ownerOptions, setOwnerOptions] = useState<SelectOption[]>([])
+  const [ownerLoadError, setOwnerLoadError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+
+    api.get<Array<{
+      id_detail_anggota: number
+      id_kabinet: number
+      id_departemen: number
+      nama_jabatan: string
+      anggota: { nama_anggota: string }
+    }>>('/api/admin/anggota_detail')
+      .then(({ data: details }) => {
+        if (active) {
+          setOwnerOptions(details
+            .filter((detail) => detail.id_kabinet === id_kabinet && detail.id_departemen === id_departemen)
+            .map((detail) => ({
+              value: String(detail.id_detail_anggota),
+              label: `${detail.anggota.nama_anggota} - ${detail.nama_jabatan}`,
+            })))
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Gagal memuat penanggung jawab proker:', error)
+        if (active) setOwnerLoadError('Daftar anggota departemen gagal dimuat.')
+      })
+
+    return () => {
+      active = false
+    }
+  }, [id_kabinet, id_departemen])
+
+  const ownerField = useMemo<FormField>(() => ({
+    name: 'id_detail_anggota',
+    label: 'PENANGGUNG JAWAB',
+    type: 'select',
+    side: 'left',
+    required: true,
+    options: ownerOptions,
+  }), [ownerOptions])
+  const createFields = useMemo(() => [...createProkerFields, ownerField], [ownerField])
+  const editFields = useMemo(() => [...updateProkerFields, ownerField], [ownerField])
 
   // Gunakan useAdminEntity supaya CRUD lebih konsisten
   const {
@@ -64,6 +109,7 @@ export default function ProkerPage() {
       id: r.id_proker,
       id_kabinet: r.id_kabinet,
       id_departemen: r.id_departemen,
+      id_detail_anggota: r.id_detail_anggota,
       nama_proker: r.nama_proker,
       deskripsi: r.deskripsi ?? '',
       foto_proker: r.foto_proker ?? ''
@@ -89,6 +135,9 @@ export default function ProkerPage() {
         title="Proker"
         handleAddRequest={() => modal.open('create')}
       />
+      {ownerLoadError && (
+        <p role="alert" className="mb-3 text-sm text-red-600">{ownerLoadError}</p>
+      )}
 
       <AdminTable
         data={data}
@@ -106,7 +155,7 @@ export default function ProkerPage() {
         open={modal.isCreate}
         onOpenChange={(v) => !v && modal.close()}
         title="Buat Program Kerja"
-        fields={createProkerFields}
+        fields={createFields}
         schema={createProkerSchema}
         initialData={{ id_kabinet, id_departemen }}
         submitLabel="Buat Proker"
@@ -123,7 +172,7 @@ export default function ProkerPage() {
         open={modal.isEdit}
         onOpenChange={(v) => !v && modal.close()}
         title="Edit Proker"
-        fields={updateProkerFields}
+        fields={editFields}
         schema={updateProkerSchema}
         initialData={detail ?? {}}
         submitLabel="Update"

@@ -22,8 +22,8 @@ export async function GET(_: Request, { params }: Params) {
       )
     }
 
-    const elemen = await prisma.elemen_logo.findUnique({
-      where: { id_elemen_logo: elemenLogoId },
+    const elemen = await prisma.elemen_kabinet.findUnique({
+      where: { id_elemen_kabinet: elemenLogoId },
       include: {
         kabinet: true,
       },
@@ -36,7 +36,14 @@ export async function GET(_: Request, { params }: Params) {
       )
     }
 
-    return NextResponse.json(elemen)
+    return NextResponse.json({
+      id_elemen_logo: elemen.id_elemen_kabinet,
+      id_kabinet: elemen.id_kabinet,
+      nama_elemen: elemen.nama_elemen,
+      deskripsi_elemen: elemen.deskripsi,
+      gambar_elemen: elemen.gambar_logo,
+      kabinet: elemen.kabinet,
+    })
   } catch (error: unknown) {
     if (isZodError(error)) {
       return NextResponse.json({ errors: error.flatten() }, { status: 400 });
@@ -66,12 +73,22 @@ export async function PATCH(req: Request, { params }: Params) {
     const body = await req.json()
     const data = updateElemenLogoSchema.parse(body)
 
-    const elemen = await prisma.elemen_logo.update({
-      where: { id_elemen_logo: elemenLogoId },
-      data,
+    const elemen = await prisma.elemen_kabinet.update({
+      where: { id_elemen_kabinet: elemenLogoId },
+      data: {
+        ...(data.nama_elemen !== undefined ? { nama_elemen: data.nama_elemen } : {}),
+        ...(data.deskripsi_elemen !== undefined ? { deskripsi: data.deskripsi_elemen } : {}),
+        ...(data.gambar_elemen !== undefined ? { gambar_logo: data.gambar_elemen } : {}),
+      },
     })
 
-    return NextResponse.json(elemen)
+    return NextResponse.json({
+      id_elemen_logo: elemen.id_elemen_kabinet,
+      id_kabinet: elemen.id_kabinet,
+      nama_elemen: elemen.nama_elemen,
+      deskripsi_elemen: elemen.deskripsi,
+      gambar_elemen: elemen.gambar_logo,
+    })
   } catch (error: unknown) {
     if (isZodError(error)) {
       return NextResponse.json({ errors: error.flatten() }, { status: 400 });
@@ -107,8 +124,8 @@ export async function DELETE(_: Request, { params }: Params) {
       )
     }
 
-    await prisma.elemen_logo.delete({
-      where: { id_elemen_logo: elemenLogoId },
+    await prisma.elemen_kabinet.delete({
+      where: { id_elemen_kabinet: elemenLogoId },
     })
 
     return NextResponse.json({ message: "Elemen logo berhasil dihapus" })

@@ -14,7 +14,6 @@ type DepartemenIntiWithRelations = Prisma.departemenGetPayload<{
     detailAnggota: {
       include: {
         anggota: true;
-        jabatan: true;
       };
     };
   };
@@ -57,7 +56,7 @@ export async function GET(
     // ========================================
     const kabinet = await prisma.kabinet.findUnique({
       where: { id_kabinet: kabinetId },
-      include: { elemen_logo: true },
+      include: { elemen_kabinet: true },
     });
 
     if (!kabinet) {
@@ -94,10 +93,9 @@ export async function GET(
         detailAnggota: {
           include: {
             anggota: true,
-            jabatan: true,
           },
           orderBy: [
-            { jabatan: { nama_jabatan: "asc" } },
+            { nama_jabatan: "asc" },
             { anggota: { nama_anggota: "asc" } },
           ],
         },
@@ -119,22 +117,22 @@ export async function GET(
         visi: kabinet.visi,
         misi: kabinet.misi,
         foto_kabinet: kabinet.foto_kabinet,
-        deskripsi: kabinet.deskripsi,
+        deskripsi: kabinet.tentang_kabinet,
         logo: kabinet.gambar_logo,
-        elemen_logo: kabinet.elemen_logo.map((el) => ({
-          id: el.id_elemen_logo,
+        elemen_logo: kabinet.elemen_kabinet.map((el) => ({
+          id: el.id_elemen_kabinet,
           nama_elemen: el.nama_elemen,
-          gambar_elemen: el.gambar_elemen,
-          deskripsi_elemen: el.deskripsi_elemen,
+          gambar_elemen: el.gambar_logo,
+          deskripsi_elemen: el.deskripsi,
         })),
         departemenInti: {
           id: departemenInti.id_departemen,
           nama_departemen: departemenInti.nama_departemen,
           logo_departemen: departemenInti.logo_departemen,
           anggota: departemenInti.detailAnggota.map((d) => ({
-            id: d.id_detail,
+            id: d.id_detail_anggota,
             nama_anggota: d.anggota.nama_anggota,
-            jabatan: d.jabatan.nama_jabatan,
+            jabatan: d.nama_jabatan,
             foto_anggota: d.foto_anggota,
           })),
         },

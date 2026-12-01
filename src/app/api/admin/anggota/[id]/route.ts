@@ -21,7 +21,6 @@ export async function GET(_req: Request, { params }: RouteParams) {
           include: {
             kabinet: true,
             departemen: true,
-            jabatan: true,
           },
         },
       },
@@ -58,8 +57,8 @@ export async function PATCH(req: Request, { params }: RouteParams) {
       });
     }
 
-    // Update foto_anggota & id_jabatan di detail_anggota (jika ada)
-    if (data.foto_anggota || data.id_jabatan || data.id_departemen) {
+    // Update foto_anggota & nama_jabatan di detail_anggota (jika ada)
+    if (data.foto_anggota || data.nama_jabatan || data.id_departemen) {
       // Cari detail_anggota berdasarkan id_anggota + id_kabinet + id_departemen
       if (!data.id_kabinet || !data.id_departemen) {
         return NextResponse.json(
@@ -68,9 +67,12 @@ export async function PATCH(req: Request, { params }: RouteParams) {
         );
       }
 
-      const detailUpdate: any = {};
-      
-      if (data.id_jabatan) detailUpdate.id_jabatan = data.id_jabatan;
+      const detailUpdate: {
+        nama_jabatan?: string;
+        foto_anggota?: string | null;
+      } = {};
+
+      if (data.nama_jabatan) detailUpdate.nama_jabatan = data.nama_jabatan;
       if (data.foto_anggota) {
         // Handle upload result
         let fotoUrl = data.foto_anggota;
@@ -98,7 +100,6 @@ export async function PATCH(req: Request, { params }: RouteParams) {
           include: {
             kabinet: true,
             departemen: true,
-            jabatan: true,
           },
         },
       },

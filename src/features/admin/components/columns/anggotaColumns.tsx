@@ -17,7 +17,7 @@ export function anggotaColumns({
     { accessorKey: 'id', header: 'ID' },
     { accessorKey: 'nama_anggota', header: 'Nama Anggota' },
     { accessorKey: 'kabinet', header: 'Kabinet' },
-    { accessorKey: 'id_jabatan', header: 'ID Jabatan' },
+    { accessorKey: 'nama_jabatan', header: 'Jabatan' },
     {
       id: 'actions',
       header: 'Aksi',

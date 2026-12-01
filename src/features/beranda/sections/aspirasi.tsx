@@ -26,6 +26,8 @@ export default function Aspirasi() {
   const [aspirasi, setAspirasi] = useState("");
   const [nama, setNama] = useState("");
   const [terkirim, setTerkirim] = useState(false);
+  const [mengirim, setMengirim] = useState(false);
+  const [errorKirim, setErrorKirim] = useState("");
 
   return (
     <section
@@ -135,14 +137,50 @@ export default function Aspirasi() {
             ) : (
               /* Form aspirasi */
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
 
-                  if (!aspirasi.trim()) {
+                  const isiAspirasi = aspirasi.trim();
+                  if (!isiAspirasi || mengirim) {
                     return;
                   }
 
-                  setTerkirim(true);
+                  setMengirim(true);
+                  setErrorKirim("");
+
+                  try {
+                    const response = await fetch("/api/display/aspirasi", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        nama: nama.trim() || null,
+                        isi_aspirasi: isiAspirasi,
+                      }),
+                    });
+                    const result: unknown = await response.json();
+
+                    if (!response.ok) {
+                      const message =
+                        result &&
+                        typeof result === "object" &&
+                        "message" in result &&
+                        typeof result.message === "string"
+                          ? result.message
+                          : "Gagal mengirim aspirasi. Silakan coba lagi.";
+                      throw new Error(message);
+                    }
+
+                    setTerkirim(true);
+                  } catch (error) {
+                    console.error("Gagal mengirim aspirasi:", error);
+                    setErrorKirim(
+                      error instanceof Error
+                        ? error.message
+                        : "Gagal mengirim aspirasi. Silakan coba lagi.",
+                    );
+                  } finally {
+                    setMengirim(false);
+                  }
                 }}
                 className="flex flex-1 flex-col gap-4 md:gap-5"
               >
@@ -163,6 +201,7 @@ export default function Aspirasi() {
                     name="nama"
                     type="text"
                     value={nama}
+                    maxLength={100}
                     onChange={(e) => setNama(e.target.value)}
                     placeholder="Contoh: Rizky Pratama"
                     className="body2 h-9 w-full rounded-lg border border-[#D4DFEF] bg-white px-3 text-[#333333] outline-none placeholder:text-[#AAAAAA] focus:border-[#2675B5] md:h-10"
@@ -206,13 +245,18 @@ export default function Aspirasi() {
 
                 {/* Tombol kirim */}
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                  {errorKirim && (
+                    <p role="alert" className="text-sm text-red-600">
+                      {errorKirim}
+                    </p>
+                  )}
                   <Button
                     type="submit"
                     size="lg"
-                    disabled={!aspirasi.trim()}
+                    disabled={!aspirasi.trim() || mengirim}
                     className="relative z-10 h-[52px] w-full gap-4 rounded-xl bg-[#0A3981] px-[30px] text-white shadow-[0_10px_24px_-6px_rgba(13,71,161,0.45)] hover:bg-[#0A3981]/90 active:bg-[#082F6B] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none md:order-2 md:w-auto"
                   >
-                    Kirim Aspirasi
+                    {mengirim ? "Mengirim..." : "Kirim Aspirasi"}
                   </Button>
 
                   <p className="body4 text-[#999999] md:max-w-[220px]">

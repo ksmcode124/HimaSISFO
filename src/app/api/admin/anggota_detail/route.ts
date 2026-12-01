@@ -10,7 +10,6 @@ export async function GET() {
         anggota: true,
         kabinet: true,
         departemen: true,
-        jabatan: true,
       },
       orderBy: { id_kabinet: "desc" },
     });
@@ -34,7 +33,7 @@ export async function POST(req: Request) {
         id_anggota: data.id_anggota,
         id_kabinet: data.id_kabinet,
         id_departemen: data.id_departemen,
-        id_jabatan: data.id_jabatan,
+        nama_jabatan: data.nama_jabatan,
         foto_anggota: data.foto_anggota ?? null,
       },
     });

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "postinstall": "prisma generate",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -44,7 +45,6 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@auth/prisma-adapter": "^2.11.1",
     "@eslint/eslintrc": "^3",
     "@prisma/client": "^6.18.0",
     "@prisma/extension-accelerate": "^2.0.2",
@@ -66,7 +66,6 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "framer-motion": "^12.23.26",
     "next": "^16.1.6",
-    "next-auth": "^5.0.0-beta.30",
     "prisma": "^6.18.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

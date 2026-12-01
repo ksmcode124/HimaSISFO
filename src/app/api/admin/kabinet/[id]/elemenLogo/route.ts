@@ -19,12 +19,18 @@ export async function GET(_: Request, { params }: Params) {
     )
   }
 
-  const elemenLogo = await prisma.elemen_logo.findMany({
+  const elemenLogo = await prisma.elemen_kabinet.findMany({
     where: { id_kabinet: kabinetId },
     orderBy: {
-      id_elemen_logo: "asc",
+      id_elemen_kabinet: "asc",
     },
   })
 
-  return NextResponse.json(elemenLogo)
+  return NextResponse.json(elemenLogo.map((item) => ({
+    id_elemen_logo: item.id_elemen_kabinet,
+    id_kabinet: item.id_kabinet,
+    nama_elemen: item.nama_elemen,
+    deskripsi_elemen: item.deskripsi,
+    gambar_elemen: item.gambar_logo,
+  })))
 }

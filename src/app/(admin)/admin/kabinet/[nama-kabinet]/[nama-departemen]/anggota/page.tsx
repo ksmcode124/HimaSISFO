@@ -52,7 +52,7 @@ export default function AnggotaPage() {
             id: r.id_anggota,
             nama_anggota: r.nama_anggota,
             kabinet: nama_kabinet,
-            id_jabatan: da?.id_jabatan ?? -1
+            nama_jabatan: da?.nama_jabatan ?? ''
           })
         }),
     createSchema: createAnggotaSchema,
@@ -63,12 +63,12 @@ export default function AnggotaPage() {
     'anggota',
     modal.id,
     (r) => {
-      const da = r.detailAnggota.find((d) => d.id_departemen === id_departemen && d.id_kabinet == d.id_kabinet)
+      const da = r.detailAnggota.find((d) => d.id_departemen === id_departemen && d.id_kabinet === id_kabinet)
       return ({
         id: r.id_anggota,
         nama_anggota: r.nama_anggota,
         foto_anggota: da?.foto_anggota ?? '',
-        id_jabatan: da?.id_jabatan ?? -1,
+        nama_jabatan: da?.nama_jabatan ?? '',
         kabinet: nama_kabinet,
         departemen: nama_departemen
       })
@@ -84,8 +84,7 @@ export default function AnggotaPage() {
   }
 
   // Handle create khusus karena 2-step
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleCreateAnggota = async (data: any) => {
+  const handleCreateAnggota = async (data: z.infer<typeof createAnggotaSchema>) => {
     const ok = await confirm.confirm('save')
     if (!ok) return
     // 1. Fetch semua anggota
@@ -114,13 +113,20 @@ export default function AnggotaPage() {
     // 4. Create detail anggota
     let fotoUrl: string | undefined
 
-    if (data.foto_anggota !== undefined) {
-      if (Array.isArray(data.foto_anggota) && data.foto_anggota.length > 0) {
-        const first = data.foto_anggota[0] as any
-        fotoUrl = first?.url || first?.fileUrl || (typeof first === "string" ? first : undefined)
-      } else if (typeof data.foto_anggota === "string") {
-        fotoUrl = data.foto_anggota
+    const uploadedPhoto: unknown = data.foto_anggota
+    if (Array.isArray(uploadedPhoto) && uploadedPhoto.length > 0) {
+      const first: unknown = uploadedPhoto[0]
+      if (typeof first === "string") {
+        fotoUrl = first
+      } else if (first && typeof first === "object") {
+        if ("url" in first && typeof first.url === "string") {
+          fotoUrl = first.url
+        } else if ("fileUrl" in first && typeof first.fileUrl === "string") {
+          fotoUrl = first.fileUrl
+        }
       }
+    } else if (typeof uploadedPhoto === "string") {
+      fotoUrl = uploadedPhoto
     }
 
 
@@ -128,7 +134,7 @@ export default function AnggotaPage() {
       id_anggota,
       id_kabinet,
       id_departemen,
-      id_jabatan: data.id_jabatan ?? 8,
+      nama_jabatan: data.nama_jabatan,
       foto_anggota: fotoUrl,
     }
 
@@ -217,15 +223,15 @@ export default function AnggotaPage() {
         }}
         mapDetailToUI={(d) => {
           const detail = d.detailAnggota.find(
-            x => x.id_departemen === id_departemen
+            x => x.id_departemen === id_departemen && x.id_kabinet === id_kabinet
           ) ?? {};
 
           return {
             title: d.nama_anggota,
-            subtitle: detail?.jabatan?.nama_jabatan ?? '',
+            subtitle: detail?.nama_jabatan ?? '',
             meta: [
               { label: 'Kabinet', value: detail.kabinet?.nama_kabinet ?? '' },
-              { label: 'Jabatan', value: detail.jabatan?.nama_jabatan ?? '' },
+              { label: 'Jabatan', value: detail.nama_jabatan ?? '' },
             ],
             deskripsi: '',
             imageUrl: ''
