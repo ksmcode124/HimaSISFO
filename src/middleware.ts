@@ -26,7 +26,9 @@ export function middleware(request: NextRequest) {
   }
 
   // 3) PROTECTED ADMIN PAGES: /admin/*
-  const isAdminPage = pathname.startsWith("/admin");
+  // const isAdminPage = pathname.startsWith("/admin");
+  const isAdminPage = 
+  pathname === "/admin" || pathname.startsWith("/admin/");
   if (isAdminPage && !sessionToken) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("redirect", pathname);
