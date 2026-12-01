@@ -25,11 +25,16 @@ export const komunitas_list: komunitas[] = [
         name: 'Komunitas Futsal',
         icon: '/assets/beranda/komunitas/fa_futbol-o.svg',
         desc: 'Komunitas Futsal HIMASISFO merupakan merupakan salah satu komunitas mahasiswa yang berada di bawah naungan Departemen Minat dan Bakat HIMASISFO. Komunitas ini dibentuk sebagai ruang bagi mahasiswa Sistem Informasi yang memiliki minat dan bakat di bidang olahraga bola futsal. Komunitas ini bertujuan menyalurkan hobi secara positif, meningkatkan prestasi dan kebugaran jasmani, serta menyeimbangkan kegiatan akademik dan nonakademik. Selain itu, komunitas ini menanamkan nilai sportivitas, disiplin, kerja sama tim, dan solidaritas, serta terbuka bagi seluruh mahasiswa tanpa memandang tingkat kemampuan.',
-        achivement: [{
-            photos: '',
-            name: '',
-            date: '',
-        }],
+        achivement: [
+            {photos: '/assets/komunitas/futsal/foto/futsal1.webp',
+            name: 'Pencapaian',
+            date: '12/12/2012',},
+            {photos: '/assets/komunitas/futsal/foto/futsal1.webp',
+            name: 'Pencapaian',
+            date: '12/12/2012',},
+            {photos: '/assets/komunitas/futsal/foto/futsal1.webp',
+            name: 'Pencapaian',
+            date: '12/12/2012',}],
         jersey: ['/assets/komunitas/badminton/jersey/jerseyFutsal.webp'],
         dokumentasi: [
             '/assets/komunitas/futsal/foto/futsal1.webp',
