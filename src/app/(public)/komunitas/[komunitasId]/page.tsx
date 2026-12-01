@@ -3,7 +3,6 @@ import { komunitas_list } from "@/features/komunitas/data/komunitas";
 import { notFound } from "next/navigation";
 import Jersey from "@/features/komunitas/sections/jersey";
 import { get_komunitas } from "@/features/komunitas/data/komunitas";
-import { notFound } from "next/navigation";
 import Pencapaian from "@/features/komunitas/sections/pencapaian";
 import Dokumentasi from "@/features/komunitas/sections/dokumentasi";
 import JoinCTA from "@/features/komunitas/sections/joinCTA";
@@ -19,9 +18,11 @@ export default async function KomunitasDetailPage({
 }: KomunitasDetailPageProps) {
   const { komunitasId } = await params;
   const decodedId = decodeURIComponent(komunitasId).toLowerCase();
-  const data = komunitas_list.find(
-    (komunitas) => komunitas.slug === decodedId
-  );
+  // const data = komunitas_list.find(
+  //   (komunitas) => {
+  //     return komunitas.slug === decodedId;
+  //   }
+  // );
   const data = get_komunitas(decodedId);
 
   if (!data) {
@@ -36,11 +37,8 @@ export default async function KomunitasDetailPage({
         fotoBanner={data.header}
         iconKomunitas={data.icon}
       />
-      <Jersey items={data.jersey} />
-      <Dokumentasi komunitasId={decodedId} />
-        titleFontSize={data.slug === "arak-arakan" ? "86px" : "96px"}
-      />
       <Pencapaian komunitasId={data.slug} />
+      <Jersey items={data.jersey} />
       <Dokumentasi komunitasId={data.slug} />
       <JoinCTA komunitasId={data.slug}/>
     </main>
