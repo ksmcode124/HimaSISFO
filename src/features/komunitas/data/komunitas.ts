@@ -35,7 +35,7 @@ export const komunitas_list: komunitas[] = [
             {photos: '/assets/komunitas/futsal/foto/futsal1.webp',
             name: 'Pencapaian',
             date: '12/12/2012',}],
-        jersey: ['/assets/komunitas/badminton/jersey/jerseyFutsal.webp'],
+        jersey: ['/assets/komunitas/futsal/jersey/jerseyFutsal.webp'],
         dokumentasi: [
             '/assets/komunitas/futsal/foto/futsal1.webp',
             '/assets/komunitas/futsal/foto/header.webp',
