@@ -1,26 +1,27 @@
-// export file file yang mau diperlihatkan ke luar
-// export {default as NamaMethod/Variable} from "./path-to-file"
+// Kabinet Sections
+export { default as KabinetHeroSection } from './sections/kabinet/heroKabinet';
+export { default as ProfileKabinetSection } from './sections/kabinet/profileKabinet';
+export { default as FilosofiSection } from './sections/kabinet/filosofiLogo';
+export { default as TentangKabinetSection } from './sections/kabinet/tentangKabinet';
+export { default as IntiHimpunanSection } from './sections/kabinet/intiHimpunan';
+export { default as DepartemenListSection } from './sections/kabinet/departemenList';
 
-export { default as KabinetHeroSection } from './sections/kabinetHeroSection';
-export { default as FilosofiSection } from './sections/filosofiSection';
-export { default as IntiHimpunanSection } from './sections/intiHimpunanSection';
-export { default as DepartemenListSection } from './sections/departemenListSection';
-export { default as DepartemenHeroSection } from './sections/departemenHeroSection';
-export { default as ProkerSection } from "./sections/prokerSection";
-export { default as StaffSection } from './sections/staffSection';
-export { default as BreadcrumbSection } from './sections/breadcrumbSection';
-export { default as ComingSoonSection } from './sections/comingSoonSection';
-export { default as PhotoSlideshowMobile } from './components/photoSlideshowMobile';
-export { default as TentangCard } from './components/tentangCard';
-export { default as VisiMisiAccordion } from './components/visiMisiAccordion';
-export { default as VisiMisiMobile } from './components/visiMisiMobile';
-export { default as IntiHimpunanCard } from './components/intiHimpunanCard';
-export { default as CarouselIntiHimpunan } from './components/carouselIntiHimpunan';
-export { default as DepartemenCard } from './components/departemenCard';
-export { default as ProkerCard } from './components/prokerCard';
-export { default as CarouselProker } from './components/carouselProker';
-export { default as StaffCard } from './components/staffCard';
-export { default as LogoGeloraHarmoni } from './components/logo-kabinet/logoGeloraHarmoni';
-export { default as LogoAksayapatra } from './components/logo-kabinet/logoAksayapatra';
-export * from './components/kabinetOrnaments';
+// Departemen Sections
+export { default as DepartemenHeroSection } from './sections/departemen/heroDepartemen';
+export { default as DepartemenFilosofiSection } from './sections/departemen/filosofiLogo';
+export { default as TentangDepartemenSection } from './sections/departemen/tentangDepartemen';
+export { default as ProkerSection } from './sections/departemen/prokerList';
+export { default as StaffSection } from './sections/departemen/pengurusDepartemen';
+
+// Components & Ornaments
+export { LogoMapper } from './components/logoMapper';
+export { ThemeProvider } from './components/themeProvider';
+export { default as CarouselPeople } from './components/carouselPeople';
+export { default as PersonCard } from './components/personCard';
+export { default as ScrollTitle } from './components/scrollTitle';
+export { default as Cloud } from './components/ornaments/cloud';
+export { default as OverlayBackground } from './components/ornaments/overlayBackground';
+export { default as StainTexture } from './components/ornaments/stainTexture';
+export { default as WaveDivider } from './components/ornaments/waveDivider';
+
 export type * from './types';

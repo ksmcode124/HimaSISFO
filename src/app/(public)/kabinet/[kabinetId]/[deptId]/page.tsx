@@ -1,24 +1,25 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useDepartemenDetail } from "@/features/kabinet/hooks/useDepartemen";
+import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 import { Spinner } from "@/components/ui/spinner";
 import {
-  DepartemenHeroSection,
-  StaffSection,
-  ProkerSection,
+  ThemeProvider,
+  KabinetHeroSection,
+  ProfileKabinetSection,
+  FilosofiSection,
+  TentangKabinetSection,
+  IntiHimpunanSection,
+  DepartemenListSection,
 } from "@/features/kabinet";
 import { ShellLayer } from "@/components/layout/shellLayer";
-import { ThemeProvider } from "@/features/kabinet/components/themeProvider";
-import { KABINET_ID_MAP } from "@/features/kabinet/styles/kabinetMapping";
 import { get_kabinet_theme } from "@/lib/theme/kabinetTheme";
 
-export default function DepartemenPage() {
+export default function page() {
   const params = useParams();
-  const kabinetId = (params.kabinetId as string) || "1";
-  const deptId = params.deptId as string;
+  const kabinetId = params.kabinetId as string;
 
-  const { detailData, isLoading, isError } = useDepartemenDetail(deptId);
+  const { displayData, isLoading, isError } = useKabinetDisplay(kabinetId);
 
   if (isLoading) {
     return (
@@ -28,7 +29,7 @@ export default function DepartemenPage() {
     );
   }
 
-  if (isError || !detailData) {
+  if (isError || !displayData) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center text-center">
         <h1 className="text-md md:text-xl font-bold text-gray-800">
@@ -38,49 +39,23 @@ export default function DepartemenPage() {
     );
   }
 
-  const { info, proker, anggota } = detailData;
-
-  /**
-   * TODO: Hapus mapping manual ini jika API sudah menyediakan field 'nama_kabinet'
-   * Saat ini masih manual via KABINET_ID_MAP karena data di info.nama_kabinet belum ada.
-   */
-  const kabinetDisplayName = KABINET_ID_MAP[kabinetId] || "Gelora Harmoni";
+  const { currentKabinet, kabinetList, departemenList } = displayData;
+  const theme = get_kabinet_theme(currentKabinet.id);
 
   return (
-    <ThemeProvider theme={get_kabinet_theme(Number(kabinetId))}>
-      <ShellLayer backgroundColor={"var(--kabinet-background)"}>
-        <DepartemenHeroSection
-          nama_dept={info.nama_departemen}
-          deskripsi={info.deskripsi_departemen}
-          logo_dept={info.logo_departemen}
-          bg_image={info.foto_departemen}
-          kabinet_id={kabinetId}
-          kabinet_nama={kabinetDisplayName}
-          colorMap={{
-            pita: "var(--kabinet-gradient-pita)",
-            hoverText: "var(--kabinet-color-text)",
-            breadcrumbText: "var(--kabinet-breadcrumb-text)",
-            breadcrumbUnderline: "var(--kabinet-breadcrumb-underline)"
-          }}
+    <ThemeProvider theme={theme}>
+      <ShellLayer backgroundColor="var(--kabinet-bg)">
+        <KabinetHeroSection
+          currentKabinet={currentKabinet}
+          kabinetList={kabinetList}
         />
-        <ProkerSection
-          data={proker}
-          colorMap={{
-            pita: "var(--kabinet-gradient-pita)",
-            text: "var(--kabinet-color-text)",
-            bgOrnament: "var(--kabinet-color-ornament)",
-            ornament2: "var(--kabinet-gradient-ornament-2)",
-            ornament3: "var(--kabinet-gradient-ornament-3)"
-          }} />
-        <StaffSection
-          data={anggota}
-          colorMap={{
-            text: "var(--kabinet-color-text)",
-            ornament1: "var(--kabinet-gradient-ornament-1)",
-            ornament4: "var(--kabinet-gradient-ornament-4)",
-            ornament5: "var(--kabinet-gradient-ornament-5)",
-            ornament9: "var(--kabinet-gradient-ornament-9)"
-          }}
+        <ProfileKabinetSection data={currentKabinet} />
+        <FilosofiSection data={currentKabinet} />
+        <TentangKabinetSection data={currentKabinet} />
+        <IntiHimpunanSection data={currentKabinet.departemenInti} />
+        <DepartemenListSection
+          kabinetId={currentKabinet.id}
+          data={departemenList}
         />
       </ShellLayer>
     </ThemeProvider>

@@ -82,7 +82,7 @@ const fotoKabinet = [
 const fotoLogo = [
   {
     id: 1,
-    src: "/assets/kabinet/advaya_cita/logo.webp",
+    src: "/assets/kabinet/advayaCita/logo/logo.webp",
     alt: "Logo Kabinet Advaya Cita",
   },
 ];
@@ -104,7 +104,7 @@ export default function KabinetPage() {
                         mt-6 md:mt-10 lg:mt-14 lg:mb-15 ">
       <div className="w-full min-h-[35px] md:min-h-[50px] lg:h-[60px]">
         <h1 className="font-heading text-[28px] leading-[35px] md:text-[48px] md:leading-[60px] font-bold bg-gradient-to-r from-[#5B93C6] via-[#145A92] to-[#5B93C6] bg-clip-text text-transparent inline-block">
-        Kabinet Kami
+          Kabinet Kami
         </h1>
       </div>
 

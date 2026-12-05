@@ -48,18 +48,18 @@ export interface DepartemenListItem {
 export interface KabinetListItem {
   id_kabinet: number;
   nama_kabinet: string;
-  tahun_kerja: string;
+  tagline: string;
 }
 
 // Kabinet utama
 export interface Kabinet {
   id: number;
+  foto_kabinet: string | null;
   nama_kabinet: string;
-  tahun_kerja: string;
+  tagline: string;
+  desc: string;
   visi: string | null;
   misi: string | null;
-  foto_kabinet: string | null;
-  deskripsi: string | null;
   logo: string | null;
   elemen_logo: ElemenLogo[];
   departemenInti: DepartemenInti;
