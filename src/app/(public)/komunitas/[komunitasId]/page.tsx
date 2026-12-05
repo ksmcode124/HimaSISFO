@@ -36,6 +36,7 @@ export default async function KomunitasDetailPage({
         deskripsi={data.desc}
         fotoBanner={data.header}
         iconKomunitas={data.icon}
+        titleFontSize={data.slug === "arak-arakan" ? "86px" : "96px"}
       />
       <Pencapaian komunitasId={data.slug} />
       <Jersey items={data.jersey} />
