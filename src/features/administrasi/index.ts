@@ -47,3 +47,6 @@ export * from "./types/section"
 export * from "./types/content"
 export * from "./types/ui"
 
+// SERVICES & TEMPORARY DATA (NEW ADMINISTRASI)
+export * from "./services/administrasi"
+
