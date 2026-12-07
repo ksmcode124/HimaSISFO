@@ -13,6 +13,14 @@ interface Komunitas {
   deskripsi: string | null;
 }
 
+const komunitasIcons: Record<string, string> = {
+  Futsal: "/assets/beranda/komunitas/fa_futbol-o.svg",
+  Basket: "/assets/beranda/komunitas/fluent_sport-basketball-24-regular.svg",
+  Badminton: "/assets/beranda/komunitas/boxicons_shuttlecock.svg",
+  "Arak-Arakan":
+    "/assets/beranda/komunitas/lucide_drum.svg",
+};
+
 async function getKomunitas(): Promise<Komunitas[]> {
   const response = await axios.get("/api/display/komunitas");
   return response.data;
@@ -52,6 +60,8 @@ export default function Komunitas() {
 
         <div className="relative grid grid-cols-1 auto-rows-[243px] gap-4 md:grid-cols-2 md:gap-3">
           {data.map((item, index) => {
+            const nama = item.nama_komunitas.replace(/^Komunitas\s+/i, "");
+            const icon = komunitasIcons[nama];
             const photoKanan = index % 2 === 1;
 
             return (
@@ -84,9 +94,21 @@ export default function Komunitas() {
                     photoKanan ? "md:pl-6 md:pr-4" : "md:pl-4 md:pr-6"
                   }`}
                 >
+                <div className="flex items-center gap-2">
+                  {icon && (
+                    <Image
+                      src={icon}
+                      alt={`Icon ${nama}`}
+                      width={28}
+                      height={28}
+                      className="object-contain"
+                    />
+                  )}
+
                   <h3 className="font-heading text-xl font-bold leading-[30px] text-primary-blue-normal">
-                    {item.nama_komunitas.replace(/^Komunitas\s+/i, "")}
+                    {nama}
                   </h3>
+                </div>
 
                   <p className="body4 mt-2 line-clamp-6 shrink-0 leading-4 text-black-normal">
                     {item.deskripsi ?? ""}
