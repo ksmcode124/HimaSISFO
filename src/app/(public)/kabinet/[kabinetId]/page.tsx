@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 import { Spinner } from "@/components/ui/spinner";
 import {
+    WaveDivider,
     KabinetHeroSection,
     FilosofiSection,
     IntiHimpunanSection,
@@ -52,19 +53,20 @@ export default function Page() {
     const theme = get_kabinet_theme(currentKabinet.id);
     return (
         <ThemeProvider theme={theme}>
-            <ShellLayer backgroundColor={"var(--kabinet-bg)"} className="min-h-screen">                <KabinetHeroSection
-                currentKabinet={currentKabinet}
-                kabinetList={kabinetList}
-                colorMap={{
-                    heroBackground: "var(--kabinet-gradient-hero-background)",
-                    titleText: "var(--kabinet-gradient-name-text)",
-                    layerBackground: "var(--kabinet-gradient-layer-background)",
-                    pita: "var(--kabinet-gradient-pita)",
-                    ornament2: "var(--kabinet-gradient-ornament-2)",
-                    ornament3: "var(--kabinet-gradient-ornament-3)",
-                    ornament5: "var(--kabinet-gradient-ornament-5)",
-                }}
-            />
+            <ShellLayer backgroundColor={"var(--kabinet-bg)"} className="min-h-screen">
+                <KabinetHeroSection
+                    currentKabinet={currentKabinet}
+                    kabinetList={kabinetList}
+                    colorMap={{
+                        heroBackground: "var(--kabinet-gradient-hero-background)",
+                        titleText: "var(--kabinet-gradient-name-text)",
+                        layerBackground: "var(--kabinet-gradient-layer-background)",
+                        pita: "var(--kabinet-gradient-pita)",
+                        ornament2: "var(--kabinet-gradient-ornament-2)",
+                        ornament3: "var(--kabinet-gradient-ornament-3)",
+                        ornament5: "var(--kabinet-gradient-ornament-5)",
+                    }}
+                />
                 <FilosofiSection
                     data={currentKabinet}
                     kabinet={kabinet}
@@ -82,6 +84,7 @@ export default function Page() {
                         borderGradient: "var(--kabinet-gradient-dept-card-button)",
                     }}
                 />
+                <WaveDivider />
                 <IntiHimpunanSection
                     data={raw.kabinet.departemenInti}
                     colorMap={{
