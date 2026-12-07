@@ -1,10 +1,11 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
 interface HeroSectionProps {
   namaKomunitas: string;
   deskripsi: string;
-  fotoBanner: string;
+  fotoBanner: string | null;
   iconKomunitas?: string;
   titleFontSize?: string;
 }
@@ -54,15 +55,17 @@ export default function HeroSection({
           <span className="text-[#0F446D]">Komunitas {shortName}</span>
         </div>
 
-        <div className="relative w-full aspect-[331/230] md:aspect-[1055/734] lg:max-w-[1055px] lg:max-h-[734px] overflow-hidden rounded-xl md:rounded-2xl shadow-md">
-          <Image
-            src={fotoBanner}
-            alt={`Foto Komunitas ${shortName}`}
-            fill
-            sizes="(max-width: 768px) calc(100vw - 60px), (max-width: 1055px) 100vw, 1055px"
-            className="object-cover"
-            priority
-          />
+        <div className="relative aspect-[331/230] w-full overflow-hidden rounded-xl bg-[#B8DDF7] shadow-md md:aspect-[1055/734] md:rounded-2xl lg:max-h-[734px] lg:max-w-[1055px]">
+          {fotoBanner && (
+            <Image
+              src={fotoBanner}
+              alt={`Foto Komunitas ${shortName}`}
+              fill
+              sizes="(max-width: 768px) calc(100vw - 60px), (max-width: 1055px) 100vw, 1055px"
+              className="object-cover"
+              priority
+            />
+          )}
         </div>
 
         <div
@@ -88,7 +91,7 @@ export default function HeroSection({
           {iconKomunitas && (
             <div className="flex flex-1 items-center justify-center">
               <div
-                className="relative size-[calc((100vw-60px)*68/1055)] md:size-[46px] lg:size-[68px] shrink-0 rounded-full"
+                className="relative size-[calc((100vw-60px)*68/1055)] shrink-0 rounded-full md:size-[46px] lg:size-[68px]"
                 style={{ boxShadow: "4px 4px 19px 0px rgba(0, 0, 0, 0.3)" }}
               >
                 <Image
@@ -119,4 +122,3 @@ export default function HeroSection({
     </section>
   );
 }
-

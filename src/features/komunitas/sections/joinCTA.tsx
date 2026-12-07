@@ -1,17 +1,17 @@
 import { get_komunitas } from "../data/komunitas";
 
+
 type JoinCTAProps = {
-  komunitasId: string;
+  deskripsi: string;
+  linkGabung: string | null;
 };
 
-export default function JoinCTA({ komunitasId }: JoinCTAProps) {
-  if(komunitasId == "arak-arakan") return null;
-
-  const komunitas = get_komunitas(komunitasId);
-
-  if (!komunitas) return null;
-
-  const { desc, href } = komunitas.links;
+export default function JoinCTA({
+  deskripsi,
+  linkGabung,
+}: JoinCTAProps) {
+  // CTA tidak ditampilkan jika komunitas belum memiliki link gabung
+  if (!linkGabung) return null;
 
   return (
     <section
@@ -100,13 +100,13 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
                   lg:tracking-[0px]
                 "
               >
-                {desc}
+                {deskripsi}
               </p>
             </div>
 
             {/* Button */}
             <a
-              href={href}
+              href={linkGabung}
               target="_blank"
               rel="noopener noreferrer"
               className="

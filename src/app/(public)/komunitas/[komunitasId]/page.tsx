@@ -1,5 +1,5 @@
 import HeroSection from "@/features/komunitas/sections/hero";
-import { get_komunitas } from "@/features/komunitas/data/komunitas";
+import { getKomunitasById } from "@/features/komunitas/komunitas.service";
 import { notFound } from "next/navigation";
 import Dokumentasi from "@/features/komunitas/sections/dokumentasi";
 import JoinCTA from "@/features/komunitas/sections/joinCTA";
@@ -14,24 +14,42 @@ export default async function KomunitasDetailPage({
   params,
 }: KomunitasDetailPageProps) {
   const { komunitasId } = await params;
-  const decodedId = decodeURIComponent(komunitasId).toLowerCase();
-  const data = get_komunitas(decodedId);
+  const id = Number(komunitasId);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    notFound();
+  }
+
+  const data = await getKomunitasById(id);
 
   if (!data) {
     notFound();
   }
 
+  const shortName = data.nama_komunitas
+    .replace(/^komunitas\s+/i, "")
+    .toLowerCase();
+
   return (
     <main>
       <HeroSection
-        namaKomunitas={data.name}
-        deskripsi={data.desc}
-        fotoBanner={data.header}
-        iconKomunitas={data.icon}
-        titleFontSize={data.slug === "arak-arakan" ? "86px" : "96px"}
+        namaKomunitas={data.nama_komunitas}
+        deskripsi={data.deskripsi ?? ""}
+        fotoBanner={data.foto_komunitas}
+        titleFontSize={shortName === "arak-arakan" ? "86px" : "96px"}
       />
-      <Dokumentasi komunitasId={data.slug} />
-      <JoinCTA komunitasId={data.slug}/>
+
+      <Dokumentasi
+        namaKomunitas={data.nama_komunitas}
+        dokumentasi={data.dokumentasi}
+      />
+
+      <JoinCTA
+        deskripsi={data.deskripsi ?? ""}
+        linkGabung={
+          shortName === "arak-arakan" ? null : data.link_gabung
+        }
+      />
     </main>
   );
 }
