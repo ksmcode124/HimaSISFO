@@ -77,7 +77,7 @@ export default function RepeatingBackground({
       <div className="pointer-events-none absolute inset-0 z-[1] backdrop-blur-[6px]" />
 
       {/*Lapisan Konten Utama */}
-      <main className={`relative z-10 mx-auto w-full max-w-5xl ${className}`}>
+      <main className={`relative z-10 mx-auto w-full ${className || 'max-w-5xl'}`}>
         {children}
       </main>
     </div>
