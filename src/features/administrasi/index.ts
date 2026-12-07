@@ -22,6 +22,7 @@ export { PelayananAdministratifSection } from "./sections/pelayananAdministratif
 export { PendaftaranMainSection } from "./sections/pendaftaranMainSection"
 export { PengumumanMainSection } from "./sections/pengumumanMainSection"
 export { PendaftaranVerifikasiDetailSection } from "./sections/pendaftaranVerifikasiDetailSection"
+export { YudisiumSection } from "./sections/yudisium"
 
 
 // COMPONENTS (UI)
