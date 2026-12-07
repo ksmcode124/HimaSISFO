@@ -24,7 +24,6 @@ model kabinet {
   tentang_kabinet     String?
   foto_kabinet  String?  // di ERD tertulis integer, tapi untuk url/path paling aman String
   gambar_logo   String?
-  is_aktif       Boolean  @default(false)
 
   // elemen_logo   elemen_logo[]
   departemen    departemen[]
@@ -143,7 +142,6 @@ model agenda {
 model komunitas {
   id_komunitas   Int     @id @default(autoincrement())
   id_kabinet     Int
-  slug           String? @unique
   nama_komunitas  String
   foto_komunitas String? // ERD: text (bukan json)
   deskripsi       String?
