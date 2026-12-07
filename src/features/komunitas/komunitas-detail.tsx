@@ -58,7 +58,6 @@ export default function KomunitasDetail({
       />
 
       <Jersey
-        namaKomunitas={data.nama_komunitas}
         fotoJersey={data.foto_jersey}
       />
 

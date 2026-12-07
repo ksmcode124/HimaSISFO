@@ -35,7 +35,7 @@ export default function JerseySection({
             strokeLinejoin="round"
             className="h-[75%] w-[75%]"
           >
-            <path d="M8 4 4 6 2 11l4 2 2-3v10h8V10l2 3 2 3 4-2-2-5-4-2c-.5 2-1.5 3-4 3S8.5 6 8 4Z" />
+            <path d="M8 4 4 6 2 11l4 2 2-3v10h8V10l2 3 4-2-2-5-4-2c-.5 2-1.5 3-4 3S8.5 6 8 4Z" />
           </svg>
         </div>
 
