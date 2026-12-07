@@ -10,6 +10,13 @@ interface KomunitasDetailPageProps {
   }>;
 }
 
+const komunitasIcons: Record<string, string> = {
+  futsal: "/assets/beranda/komunitas/fa_futbol-o.svg",
+  basket: "/assets/beranda/komunitas/fluent_sport-basketball-24-regular.svg",
+  badminton: "/assets/beranda/komunitas/boxicons_shuttlecock.svg",
+  "arak-arakan": "/assets/beranda/komunitas/lucide_drum.svg",
+};
+
 export default async function KomunitasDetailPage({
   params,
 }: KomunitasDetailPageProps) {
@@ -36,6 +43,7 @@ export default async function KomunitasDetailPage({
         namaKomunitas={data.nama_komunitas}
         deskripsi={data.deskripsi ?? ""}
         fotoBanner={data.foto_komunitas}
+        iconKomunitas={komunitasIcons[shortName]}
         titleFontSize={shortName === "arak-arakan" ? "86px" : "96px"}
       />
 
