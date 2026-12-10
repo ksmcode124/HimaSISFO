@@ -1,6 +1,6 @@
-import { StepCard } from "@/features/administrasi/components/stepCard";
 import RepeatingBackground from "@/features/administrasi/components/repeatingBackground";
 import { GapGelombang } from "@/features/administrasi/components/gapGelombang";
+import { YudisiumSection } from "@/features/administrasi/sections/yudisium";
 import HeroSection from "@/features/administrasi/sections/heroSection";
 
 export default function AdministrasiPage() {
@@ -11,10 +11,10 @@ export default function AdministrasiPage() {
       {/* <StepCard/> */}
       
        <HeroSection />
-      {/* <GapGelombang className="w-full h-auto absolute -z-10" /> */}
       <GapGelombang className="z-20 absolute mt-[-75px] lg:mt-[-280px]"/>
+      <YudisiumSection />
+      <GapGelombang className="h-auto w-full" />
       </RepeatingBackground>
     </section>
-    
   );
 }

@@ -132,17 +132,13 @@ export const pengajuan_sanggah_data: administrasi_section = {
 
 export const yudisium_daftar_data: administrasi_section = {
   slug: "yudisium-daftar",
-  title: "Pendaftaran Yudisium",
-  subtitle: "Alur pendaftaran dan pemberkasan yudisium mahasiswa",
+  title: "INFORMASI YUDISIUM",
+  subtitle: "APA SAJA PERSYARATAN YUDISIUM?",
   steps: [
     {
       number: "01",
-      title: "Mengisi formulir pendaftaran yudisium",
-    },
-    {
-      number: "02",
       title:
-        "Melengkapi berkas-berkas dan membawa Surat Keterangan Berhak Mengikuti Yudisium ke TU Jurusan Informatika untuk disahkan",
+        "MELENGKAPI BERKAS DAN MEMBAWA SURAT KETERANGAN BERHAK MENGIKUTI YUDISIUM YANG TELAH DICETAK SEBELUMNYA KE TU JURUSAN INFORMATIKA UNTUK DISAHKAN.",
       links: [
         {
           label: "Surat Keterangan Berhak Mengikuti Yudisium",
@@ -151,44 +147,42 @@ export const yudisium_daftar_data: administrasi_section = {
       ],
     },
     {
-      number: "03",
-      title: "Menyerahkan semua berkas persyaratan yudisium ke TU Jurusan Informatika",
+      number: "02",
+      title:
+        "MENYERAHKAN SEMUA BERKAS KE TU JURUSAN INFORMATIKA DALAM MAP RAPI UNTUK DIVERIFIKASI KELENGKAPAN FISIK DAN ARSIP PROGRAM STUDI.",
     },
     {
-      number: "04",
-      title: "Mendaftar yudisium melalui web SADEWA",
+      number: "03",
+      title:
+        "MENDAFTAR YUDISIUM MELALUI WEB SADEWA MENGGUNAKAN AKUN SSO MAHASISWA MASING-MASING SESUAI PERIODE BUKA PENDAFTARAN.",
       links: [{ label: "SADEWA", href: "https://sadewa.upnyk.ac.id/" }],
     },
     {
-      number: "05",
-      title: "Pilih menu Akademik lalu klik sub menu Pengajuan Yudisium",
-    },
-    {
-      number: "06",
+      number: "04",
       title:
-        "Isi data dengan benar dan upload Surat Keterangan Berhak Mengikuti Yudisium yang telah disahkan Kaprodi/Kajur",
+        "PILIH MENU AKADEMIK LALU KLIK SUB MENU PENGAJUAN YUDISIUM PADA SIDEBAR DASBOR SADEWA UNTUK MEMULAI ENTRI DATA KELULUSAN.",
     },
     {
-      number: "07",
-      title: "Menunggu proses verifikasi data oleh pihak fakultas",
-    },
-    {
-      number: "08",
-      title: "Menerima informasi status pengajuan yudisium",
+      number: "05",
+      title:
+        "ISI DATA DENGAN BENAR DAN UPLOAD SURAT KETERANGAN BERHAK MENGIKUTI YUDISIUM YANG TELAH DISAHKAN OLEH KAPRODI/KAJUR.",
     },
   ],
   persyaratan: [
-    "Form pendaftaran Sidang Tugas Akhir",
-    "Telah menempuh 144 SKS dengan nilai D maksimum 20% dan tanpa nilai E (melampirkan KHS disahkan dosen wali)",
-    "Bukti jurnal telah diterima Reviewer (PTA.04) dan bukti unggah jurnal",
-    "Persetujuan bebas revisi dari penguji (SP.05)",
-    "CD Dokumentasi Tugas Akhir (Naskah TA PDF & DOCX, scan lembar pengesahan, source code, dokumen penunjang, naskah jurnal)",
-    "Hasil TOEFL",
-    "Surat keterangan bebas tanggungan perpustakaan fakultas dan universitas",
-    "Bukti unggah pendaftaran yudisium online (https://bit.ly/YudisiumOnline)",
-    "Fotocopy KTP (2 lembar), Fotocopy Ijazah SMA (2 lembar), dan Transkrip nilai terbaru (2 lembar)",
-    "Foto Hitam Putih 4x6 kertas doff sebanyak 6 lembar",
-    "Lembar Pengesahan Pembimbing dan Penguji 2 lembar (tanda tangan basah asli)",
+    "Telah menempuh 144 SKS dengan nilai D maksimum 20% dari jumlah SKS dan tidak mempunyai nilai E, dibuktikan dengan melampirkan KHS yang disahkan oleh dosen wali (Template KHS Kurikulum 2021).",
+    "Bukti jurnal telah dinyatakan diterima oleh reviewer (PTA.04).",
+    "Bukti unggah naskah jurnal ke portal publikasi ilmiah (Open Journal System / repositori yang ditentukan jurusan) beserta screenshot tanda terima naskah final.",
+    "Persetujuan bebas revisi dari penguji (SP.05) yang telah ditandatangani lengkap oleh Dosen Penguji 1, Penguji 2, dan Dosen Pembimbing.",
+    "CD Dokumentasi Tugas Akhir berisi: Naskah TA lengkap format PDF dan DOCX (dilengkapi Bookmark/Heading); Scan lembar pengesahan pembimbing dan penguji; Source Code Program mentah dan kompilasi; Dokumen penunjang Tugas Akhir; serta Naskah Publikasi Ilmiah/Jurnal format PDF dan DOCX.",
+    "Hasil tes TOEFL di UPT Lab. Bahasa UPN \"Veteran\" Yogyakarta dengan batas minimum skor capaian: 375.",
+    "Surat keterangan bebas tanggungan peminjaman buku dan administrasi dari Perpustakaan Fakultas Teknik Industri (FTI).",
+    "Fotocopy surat keterangan bebas pinjaman koleksi dan tanggungan dari UPT Perpustakaan Pusat Universitas (Gedung Perpustakaan UPNVY).",
+    "Fotocopy ijazah pendidikan terakhir (SMA / SMK / MA / Sederajat) yang telah dilegalisasi basah sebanyak 2 (dua) lembar.",
+    "Pasfoto hitam putih ukuran 4x6 dicetak di kertas doff berkualitas tinggi sebanyak 6 (enam) lembar (pakaian resmi jas dan berdasi).",
+    "Fotocopy Kartu Tanda Penduduk (e-KTP) yang masih aktif dan terbaca jelas NIK serta data identitas diri sebanyak 2 (dua) lembar.",
+    "Transkrip nilai akademik komprehensif terbaru yang dicetak dari portal akademik sebanyak 2 (dua) lembar resmi.",
+    "Lembar pengesahan pembimbing dan dosen penguji asli bertanda tangan basah asli sebanyak 2 (dua) lembar cetak berkualitas.",
+    "Bukti unggah Yudisium secara online ke naskah tugas akhir yang dijilid menyatu sebanyak 4 (empat) eksemplar naskah.",
   ],
 };
 

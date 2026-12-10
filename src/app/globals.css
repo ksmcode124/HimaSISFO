@@ -12,6 +12,7 @@
   --font-title: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
   /* Ini buat label, caption  */
   --font-label: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-epilogue: var(--font-epilogue-src), "Segoe UI", system-ui, sans-serif;
 
   /* Warna Primary Biru */
   --color-primary-blue-light: #E7EDF6;
