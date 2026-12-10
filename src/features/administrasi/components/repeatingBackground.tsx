@@ -74,7 +74,7 @@ export default function RepeatingBackground({
       </div>
 
       {/* Efek Blur */}
-      <div className="pointer-events-none absolute inset-0 z-[1] backdrop-blur-[6px]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] backdrop-blur-[8px] lg:backdrop-blur-[1px]" />
 
       {/*Lapisan Konten Utama */}
       <main className={`relative z-10 mx-auto w-full ${className || 'max-w-5xl'}`}>
