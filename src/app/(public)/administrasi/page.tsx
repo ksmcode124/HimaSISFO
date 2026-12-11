@@ -11,7 +11,7 @@ export default function AdministrasiPage() {
       {/* <StepCard/> */}
       
        <HeroSection />
-      <GapGelombang className="z-20 absolute mt-[-75px] lg:mt-[-280px]"/>
+      <GapGelombang className="z-20 absolute mt-[-75px] lg:mt-[-280px] xl:mt-[-330px]"/>
       <YudisiumSection />
       <GapGelombang className="h-auto w-full" />
       </RepeatingBackground>
