@@ -1,67 +1,38 @@
-import Image from "next/image"
-import { BreadcrumbSection } from "./breadcrumbSection"
-import { ShellLayer } from "@/components/layout/shellLayer"
-import {
-  BackgroundLayer,
-  ContentLayer,
-} from "@/components/layout/layer"
-import { HeroData } from "../types/hero"
-import { useHeroSection } from "../hooks/useHeroSection"
-import { HeroView } from "../components/heroView"
-import { cn } from "@/lib/utils/cn"
+import Image from "next/image";
 
-interface HeroSectionProps {
-  data: HeroData
-}
-
-export function HeroSection({ data }: HeroSectionProps) {
-  const { hasBreadcrumb, minHeightClass } = useHeroSection(data)
-
+export default function HeroSection() {
   return (
-    <ShellLayer className="z-10 mb-[3svh] md:mb-[2svh] lg:mb-[15vh]">
-      <BackgroundLayer
-        className="
-          bg-[url('/assets/kemahasiswaan/bg-hero.webp')]
-          bg-cover
-          bg-center
-        "
-      >
-      </BackgroundLayer>
+    <section className="relative flex flex-col items-center w-full h-[375px] sm:h-[400px] md:h-[500px] lg:h-[738px] xl:h-[750px] 2xl:h-[820px] overflow-hidden">
 
-      <ContentLayer className={cn(minHeightClass, "relative flex flex-col")}>
-        {hasBreadcrumb && (
-          <BreadcrumbSection items={data.breadcrumbItems!} />
-        )}
-
-        <div className={cn("flex-1 flex justify-center items-center mb-5 sm:mb-10", hasBreadcrumb ? "" : "pt-18 lg:pt-24")}>
-          <HeroView
-            title={data.title}
-            subtitle={data.subtitle}
-          />
-        </div>
-
-        <PitaDecoration />
-      </ContentLayer>
-    </ShellLayer>
-  )
-}
-
-function PitaDecoration() {
-  return (
-    <div
-      className={cn(
-        "absolute left-0 w-full aspect-[5/1] pointer-events-none z-20",
-        "top-full",
-        "-translate-y-1/2 md:-translate-y-[40%]"
-      )}
-    >
-      <Image
-        src="/assets/kemahasiswaan/decoration-pita.webp"
-        alt=""
-        fill
-        className="object-contain"
-        priority
+      <div
+      className="absolute inset-0 bg-[#AF4B1B] opacity-20 [mask-image:url('/assets/administrasi/Background.webp')] [-webkit-mask-image:url('/assets/administrasi/Background.webp')] [mask-size:cover] [mask-position:center] [mask-repeat:no-repeat]"
       />
-    </div>
-  )
+
+
+      {/* Overlay Warna Cokelat - elemen sendiri */}
+      <div className="absolute inset-0 bg-[#945739]/10 backdrop-blur-[15px] lg:backdrop-blur-[20px]" /> 
+
+     
+      
+
+      {/* Konten */}
+      <div className="relative z-10 flex flex-col items-center mt-[100px] lg:mt-[182px] lg:gap-[60px] text-center font-[Poppins] text-[#FCFEFF]">
+        <h1 className="flex flex-col text-[20px] md:text-[50px] lg:text-[70px] font-bold h-[136px] lg:h-[315px]">
+          <span className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+            Portal Layanan Administrasi
+          </span>
+          <span className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">&</span>
+          <span className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+            Kemahasiswaan
+          </span>
+        </h1>
+
+        <div className="w-[300px] lg:w-[919px] text-center text-[#FCFEFF] font-semibold text-[15px] md:text-[16px] lg:text-[24px]">
+          <p className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+            Temukan alur pengajuan surat, panduan administrasi, dan berbagai informasi layanan kemahasiswaan dalam satu pintu.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
 }
