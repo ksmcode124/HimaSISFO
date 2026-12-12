@@ -4,13 +4,9 @@ export default function HeroSection() {
   return (
     <section className="relative flex flex-col items-center w-full h-[375px] sm:h-[400px] md:h-[500px] lg:h-[738px] xl:h-[750px] 2xl:h-[820px] overflow-hidden">
 
-      <div
-      className="absolute inset-0 bg-[#AF4B1B] opacity-20 [mask-image:url('/assets/administrasi/Background.webp')] [-webkit-mask-image:url('/assets/administrasi/Background.webp')] [mask-size:cover] [mask-position:center] [mask-repeat:no-repeat]"
-      />
-
 
       {/* Overlay Warna Cokelat - elemen sendiri */}
-      <div className="absolute inset-0 bg-[#945739]/10 backdrop-blur-[15px] lg:backdrop-blur-[20px]" /> 
+      <div className="absolute inset-0 bg-[#945739]/16 sm:bg-[#945739]/19 md:bg-[#945739]/23 lg:bg-[#945739]/25" /> 
 
      
       
