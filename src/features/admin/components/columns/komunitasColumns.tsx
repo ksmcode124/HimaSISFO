@@ -14,11 +14,13 @@ export function komunitasColumns({
   onDelete,
 }: ColumnActions): ColumnDef<AdminKomunitasRow>[] {
   return [
-    { accessorKey: 'id', header: 'ID' },
+    { accessorKey: 'id_komunitas', header: 'ID' },
     { accessorKey: 'nama_komunitas', header: 'Nama Anggota' },
     { accessorKey: 'foto_komunitas', header: 'Foto' },
-    { accessorKey: 'pencapaian', header: 'Pencapaian' },
-    { accessorKey: 'foto_pencapaian', header: 'Foto Pencapaian' },
+    { accessorKey: 'deskripsi', header: 'Deskripsi' },
+    { accessorKey: 'link_gabung', header: 'Link Gabung' },
+    // { accessorKey: 'pencapaian', header: 'Pencapaian' },
+    // { accessorKey: 'foto_pencapaian', header: 'Foto Pencapaian' },
     {
       id: 'actions',
       header: 'Aksi',
@@ -28,9 +30,9 @@ export function komunitasColumns({
 
         return (
           <TableActionButtons
-            onView={onView ? () => onView(data.id) : undefined}
-            onEdit={onEdit ? () => onEdit(data.id) : undefined}
-            onDelete={onDelete ? () => onDelete(data.id) : undefined}
+            onView={onView ? () => onView(data.id_komunitas) : undefined}
+            onEdit={onEdit ? () => onEdit(data.id_komunitas) : undefined}
+            onDelete={onDelete ? () => onDelete(data.id_komunitas) : undefined}
           />
         );
       },

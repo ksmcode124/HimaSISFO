@@ -39,11 +39,25 @@ export interface AdminAnggotaRow{
 }
 
 export interface AdminKomunitasRow {
-  id: number,
-  nama_komunitas: string,
-  foto_komunitas: string,
-  pencapaian: string,
-  foto_pencapaian: string
+  id_komunitas: number;
+  id_kabinet: number;
+  nama_komunitas: string;
+  foto_komunitas: string | null;
+  deskripsi: string | null;
+  link_gabung: string | null;
+  foto_jersey: string | null;
+  pencapaian?: AdminPencapaianRow[];
+}
+
+export interface AdminPencapaianRow {
+  id_pencapaian: number;
+  id_komunitas: number;
+  judul: string;
+  tanggal_pencapaian: string | Date;
+  foto_pencapaian: string | null;
+  komunitas?: {
+    nama_komunitas: string;
+  };
 }
 
 export interface AdminKabinetDetail {
