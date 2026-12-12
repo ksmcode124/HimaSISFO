@@ -3,13 +3,7 @@ import Image from "next/image";
 import { StepCard } from "../components/stepCard";
 import { get_administrasi_by_slug } from "../services/administrasi";
 
-const STEP_EMBLEMS: Record<string, string[]> = {
-  "02": [
-    "/assets/administrasi/emblem-1.png",
-    "/assets/administrasi/emblem-2.png",
-  ],
-  "03": ["/assets/administrasi/emblem-sadewa.png"],
-};
+const SADEWA_EMBLEM_SRC = "/assets/administrasi/emblem-sadewa.webp";
 
 function renderStepTitle(number: string, title: string) {
   if (number === "02") {
@@ -53,9 +47,41 @@ export function KerjaPraktikSection() {
   return (
     <section
       id="kerja-praktik"
-      className="relative z-10 -mt-9 w-full px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[100px] lg:px-8 lg:pb-16"
+      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[100px] lg:px-8 lg:pb-16"
     >
-      <div className="mx-auto flex w-full max-w-[342px] flex-col items-center sm:max-w-[660px] lg:max-w-[1055px]">
+      {/* Dekorasi Spotting di belakang card (kiri-kanan bergantian sesuai desain) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <img
+          src="/assets/administrasi/Spotting.svg"
+          alt=""
+          className="absolute left-0 top-[14%] w-[58%] max-w-[740px] opacity-[0.22]"
+        />
+        <img
+          src="/assets/administrasi/Spotting.svg"
+          alt=""
+          className="absolute right-0 top-[37%] w-[58%] max-w-[740px] -scale-x-100 opacity-[0.22]"
+        />
+        <img
+          src="/assets/administrasi/Spotting.svg"
+          alt=""
+          className="absolute left-0 top-[58%] w-[54%] max-w-[700px] opacity-[0.22]"
+        />
+        <img
+          src="/assets/administrasi/Spotting.svg"
+          alt=""
+          className="absolute right-0 top-[80%] w-[58%] max-w-[740px] -scale-x-100 opacity-[0.22]"
+        />
+        <img
+          src="/assets/administrasi/Spotting.svg"
+          alt=""
+          className="absolute -bottom-8 left-0 w-[54%] max-w-[700px] opacity-[0.22] sm:-bottom-14 lg:-bottom-24"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[342px] flex-col items-center sm:max-w-[660px] lg:max-w-[1055px]">
         <h2 className="font-heading text-center text-[28px] font-extrabold uppercase leading-tight tracking-tight text-[#51374F] drop-shadow-[3px_4px_4.5px_rgba(0,0,0,0.35)] sm:text-5xl lg:display2 lg:leading-tight">
           {data.title}
         </h2>
@@ -67,53 +93,66 @@ export function KerjaPraktikSection() {
         {steps.length > 0 && (
           <div className="mt-5 grid w-full grid-cols-2 items-stretch gap-x-3 gap-y-3.5 sm:mt-8 sm:gap-x-6 sm:gap-y-6 lg:mt-14 lg:gap-x-[109px] lg:gap-y-10">
             {steps.map((step) => {
-              const emblems = STEP_EMBLEMS[step.number];
               const links = step.links ?? [];
-              const showEmblems = Boolean(emblems && links.length > 0);
+              const showEmblems =
+                (step.number === "02" || step.number === "03") &&
+                links.length > 0;
 
               return (
                 <div key={step.number} className="flex w-full justify-center">
                   <StepCard
                     number={step.number}
-                    className="h-full"
+                    className="sm:h-full"
                     title={
+                      <div
+                        className={`text-center ${
+                          step.number === "02"
+                            ? "pr-4 sm:pr-7 lg:pr-11"
+                            : step.number === "03"
+                              ? "pr-3 sm:pr-5 lg:pr-8"
+                              : ""
+                        }`}
+                      >
+                        {renderStepTitle(step.number, step.title)}
+                      </div>
+                    }
+                    badge={
                       showEmblems ? (
-                        <div className="flex items-center justify-between gap-1 sm:gap-2 lg:gap-2.5">
-                          <span className="flex-1 text-center">
-                            {renderStepTitle(step.number, step.title)}
-                          </span>
-                          <div className="flex shrink-0 flex-col gap-0.5 sm:gap-1">
-                            {links.map((link, idx) => {
-                              const iconSrc = emblems?.[idx];
-                              if (!iconSrc) return null;
-
-                              return (
-                                <a
-                                  key={link.href}
-                                  href={link.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  title={link.label}
-                                  aria-label={link.label}
-                                  className="block h-5 w-5 transition-transform hover:scale-110 sm:h-7 sm:w-7 lg:h-9 lg:w-9"
-                                >
-                                  <Image
-                                    src={iconSrc}
-                                    alt={link.label}
-                                    width={36}
-                                    height={36}
-                                    className="h-full w-full object-contain"
-                                  />
-                                </a>
-                              );
-                            })}
+                        step.number === "03" ? (
+                          <a
+                            href={links[0].href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={links[0].label}
+                            aria-label={links[0].label}
+                            className="absolute right-[4.69px] top-[3.75px] z-20 flex h-[13px] w-[13px] items-center justify-center overflow-hidden rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] shadow-[1px_0_6px_1px_#FEEE06] transition-transform hover:scale-110 sm:right-[9px] sm:top-[7px] sm:h-[24px] sm:w-[24px] lg:right-[14px] lg:top-[10px] lg:h-[36px] lg:w-[36px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
+                          >
+                            <Image
+                              src={SADEWA_EMBLEM_SRC}
+                              alt={links[0].label}
+                              width={144}
+                              height={144}
+                              className="h-full w-full scale-[1.52] object-contain mix-blend-multiply contrast-125"
+                            />
+                          </a>
+                        ) : (
+                          <div className="absolute inset-y-0 right-[3.69px] z-20 flex flex-col items-center justify-center gap-[6px] sm:right-[7px] sm:gap-[11px] lg:right-[11px] lg:gap-4">
+                            {links.map((link, idx) => (
+                              <a
+                                key={link.href}
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={link.label}
+                                aria-label={link.label}
+                                className="flex h-[15px] w-[15px] items-center justify-center rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] font-title text-[8px] font-bold leading-none text-[#5C2D12] shadow-[1px_0_6px_1px_#FEEE06] transition-transform hover:scale-110 sm:h-[26px] sm:w-[26px] sm:text-[13px] lg:h-[38px] lg:w-[38px] lg:text-[18px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
+                              >
+                                {idx + 1}
+                              </a>
+                            ))}
                           </div>
-                        </div>
-                      ) : (
-                        <div className="text-center">
-                          {renderStepTitle(step.number, step.title)}
-                        </div>
-                      )
+                        )
+                      ) : undefined
                     }
                   />
                 </div>
