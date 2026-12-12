@@ -47,7 +47,7 @@ export function KerjaPraktikSection() {
   return (
     <section
       id="kerja-praktik"
-      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[100px] lg:px-8 lg:pb-16"
+      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[100px] lg:px-[66px] lg:pb-16"
     >
       {/* Dekorasi Spotting di belakang card (kiri-kanan bergantian sesuai desain) */}
       <div
@@ -81,25 +81,32 @@ export function KerjaPraktikSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[342px] flex-col items-center sm:max-w-[660px] lg:max-w-[1055px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[342px] flex-col items-center sm:max-w-[660px] lg:max-w-[1148px]">
         <h2 className="font-heading text-center text-[28px] font-extrabold uppercase leading-tight tracking-tight text-[#51374F] drop-shadow-[3px_4px_4.5px_rgba(0,0,0,0.35)] sm:text-5xl lg:display2 lg:leading-tight">
           {data.title}
         </h2>
 
-        <h3 className="mt-4 font-heading text-center text-[13px] font-bold uppercase leading-snug tracking-[0.6px] text-[#1A1A1A] sm:mt-8 sm:text-xl lg:mt-14 lg:text-[32px] lg:leading-[16px]">
+        <h3 className="mt-4 font-heading text-center text-[13px] font-bold uppercase leading-snug tracking-[0.6px] text-[#51374F] drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)] sm:mt-8 sm:text-xl lg:mt-14 lg:text-[32px] lg:leading-[16px]">
           ALUR PENGAJUAN
         </h3>
 
         {steps.length > 0 && (
-          <div className="mt-5 grid w-full grid-cols-2 items-stretch gap-x-3 gap-y-3.5 sm:mt-8 sm:gap-x-6 sm:gap-y-6 lg:mt-14 lg:gap-x-[109px] lg:gap-y-10">
-            {steps.map((step) => {
+          <div className="mt-5 grid w-full grid-cols-2 items-stretch gap-x-3 gap-y-3.5 sm:mt-8 sm:gap-x-6 sm:gap-y-6 lg:mt-[79px] lg:gap-x-10 lg:gap-y-[77px] xl:gap-x-[202px]">
+            {steps.map((step, index) => {
               const links = step.links ?? [];
               const showEmblems =
                 (step.number === "02" || step.number === "03") &&
                 links.length > 0;
 
               return (
-                <div key={step.number} className="flex w-full justify-center">
+                <div
+                  key={step.number}
+                  className={
+                    index % 2 === 0
+                      ? "flex w-full justify-center lg:justify-start"
+                      : "flex w-full justify-center lg:justify-end"
+                  }
+                >
                   <StepCard
                     number={step.number}
                     className="sm:h-full"
