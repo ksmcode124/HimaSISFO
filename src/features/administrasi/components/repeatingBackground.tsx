@@ -10,7 +10,7 @@ interface RepeatingBackgroundProps {
 
 export default function RepeatingBackground({
   children,
-  imagePath = '/assets/administrasi/backgrounds.webp',
+  imagePath = '/assets/administrasi/background.webp',
   className = '',
 }: RepeatingBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export default function RepeatingBackground({
       {/* warna dasar */}
       <div className="pointer-events-none absolute inset-0 z-0 mix-blend-multiply">
         {/* warna bg */}
-        <div className="relative h-full w-full bg-[#F6B17F]">
+        <div className="relative h-full w-full opacity-25 bg-[#F6B17F]">
           <div className="flex flex-col mix-blend-screen">
             {Array.from({ length: repeatCount }).map((_, index) => (
               <img
@@ -74,8 +74,8 @@ export default function RepeatingBackground({
       </div>
 
       {/* Efek Blur */}
-      <div className="pointer-events-none absolute inset-0 z-[1] backdrop-blur-[8px] lg:backdrop-blur-[1px]" />
-
+      <div className="pointer-events-none absolute inset-0 z-[1] backdrop-blur-[11px] lg:backdrop-blur-[10px]" />
+           
       {/*Lapisan Konten Utama */}
       <main className={`relative z-10 mx-auto w-full ${className || 'max-w-5xl'}`}>
         {children}
