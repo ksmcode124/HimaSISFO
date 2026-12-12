@@ -118,6 +118,14 @@ export function KerjaPraktikSection() {
                             : step.number === "03"
                               ? "pr-3 sm:pr-5 lg:pr-8"
                               : ""
+                        } ${
+                          step.number === "08"
+                            ? "text-[4.5px] sm:text-[11px] lg:text-[14px]"
+                            : step.number === "11"
+                              ? "lg:text-[15px]"
+                              : step.number === "15"
+                                ? "text-[4.5px] sm:text-[11px] lg:text-[13px]"
+                                : ""
                         }`}
                       >
                         {renderStepTitle(step.number, step.title)}
@@ -132,7 +140,7 @@ export function KerjaPraktikSection() {
                             rel="noopener noreferrer"
                             title={links[0].label}
                             aria-label={links[0].label}
-                            className="absolute right-[4.69px] top-[3.75px] z-20 flex h-[13px] w-[13px] items-center justify-center overflow-hidden rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] shadow-[1px_0_6px_1px_#FEEE06] transition-transform hover:scale-110 sm:right-[9px] sm:top-[7px] sm:h-[24px] sm:w-[24px] lg:right-[14px] lg:top-[10px] lg:h-[36px] lg:w-[36px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
+                            className="absolute right-[4.69px] top-[3.75px] z-20 flex h-[13px] w-[13px] items-center justify-center overflow-hidden rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] shadow-[1px_0_6px_1px_#FEEE06] sm:right-[9px] sm:top-[7px] sm:h-[24px] sm:w-[24px] lg:right-[14px] lg:top-[10px] lg:h-[36px] lg:w-[36px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
                           >
                             <Image
                               src={SADEWA_EMBLEM_SRC}
@@ -152,7 +160,7 @@ export function KerjaPraktikSection() {
                                 rel="noopener noreferrer"
                                 title={link.label}
                                 aria-label={link.label}
-                                className="flex h-[15px] w-[15px] items-center justify-center rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] font-title text-[8px] font-bold leading-none text-[#5C2D12] shadow-[1px_0_6px_1px_#FEEE06] transition-transform hover:scale-110 sm:h-[26px] sm:w-[26px] sm:text-[13px] lg:h-[38px] lg:w-[38px] lg:text-[18px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
+                                className="flex h-[15px] w-[15px] items-center justify-center rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] font-title text-[8px] font-bold leading-none text-[#5C2D12] shadow-[1px_0_6px_1px_#FEEE06] sm:h-[26px] sm:w-[26px] sm:text-[13px] lg:h-[38px] lg:w-[38px] lg:text-[18px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
                               >
                                 {idx + 1}
                               </a>
