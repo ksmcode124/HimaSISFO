@@ -194,11 +194,12 @@ export const kerja_praktik_data: administrasi_section = {
     {
       number: "01",
       title:
-        "Menentukan jenis KP, lokasi pelaksanaan, topik masalah, dan menjalin komunikasi dengan instansi tujuan",
+        "MAHASISWA MENENTUKAN JENIS KP YANG DIPILIH, LOKASI PELAKSANAAN, TOPIK MASALAH YANG AKAN DIKERJAKAN ATAU DIBAHAS, DAN TELAH MENJALIN KOMUNIKASI DENGAN PIMPINAN/CONTACT PERSON DI LOKASI PELAKSANAAN KP.",
     },
     {
       number: "02",
-      title: "Menyiapkan persyaratan administrasi pengajuan KP",
+      title:
+        "MAHASISWA MENYIAPKAN BERKAS ADMINISTRASI KP: SURAT PERNYATAAN PENGAMBILAN MK KP[1], PROPOSAL KP[2], KRS DAN TRANSKRIP TERBARU, SERTA SERTIFIKAT KOMPETENSI TEKNIS.",
       sub_items: [
         "Surat pernyataan pengambilan MK KP",
         "Proposal KP untuk perusahaan sesuai format",
@@ -220,46 +221,47 @@ export const kerja_praktik_data: administrasi_section = {
     {
       number: "03",
       title:
-        "Melakukan pendaftaran pada web SADEWA dengan menginput pengajuan KP dan melengkapi dokumen yang diperlukan",
+        "MAHASISWA MELAKUKAN PENDAFTARAN PADA WEB SADEWA DENGAN MENGINPUT PENGAJUAN KP DAN MELENGKAPI DOKUMEN DAN DATA YANG DIPERLUKAN",
       links: [{ label: "SADEWA", href: "https://sadewa.upnyk.ac.id/" }],
     },
     {
       number: "04",
-      title: "Menunggu dosen wali memeriksa kelengkapan berkas dan persyaratan",
+      title:
+        "MAHASISWA MENUNGGU DOSEN WALI MEMERIKSA KELENGKAPAN BERKAS DAN PERSYARATAN",
     },
     {
       number: "05",
       title:
-        "Dosen wali memverifikasi kelengkapan dokumen dan memberikan persetujuan KP",
+        "DOSEN WALI MEMVERIFIKASI KELENGKAPAN DOKUMEN DAN MEMBERIKAN PERSETUJUAN KP APABILA PERSYARATAN TELAH SESUAI",
     },
     {
       number: "06",
       title:
-        "Menginput informasi detail instansi KP setelah menerima persetujuan dosen wali",
+        "MAHASISWA MENGINPUT INFORMASI DETAIL MENGENAI INSTANSI KP SETELAH MENERIMA PERSETUJUAN DARI DOSEN WALI",
     },
     {
       number: "07",
       title:
-        "Menunggu koordinator KP memeriksa kelengkapan berkas, persyaratan, dan kelayakan instansi",
+        "MAHASISWA MENUNGGU KOORDINATOR KP MEMERIKSA KELENGKAPAN BERKAS, PERSYARATAN, DAN KELAYAKAN INSTANSI YANG DIPILIH UNTUK PELAKSANAAN KP",
     },
     {
       number: "08",
       title:
-        "Koordinator KP memverifikasi dokumen dan memberikan persetujuan pelaksanaan KP",
+        "KOORDINATOR KP MEMVERIFIKASI KELENGKAPAN DOKUMEN DAN INFORMASI INSTANSI YANG DIBERIKAN OLEH MAHASISWA, SERTA MEMBERIKAN PERSETUJUAN PELAKSANAAN KP APABILA INFORMASI MENGENAI INSTANSI KP, PERSYARATAN DAN KELENGKAPAN TELAH SESUAI",
     },
     {
       number: "09",
-      title: "Fakultas memproses surat pengantar permohonan KP",
+      title: "FAKULTAS MEMPROSES SURAT PENGANTAR PERMOHONAN KP",
     },
     {
       number: "10",
       title:
-        "Mengirimkan surat pengantar permohonan KP beserta proposal KP ke perusahaan tempat pelaksanaan KP",
+        "MAHASISWA MENGIRIMKAN SURAT PENGANTAR PERMOHONAN KP DISERTAI DENGAN PROPOSAL KP (APABILA DIBUTUHKAN) KE PERUSAHAAN TEMPAT PELAKSANAAN KP",
     },
     {
       number: "11",
       title:
-        "Melengkapi data surat balasan perusahaan dan waktu pelaksanaan pada sistem KP",
+        "SETELAH MENERIMA BALASAN PERUSAHAAN, MAHASISWA MENGUNGGAH SURAT BALASAN DAN MENGISI JADWAL KP DI SISTEM KP; JIKA DITOLAK, TETAP UNGGAH SURAT, PILIH OPSI \"DITOLAK\", LALU ULANGI PENGAJUAN DARI TAHAP KE-6.",
       sub_items: [
         "Unggah surat balasan dari perusahaan",
         "Input informasi waktu pelaksanaan KP sesuai persetujuan perusahaan",
@@ -268,20 +270,22 @@ export const kerja_praktik_data: administrasi_section = {
     },
     {
       number: "12",
-      title: "Koordinator KP menunjuk dosen pembimbing KP",
+      title:
+        "KOORDINATOR KP MENUNJUK SEORANG DOSEN SEBAGAI DOSEN PEMBIMBING KP SESUAI DENGAN KESESUAIAN KOMPETENSI DOSEN DENGAN OBJEK KP DAN DISTRIBUSI BEBAN MINIMAL KP DOSEN",
     },
     {
       number: "13",
       title:
-        "Dosen pembimbing KP memberikan persetujuan dan review rencana pelaksanaan KP",
+        "DOSEN PEMBIMBING KP MEMBERIKAN PERSETUJUAN DAN REVIEW MENGENAI RENCANA PELAKSANAAN KP YANG DIUSULKAN MAHASISWA",
     },
     {
       number: "14",
-      title: "Fakultas memproses surat tugas KP",
+      title: "FAKULTAS MEMPROSES SURAT TUGAS KP",
     },
     {
       number: "15",
-      title: "Melaksanakan KP sesuai jadwal dengan mengisi logbook dan bimbingan rutin",
+      title:
+        "MAHASISWA MELAKSANAKAN KP SESUAI JADWAL DENGAN MEMBAWA SALINAN SURAT TUGAS, MENGISI LOGBOOK DAN DOKUMENTASI DI SISTEM KP UNTUK LAPORAN AKHIR SERTA SEMINAR, SERTA RUTIN BIMBINGAN DENGAN MENGISI LEMBAR KONSULTASI LAPANGAN DAN MENJADWALKAN KONSULTASI BERKALA DENGAN DOSEN PEMBIMBING DI SISTEM KP.",
       sub_items: [
         "Membawa salinan surat tugas KP",
         "Mengisi catatan harian (logbook) dan dokumentasi kegiatan pada sistem KP",
@@ -298,16 +302,17 @@ export const kerja_praktik_data: administrasi_section = {
     {
       number: "16",
       title:
-        "Membuat laporan KP dan menunjukkan kepada dosen pembimbing serta pembimbing lapangan untuk dievaluasi",
+        "MAHASISWA YANG TELAH SELESAI MELAKUKAN KP WAJIB MEMBUAT LAPORAN KP DAN MENUNJUKKAN KEPADA DOSEN PEMBIMBING DAN PEMBIMBING LAPANGAN UNTUK DIEVALUASI",
     },
     {
       number: "17",
-      title: "Menyerahkan formulir nilai ke pembimbing lapangan untuk penilaian KP",
+      title:
+        "MAHASISWA MENYERAHKAN FORMULIR NILAI KE PEMBIMBING LAPANGAN UNTUK DIBERIKAN PENILAIAN KP",
     },
     {
       number: "18",
       title:
-        "Mengunggah laporan KP final setelah memperoleh persetujuan dosen pembimbing KP",
+        "MAHASISWA MENGUNGGAH LAPORAN KP FINAL SETELAH MEMPEROLEH PERSETUJUAN DARI DOSEN PEMBIMBING KP UNTUK DILAKUKAN PENILAIAN",
     },
   ],
 };
