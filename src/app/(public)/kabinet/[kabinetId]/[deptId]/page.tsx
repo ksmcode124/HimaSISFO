@@ -63,7 +63,7 @@ export default function page() {
         <TentangKabinetSection data={currentKabinet} />
         <IntiHimpunanSection data={currentKabinet.departemenInti} />
         <DepartemenListSection
-          kabinetId={currentKabinet.id}
+          kabinetId={String(currentKabinet.id)}
           data={departemenList}
         />
       </ShellLayer>
