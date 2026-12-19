@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import StainTexture from "@/features/kabinet/components/ornaments/stainTexture";
 import type { DepartemenListItem } from "@/lib/types/interface";
 
 export type DepartemenColorMap = {
@@ -32,7 +33,6 @@ const default_departemen: DepartemenListItem[] = [
 ];
 
 const scroll_src = "/assets/kabinet/advayaCita/components/bgTulisanDepartemen.svg";
-const brush_src = "/assets/kabinet/advayaCita/components/brushbg.svg";
 
 export default function DepartemenListSection({ data, kabinetId }: Props) {
   const params = useParams();
@@ -51,17 +51,7 @@ export default function DepartemenListSection({ data, kabinetId }: Props) {
         backgroundColor: "var(--kabinet-departemen-bg, #F0D7CB)",
       }}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-[88px] left-[50vw] h-[883px] w-[max(100vw,1130px)] max-w-none -translate-x-1/2 select-none md:top-[268px]"
-      >
-        <img
-          src={brush_src}
-          alt=""
-          draggable={false}
-          className="h-full w-full scale-y-[-1]"
-        />
-      </div>
+      <StainTexture />
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4">
         <div className="relative mb-10 flex w-[230px] items-center justify-center sm:w-[280px] md:mb-16 md:h-[120px] md:w-[644px]">

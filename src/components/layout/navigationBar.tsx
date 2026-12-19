@@ -46,7 +46,7 @@ export default function NavigationBar() {
 
     return (
         <header
-            style={navbar_css_vars(theme)} className="fixed inset-x-0 top-[30px] z-50 px-[30px] md:top-[41px] md:px-4">
+            style={navbar_css_vars(theme)} className="fixed inset-x-0 top-[30px] z-50 px-[30px] lg:top-[41px] lg:px-4">
 
             <div
                 id="mobile-menu"
@@ -54,7 +54,7 @@ export default function NavigationBar() {
                 inert={!open}
                 style={{ clipPath: open ? panel_open : panel_close }}
                 className={cn(
-                    "fixed inset-0 flex items-center justify-center bg-(--nav-bg) md:hidden",
+                    "fixed inset-0 flex items-center justify-center bg-(--nav-bg) lg:hidden",
                     "transition-[clip-path] duration-500 ease-out",
                     !open && "pointer-events-none"
                 )}
@@ -91,7 +91,7 @@ export default function NavigationBar() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 onClick={() => set_open((v) => !v)}
-                className="relative z-10 flex size-10 items-center justify-center rounded-lg text-(--nav-link) md:hidden"
+                className="relative z-10 flex size-10 items-center justify-center rounded-lg bg-(--nav-bg) text-(--nav-link) shadow-[0_8px_24px_rgba(0,0,0,0.12)] lg:hidden"
             >
                 {open ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
@@ -99,7 +99,7 @@ export default function NavigationBar() {
             {/* ini desktop */}
             <nav
                 aria-label="Main navigation"
-                className="mx-auto hidden h-16 w-full max-w-[1055px] items-center justify-between gap-4 rounded-2xl bg-(--nav-bg) px-5 shadow-[0_px_20px_rgba(0,0,0,0.12)] md:flex"
+                className="mx-auto hidden h-16 w-full max-w-[1055px] items-center justify-between gap-4 rounded-2xl bg-(--nav-bg) px-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] lg:flex"
             >
 
                 {/* logo */}
