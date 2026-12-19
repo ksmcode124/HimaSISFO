@@ -18,7 +18,6 @@ export { LogoMapper } from './components/logoMapper';
 export { ThemeProvider } from './components/themeProvider';
 export { default as CarouselPeople } from './components/carouselPeople';
 export { default as PersonCard } from './components/personCard';
-export { default as ScrollTitle } from './components/scrollTitle';
 export { default as Cloud } from './components/ornaments/cloud';
 export { default as OverlayBackground } from './components/ornaments/overlayBackground';
 export { default as StainTexture } from './components/ornaments/stainTexture';

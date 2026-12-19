@@ -36,7 +36,7 @@ export default function CarouselPeople({ anggota }: Props) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="grid w-[359.1px] max-w-full items-end overflow-hidden pt-10 md:w-[720px] md:pt-14 lg:w-[1020.78px] lg:pt-20">
+      <div className="grid w-[359.1px] max-w-full items-end overflow-hidden pt-10 md:w-[720px] md:pt-[72px] lg:w-[1020.78px] lg:pt-24">
         {slides.map(([left, right], idx) => (
           <div
             key={idx}
