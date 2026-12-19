@@ -79,7 +79,7 @@
 
 .memberImage {
   position: absolute;
-  bottom: 0;
+  bottom: -1px;
   left: 50%;
   width: 96%;
   height: auto;
@@ -124,7 +124,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   padding: 2.6cqw 8.5cqw 2.4cqw 12cqw;
   text-align: right;
 }

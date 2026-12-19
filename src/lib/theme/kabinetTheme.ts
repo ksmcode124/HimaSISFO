@@ -11,6 +11,7 @@ export interface kabinet_theme {
   background: string;
   background_deep: string;
   background_gradient: string;
+  departemen_background: string;
   navbar: {
     background: string;
     link_text: string;
@@ -39,6 +40,7 @@ function theme_from_palette(p: {
     background: p.background,
     background_deep: p.background,
     background_gradient: `linear-gradient(180deg, ${p.background} 0%, ${p.background} 100%)`,
+    departemen_background: p.background,
     navbar: {
       background: p.background,
       link_text: p.text,
@@ -66,6 +68,7 @@ export const default_theme: kabinet_theme = {
   background: "var(--color-white-light)",
   background_deep: "var(--color-white-light)",
   background_gradient: "linear-gradient(180deg, var(--color-white-light) 0%, var(--color-white-light) 100%)",
+  departemen_background: "var(--color-white-light)",
   gradient:
     "linear-gradient(to bottom, var(--color-primary-blue-dark-hover), var(--color-secondary-blue-dark-hover))",
   navbar: {
@@ -95,6 +98,7 @@ export const kabinet_theme_by_id: Record<number, kabinet_theme> = {
     background_deep: "var(--color-kabinet-advaya-background-end)",
     background_gradient:
       "linear-gradient(180deg, var(--color-kabinet-advaya-background-start) 7%, var(--color-kabinet-advaya-background-end) 100%)",
+    departemen_background: "#F0D7CB",
     navbar: {
       background: "var(--color-primary-brown-light)",
       link_text: "var(--color-primary-brown-normal-active)",
@@ -127,6 +131,7 @@ export function theme_css_vars(t: kabinet_theme): CSSProperties {
     "--kabinet-bg": t.background,
     "--kabinet-bg-deep": t.background_deep,
     "--kabinet-bg-gradient": t.background_gradient,
+    "--kabinet-departemen-bg": t.departemen_background,
   } as CSSProperties;
 }
 

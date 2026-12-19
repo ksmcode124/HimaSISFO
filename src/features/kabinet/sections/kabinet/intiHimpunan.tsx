@@ -20,7 +20,7 @@ type Props = {
   logoSrc?: string;
 };
 
-const default_logo = "/assets/kabinet/advayaCita/inti/logo.webp";
+const default_logo = "/assets/kabinet/advayaCita/logo/logoInti.webp";
 const default_bg = "/assets/kabinet/advayaCita/inti/backgroundInti.webp";
 
 const default_anggota: IntiMember[] = [
@@ -38,9 +38,10 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
 
   return (
     <section
-      className="relative w-full overflow-hidden pb-16 md:pb-24"
+      className="relative w-full overflow-hidden pb-24 md:pb-32"
       style={{
-        backgroundColor: "var(--kabinet-bg, #FDF0E9)",
+        background:
+          "linear-gradient(180deg, var(--kabinet-bg, #FDF0E9) 65%, var(--kabinet-departemen-bg, #F0D7CB) 100%)",
       }}
     >
       <div
@@ -52,8 +53,8 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
           backgroundSize: "cover",
           backgroundPosition: "center top",
           backgroundRepeat: "no-repeat",
-          maskImage: "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+          maskImage: "linear-gradient(to bottom, black 0%, black 84%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 84%, transparent 100%)",
         }}
       />
       <WaveDivider className="relative z-10" />

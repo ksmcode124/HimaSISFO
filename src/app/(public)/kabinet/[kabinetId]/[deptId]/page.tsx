@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { useParams } from "next/navigation";
+import { useNavbarTheme } from "@/features/navigation";
 import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -18,8 +20,15 @@ import { get_kabinet_theme } from "@/lib/theme/kabinetTheme";
 export default function page() {
   const params = useParams();
   const kabinetId = params.kabinetId as string;
+  const { set_theme, reset_theme } = useNavbarTheme();
 
   const { displayData, isLoading, isError } = useKabinetDisplay(kabinetId);
+
+  useEffect(() => {
+    if (!displayData) return;
+    set_theme(get_kabinet_theme(displayData.currentKabinet.id));
+    return () => reset_theme();
+  }, [displayData, set_theme, reset_theme]);
 
   if (isLoading) {
     return (
