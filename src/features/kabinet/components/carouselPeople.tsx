@@ -36,14 +36,13 @@ export default function CarouselPeople({ anggota }: Props) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="grid w-[359.1px] max-w-full items-end overflow-hidden pt-14 md:w-[720px] md:pt-20 lg:w-[1020.78px] lg:pt-28">
+      <div className="grid w-[359.1px] max-w-full items-end overflow-hidden pt-10 md:w-[720px] md:pt-14 lg:w-[1020.78px] lg:pt-20">
         {slides.map(([left, right], idx) => (
           <div
             key={idx}
             aria-hidden={idx !== safeIndex}
-            className={`col-start-1 row-start-1 grid w-full grid-cols-2 items-end justify-items-center gap-3 transition-opacity duration-500 ease-in-out md:gap-8 lg:gap-12 ${
-              idx === safeIndex ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
-            }`}
+            className={`col-start-1 row-start-1 grid w-full grid-cols-2 items-end justify-items-center gap-3 transition-opacity duration-500 ease-in-out md:gap-8 lg:gap-12 ${idx === safeIndex ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+              }`}
           >
             <PersonCard member={left} />
             {right && <PersonCard member={right} />}
