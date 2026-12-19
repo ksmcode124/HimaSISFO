@@ -9,6 +9,8 @@ export interface kabinet_theme {
   text: string;
   text_gradient: string;
   background: string;
+  background_deep: string;
+  background_gradient: string;
   navbar: {
     background: string;
     link_text: string;
@@ -35,6 +37,8 @@ function theme_from_palette(p: {
     text: p.text,
     text_gradient: `linear-gradient(to bottom, ${p.text}, ${p.secondary})`,
     background: p.background,
+    background_deep: p.background,
+    background_gradient: `linear-gradient(180deg, ${p.background} 0%, ${p.background} 100%)`,
     navbar: {
       background: p.background,
       link_text: p.text,
@@ -60,6 +64,8 @@ export const default_theme: kabinet_theme = {
   // default_theme
   text_gradient: "linear-gradient(to bottom, var(--color-primary-blue-dark), var(--color-primary-blue-normal))",
   background: "var(--color-white-light)",
+  background_deep: "var(--color-white-light)",
+  background_gradient: "linear-gradient(180deg, var(--color-white-light) 0%, var(--color-white-light) 100%)",
   gradient:
     "linear-gradient(to bottom, var(--color-primary-blue-dark-hover), var(--color-secondary-blue-dark-hover))",
   navbar: {
@@ -86,6 +92,9 @@ export const kabinet_theme_by_id: Record<number, kabinet_theme> = {
     text: "var(--color-secondary-violet-normal)",
     text_gradient: "linear-gradient(to bottom, #4F384D 0%, #994D93 100%)",
     background: "var(--color-primary-brown-light)",
+    background_deep: "var(--color-kabinet-advaya-background-end)",
+    background_gradient:
+      "linear-gradient(180deg, var(--color-kabinet-advaya-background-start) 7%, var(--color-kabinet-advaya-background-end) 100%)",
     navbar: {
       background: "var(--color-primary-brown-light)",
       link_text: "var(--color-primary-brown-normal-active)",
@@ -116,6 +125,8 @@ export function theme_css_vars(t: kabinet_theme): CSSProperties {
     "--kabinet-gradient-text": t.text_gradient,
     "--kabinet-text": t.text,
     "--kabinet-bg": t.background,
+    "--kabinet-bg-deep": t.background_deep,
+    "--kabinet-bg-gradient": t.background_gradient,
   } as CSSProperties;
 }
 

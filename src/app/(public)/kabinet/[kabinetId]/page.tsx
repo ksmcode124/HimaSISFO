@@ -6,7 +6,6 @@ import { useParams } from "next/navigation";
 import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 import { Spinner } from "@/components/ui/spinner";
 import {
-    WaveDivider,
     KabinetHeroSection,
     FilosofiSection,
     IntiHimpunanSection,
@@ -84,7 +83,6 @@ export default function Page() {
                         borderGradient: "var(--kabinet-gradient-dept-card-button)",
                     }}
                 />
-                <WaveDivider />
                 <IntiHimpunanSection
                     data={raw.kabinet.departemenInti}
                     colorMap={{

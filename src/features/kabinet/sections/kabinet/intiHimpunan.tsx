@@ -1,3 +1,86 @@
-export default function IntiHimpunanSection(_props: Record<string, unknown>) {
-  return null;
+import WaveDivider from "../../components/ornaments/waveDivider";
+import CarouselPeople from "../../components/carouselPeople";
+import type { IntiMember } from "../../components/personCard";
+import type { DepartemenInti } from "@/lib/types/interface";
+
+export type IntiColorMap = {
+  text?: string;
+  carouselButton?: string;
+  pagination?: string;
+  ornament1?: string;
+  ornament4?: string;
+  gradientIntiBackground?: string;
+  borderBottom?: string;
+};
+
+type Props = {
+  data?: DepartemenInti;
+  colorMap?: IntiColorMap;
+  anggota?: IntiMember[];
+  logoSrc?: string;
+};
+
+const default_logo = "/assets/kabinet/advayaCita/inti/logo.webp";
+const default_bg = "/assets/kabinet/advayaCita/inti/backgroundInti.webp";
+
+const default_anggota: IntiMember[] = [
+  { id: 1, nama_anggota: "M. Ghaffari", jabatan: "Ketua Himpunan", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Muhammad Ghaffari (Kahim) 1.png" },
+  { id: 2, nama_anggota: "Anita Rahma", jabatan: "Wakil Ketua Himpunan", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Anita Deni Rahmawati (Wakahim) 1.png" },
+  { id: 3, nama_anggota: "Ikke Surya N.", jabatan: "Sekretaris I", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Ikke Surya Ningsih (Sekretaris I) 1.png" },
+  { id: 4, nama_anggota: "Robihul Ihsan L.", jabatan: "Sekretaris II", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Robihul Ihsan Lavano (Sekretaris II) 1.png" },
+  { id: 5, nama_anggota: "Aleyda Azkia F.", jabatan: "Bendahara I", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Aleyda Azkia Firani Masyithah (Bendahara I) 1.png" },
+  { id: 6, nama_anggota: "Anindya Z. A.", jabatan: "Bendahara II", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Anindya Zahir Adianputri (Bendahara II) 1.png" },
+];
+
+export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }: Props) {
+  const members = data?.anggota?.length ? data.anggota : (anggota ?? default_anggota);
+  const resolvedLogo = data?.logo_departemen || logoSrc || default_logo;
+
+  return (
+    <section
+      className="relative w-full overflow-hidden pb-16 md:pb-24"
+      style={{
+        backgroundColor: "var(--kabinet-bg, #FDF0E9)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
+        style={{
+          top: "35vw",
+          backgroundImage: `url('${default_bg}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center top",
+          backgroundRepeat: "no-repeat",
+          maskImage: "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+        }}
+      />
+      <WaveDivider className="relative z-10" />
+
+      <div className="relative z-20 mx-auto -mt-[20vw] flex max-w-6xl flex-col items-center px-4 pt-4 md:-mt-[10vw] md:pt-8">
+        {resolvedLogo ? (
+          <img
+            src={resolvedLogo}
+            alt="Logo Inti Himpunan"
+            draggable={false}
+            className="pointer-events-none mb-3 h-[150px] w-[150px] select-none object-contain"
+          />
+        ) : (
+          <div className="mb-3 h-[70px] w-[70px]" aria-hidden />
+        )}
+
+        <h2
+          className="mb-6 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+          style={{
+            backgroundImage: "linear-gradient(180deg, #4F384D 0%, #994D93 100%)",
+          }}
+        >
+          Inti Himpunan
+        </h2>
+
+        <CarouselPeople anggota={members} colorMap={colorMap} />
+      </div>
+    </section>
+  );
 }
