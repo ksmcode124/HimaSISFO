@@ -24,12 +24,12 @@ const default_logo = "/assets/kabinet/advayaCita/inti/logo.webp";
 const default_bg = "/assets/kabinet/advayaCita/inti/backgroundInti.webp";
 
 const default_anggota: IntiMember[] = [
-  { id: 1, nama_anggota: "M. Ghaffari", jabatan: "Ketua Himpunan", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Muhammad Ghaffari (Kahim) 1.png" },
-  { id: 2, nama_anggota: "Anita Rahma", jabatan: "Wakil Ketua Himpunan", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Anita Deni Rahmawati (Wakahim) 1.png" },
-  { id: 3, nama_anggota: "Ikke Surya N.", jabatan: "Sekretaris I", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Ikke Surya Ningsih (Sekretaris I) 1.png" },
-  { id: 4, nama_anggota: "Robihul Ihsan L.", jabatan: "Sekretaris II", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Robihul Ihsan Lavano (Sekretaris II) 1.png" },
-  { id: 5, nama_anggota: "Aleyda Azkia F.", jabatan: "Bendahara I", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Aleyda Azkia Firani Masyithah (Bendahara I) 1.png" },
-  { id: 6, nama_anggota: "Anindya Z. A.", jabatan: "Bendahara II", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Anindya Zahir Adianputri (Bendahara II) 1.png" },
+  { id: 1, nama_anggota: "M. Ghaffari", jabatan: "Ketua Himpunan", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Muhammad Ghaffari (Kahim) 1.webp" },
+  { id: 2, nama_anggota: "Anita Rahma", jabatan: "Wakil Ketua Himpunan", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Anita Deni Rahmawati (Wakahim) 1.webp" },
+  { id: 3, nama_anggota: "Ikke Surya N.", jabatan: "Sekretaris I", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Ikke Surya Ningsih (Sekretaris I) 1.webp" },
+  { id: 4, nama_anggota: "Robihul Ihsan L.", jabatan: "Sekretaris II", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Robihul Ihsan Lavano (Sekretaris II) 1.webp" },
+  { id: 5, nama_anggota: "Aleyda Azkia F.", jabatan: "Bendahara I", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Aleyda Azkia Firani Masyithah (Bendahara I) 1.webp" },
+  { id: 6, nama_anggota: "Anindya Z. A.", jabatan: "Bendahara II", foto_anggota: "/assets/kabinet/advayaCita/inti/orang/Anindya Zahir Adianputri (Bendahara II) 1.webp" },
 ];
 
 export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }: Props) {
