@@ -1,18 +1,14 @@
-// import { StepCard } from "@/features/administrasi/components/stepCard";
+import SanggahUkt from "@/features/administrasi/sections/sanggahUkt";
+import DaftarSeminar from "@/features/administrasi/sections/daftarSeminar";
 import RepeatingBackground from "@/features/administrasi/components/repeatingBackground";
-// import { GapGelombang } from "@/features/administrasi/components/gapGelombang";
 
 export default function AdministrasiPage() {
   return (
-  
-    <section className="flex min-h-[100svh] flex-col items-center justify-center">
+    <section className="flex min-h-[100svh] w-full flex-col">
       <RepeatingBackground>
-    
-      {/* <GapGelombang className="w-full h-auto" /> */}
-      <></>
-    
+        <SanggahUkt />
+        <DaftarSeminar />
       </RepeatingBackground>
     </section>
-    
   );
 }
