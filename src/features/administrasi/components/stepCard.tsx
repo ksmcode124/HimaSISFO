@@ -17,7 +17,7 @@ export function StepCard({
 }: StepCardProps) {
   return (
     <div
-      className={`relative w-full max-w-[161px] min-h-[58px] sm:max-w-[310px] sm:min-h-[112px] lg:max-w-[473px] lg:min-h-[171px] flex flex-col select-none ${className}`}
+      className={`relative w-full max-w-[161px] h-[58px] sm:h-auto sm:max-w-[310px] sm:min-h-[112px] lg:max-w-[473px] lg:min-h-[171px] flex flex-col select-none ${className}`}
     >
       {/* Layer 1: Latar belakang gradien Linear (#F07E48 0% -> #945739 100%) + Drop Shadow */}
       <div
@@ -26,7 +26,7 @@ export function StepCard({
           background: "linear-gradient(to bottom, #F07E48 0%, #945739 100%)",
         }}
       >
-        <span className="font-[poppins] text-white text-[14.27px] sm:text-[26px] lg:text-[42px] font-bold leading-none tracking-tight">
+        <span className="font-title text-center text-[#FFFFFF] text-[14.27px] sm:text-[26px] lg:text-[42px] font-bold uppercase leading-none tracking-normal">
           {number}
         </span>
       </div>
@@ -69,6 +69,7 @@ export function StepCard({
 
           {badge && <div className="shrink-0">{badge}</div>}
         </div>
+        {badge}
       </div>
     </div>
   );

@@ -22,6 +22,7 @@ export { PelayananAdministratifSection } from "./sections/pelayananAdministratif
 export { PendaftaranMainSection } from "./sections/pendaftaranMainSection"
 export { PengumumanMainSection } from "./sections/pengumumanMainSection"
 export { PendaftaranVerifikasiDetailSection } from "./sections/pendaftaranVerifikasiDetailSection"
+export { YudisiumSection } from "./sections/yudisium"
 
 
 // COMPONENTS (UI)
@@ -46,4 +47,7 @@ export * from "./types/hero"
 export * from "./types/section"
 export * from "./types/content"
 export * from "./types/ui"
+
+// SERVICES & TEMPORARY DATA (NEW ADMINISTRASI)
+export * from "./services/administrasi"
 

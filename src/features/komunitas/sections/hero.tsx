@@ -14,10 +14,12 @@ export default function HeroSection({
   deskripsi,
   fotoBanner,
   iconKomunitas,
-  titleFontSize = "96px",
+  titleFontSize,
 }: HeroSectionProps) {
   const shortName = namaKomunitas.replace(/^komunitas\s+/i, "");
-  const numericFontSize = parseInt(titleFontSize, 10) || 96;
+  const resolvedFontSize =
+    titleFontSize ?? (shortName.toLowerCase() === "arak-arakan" ? "86px" : "96px");
+  const numericFontSize = parseInt(resolvedFontSize, 10) || 96;
   const mobileFontSize = `calc((100vw - 60px) * ${numericFontSize} / 1055)`;
   const mdFontSize = `${Math.round((numericFontSize * 720) / 1055)}px`;
 
@@ -66,12 +68,12 @@ export default function HeroSection({
         </div>
 
         <div
-          className="mt-3 flex w-full items-center justify-between gap-1.5 sm:mt-4 sm:gap-3 md:mt-6 lg:mt-8 lg:gap-4"
+          className="mt-3 flex w-full items-center justify-between gap-1.5 sm:mt-4 sm:gap-3 md:mt-6 lg:mt-8 lg:gap-2"
           style={
             {
               "--title-fs-mobile": mobileFontSize,
               "--title-fs-md": mdFontSize,
-              "--title-fs-lg": titleFontSize,
+              "--title-fs-lg": resolvedFontSize,
             } as React.CSSProperties
           }
         >

@@ -91,7 +91,7 @@ export default function NavigationBar() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 onClick={() => set_open((v) => !v)}
-                className="relative z-10 flex size-10 items-center justify-center rounded-lg text-(--nav-link) md:hidden"
+                className="relative z-10 flex size-10 items-center justify-center rounded-lg text-(--nav-link) md:hidden shadow-[0_4px_13.8px_0_rgba(43,43,43,0.25)]"
             >
                 {open ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
@@ -99,7 +99,7 @@ export default function NavigationBar() {
             {/* ini desktop */}
             <nav
                 aria-label="Main navigation"
-                className="mx-auto hidden h-16 w-full max-w-[1055px] items-center justify-between gap-4 rounded-2xl bg-(--nav-bg) px-5 shadow-[0_px_20px_rgba(0,0,0,0.12)] md:flex"
+                className="mx-auto hidden h-16 w-full max-w-[1055px] items-center justify-between gap-4 rounded-2xl bg-(--nav-bg) px-5 shadow-[0_4px_13.8px_0_rgba(43,43,43,0.25)] md:flex"
             >
 
                 {/* logo */}
