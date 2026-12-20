@@ -13,8 +13,6 @@ export default function AdministrasiPage() {
   
     <section className="relative overflow-hidden flex min-h-[100svh] flex-col items-center justify-center">
       <RepeatingBackground className="max-w-full relative">
-      {/* <StepCard/> */}
-      
       <HeroSection />
       <GapGelombang className="z-20 absolute mt-[-75px] lg:mt-[-280px] xl:mt-[-330px]"/>
       <SanggahUkt />
