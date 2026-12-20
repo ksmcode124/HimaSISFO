@@ -3,6 +3,7 @@ import React from "react";
 interface StepCardProps {
   number: string;
   title: React.ReactNode;
+  subItems?: string[];
   badge?: React.ReactNode;
   className?: string;
 }
@@ -10,6 +11,7 @@ interface StepCardProps {
 export function StepCard({
   number,
   title,
+  subItems,
   badge,
   className = "",
 }: StepCardProps) {
@@ -29,7 +31,7 @@ export function StepCard({
         </span>
       </div>
 
-      {/* Layer 2: Kartu putih utama di bagian atas-kanan + Drop Shadow (fleksibel mengikuti panjang teks) */}
+      {/* Layer 2: Kartu putih utama di bagian atas-kanan + Drop Shadow */}
       <div className="relative flex-1 flex items-center ml-[10px] mb-[6px] sm:ml-[20px] sm:mb-[11px] lg:ml-[30px] lg:mb-[16px] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)]">
         <svg
           viewBox="0 0 443 155"
@@ -52,11 +54,20 @@ export function StepCard({
           />
         </svg>
 
-        {/* Konten Teks (ruang aman proporsional 379x130 pada desktop) */}
-        <div className="relative z-10 w-full min-h-[52px] sm:min-h-[85px] lg:min-h-[130px] flex items-center pl-[33px] pr-2 py-0.5 sm:pl-[82px] sm:pr-5 sm:py-3 lg:pl-[122px] lg:pr-7 lg:py-3.5">
-          <div className="w-full font-title text-[#000000] text-[5px] sm:text-[11px] lg:text-[16px] font-medium uppercase leading-none sm:leading-snug lg:leading-none tracking-normal break-words [overflow-wrap:anywhere]">
-            {title}
+        {/* Konten Teks + Badge */}
+        <div className="relative z-10 w-full min-h-[49px] sm:min-h-[85px] lg:min-h-[130px] flex items-center justify-between gap-2 pl-[44px] pr-2.5 py-2 sm:pl-[82px] sm:pr-5 sm:py-3 lg:pl-[122px] lg:pr-7 lg:py-3.5">
+          <div className="min-w-0 flex-1 text-[#1A1A1A] text-[7px] sm:text-[11px] lg:text-[16px] font-medium uppercase leading-tight sm:leading-snug tracking-wide break-words [overflow-wrap:anywhere]">
+            <div>{title}</div>
+            {subItems && subItems.length > 0 && (
+              <ul className="mt-1 list-disc pl-3 normal-case text-[6.5px] sm:text-[10px] lg:text-[14px]">
+                {subItems.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            )}
           </div>
+
+          {badge && <div className="shrink-0">{badge}</div>}
         </div>
         {badge}
       </div>
