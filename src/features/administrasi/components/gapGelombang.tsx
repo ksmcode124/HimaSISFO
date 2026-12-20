@@ -11,7 +11,7 @@ export function GapGelombang({ className = "" }: GapGelombangProps) {
       className={`relative z-0 w-full overflow-hidden select-none pointer-events-none ${className}`}
     >
       <Image
-        src="/assets/administrasi/gapGelombang.svg" // <-- Alamat foto ditaruh di sini
+        src="/assets/administrasi/gapGelombang.svg" 
         alt="Gap Gelombang"
         width={1280}
         height={677}
