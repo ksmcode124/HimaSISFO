@@ -55,11 +55,11 @@ export function StepCard({
         </svg>
 
         {/* Konten Teks + Badge */}
-        <div className="relative z-10 w-full min-h-[49px] sm:min-h-[85px] lg:min-h-[130px] flex items-center justify-between gap-2 pl-[44px] pr-2.5 py-2 sm:pl-[82px] sm:pr-5 sm:py-3 lg:pl-[122px] lg:pr-7 lg:py-3.5">
-          <div className="min-w-0 flex-1 text-[#1A1A1A] text-[7px] sm:text-[11px] lg:text-[16px] font-medium uppercase leading-tight sm:leading-snug tracking-wide break-words [overflow-wrap:anywhere]">
+        <div className="relative z-10 w-full min-h-[50px] sm:min-h-[85px] lg:min-h-[150px] flex items-center justify-between pl-[35px] pr-2.5 py-2 sm:pl-[42px] sm:pr-5 sm:py-3 lg:pl-[100px] lg:pr-7 lg:py-3.5">
+          <div className="min-w-0 flex-1 text-[#1A1A1A] text-[5px] sm:text-[10px] lg:text-[16px] font-medium uppercase leading-tight sm:leading-snug tracking-wide break-words [overflow-wrap:anywhere]">
             <div>{title}</div>
             {subItems && subItems.length > 0 && (
-              <ul className="mt-1 list-disc pl-3 normal-case text-[6.5px] sm:text-[10px] lg:text-[14px]">
+              <ul className="mt-1 list-disc pl-3 normal-case text-[5px] sm:text-[10px] lg:text-[16px]">
                 {subItems.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}

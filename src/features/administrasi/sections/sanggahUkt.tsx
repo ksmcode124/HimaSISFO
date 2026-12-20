@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { StepCard } from "../components/stepCard";
-import { GapGelombang } from "../components/gapGelombang";
+// import { GapGelombang } from "../components/gapGelombang";
 import { get_administrasi_by_slug } from "../services/administrasi";
 import type { administrasi_link } from "../services/administrasi";
 
@@ -48,29 +48,21 @@ export default function SanggahUkt() {
 
   return (
     <section className="relative w-full overflow-hidden">
-      {/* Background Gelombang */}
-      <div className="pointer-events-none absolute left-0 top-0 z-0 w-full">
-        <GapGelombang />
-      </div>
-
-      {/* Background Gelombang */}
-      <div className="pointer-events-none absolute left-0 top-0 z-0 w-full">
-        <GapGelombang />
-      </div>
-
+      
       {/* Konten Utama */}
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 pt-[50vw] sm:px-8 sm:pt-[40vw] lg:px-12 lg:pt-[35vw]">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="text-center">
-          <h1 className="font-heading text-[27px] font-bold uppercase leading-tight text-[#503750] drop-shadow-[2px_3px_2px_rgba(0,0,0,0.25)] sm:text-[40px] lg:text-[52px]">
+          <h1 className="font-heading text-center text-[28px] font-extrabold uppercase leading-none tracking-normal text-[#51374F] drop-shadow-[1.02px_1.36px_1.53px_rgba(0,0,0,0.35)] sm:text-5xl sm:drop-shadow-[2px_2.6px_3px_rgba(0,0,0,0.35)] lg:display2 lg:leading-none lg:drop-shadow-[3px_4px_4.5px_rgba(0,0,0,0.35)]">
             PENGAJUAN SANGGAH
             <br />
             UKT
           </h1>
 
+
           {/* Penjelasan Sanggah UKT */}
           <div className="mx-auto mt-10 max-w-[900px] sm:mt-12 lg:mt-14">
-            <h2 className="font-heading text-base font-bold text-[#503750] sm:text-xl lg:text-2xl">
+            <h2 className="font-heading text-base font-extrabold text-[#503750] sm:text-xl lg:text-2xl">
               KAPAN KITA BISA MELAKUKAN SANGGAH UKT?
             </h2>
 
@@ -89,7 +81,7 @@ export default function SanggahUkt() {
 
         {/* Alur Pengajuan */}
         <div className="mt-12 sm:mt-14 lg:mt-16">
-          <h2 className="mb-6 text-center font-heading text-xl font-bold text-[#503750] sm:mb-8 sm:text-2xl lg:mb-10 lg:text-3xl">
+          <h2 className="mb-6 text-center font-heading text-xl font-extrabold text-[#503750] sm:mb-8 sm:text-2xl lg:mb-10 lg:text-3xl">
             Alur Pengajuan
           </h2>
 
