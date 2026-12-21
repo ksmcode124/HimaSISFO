@@ -110,7 +110,7 @@ export default function SanggahUkt() {
                     rel="noopener noreferrer"
                     aria-label={`Buka ${link.label}`}
                     title={`Buka ${link.label}`}
-                    className="block transition-transform hover:scale-110"
+                    className="absolute right-[4.69px] top-[3.75px] z-20 flex h-[13px] w-[13px] items-center justify-center overflow-hidden rounded-full border border-[#F6B17F] bg-gradient-to-b from-[#F5B93D] to-[#D98A2B] shadow-[1px_0_6px_1px_#FEEE06] sm:right-[9px] sm:top-[7px] sm:h-[24px] sm:w-[24px] lg:right-[14px] lg:top-[10px] lg:h-[36px] lg:w-[36px] lg:shadow-[1px_0_10px_1px_#FEEE06]"
                   >
                     {emblem}
                   </a>

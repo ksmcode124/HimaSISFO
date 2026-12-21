@@ -81,20 +81,19 @@ export default function DaftarSeminar() {
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12">
         {/* Judul utama */}
         <div className="mx-auto w-full max-w-[977px] text-center">
-          <h1 className="font-heading text-[27px] font-bold leading-tight text-[#51374F] drop-shadow-[2px_3px_2px_rgba(0,0,0,0.3)] sm:text-[40px] lg:text-[52px]">
-            DAFTAR SEMINAR
-            <br />
-            TUGAS AKHIR
-          </h1>
+          <h2 className="font-heading text-center text-[28px] font-extrabold uppercase leading-tight tracking-tight text-[#51374F] drop-shadow-[3px_4px_4.5px_rgba(0,0,0,0.35)] sm:text-5xl lg:display2 lg:leading-tight">
+          {data.title}
+        </h2>
         </div>
 
         {/* Persyaratan Seminar */}
         <div className="mx-auto mt-8 w-full max-w-[1056px] sm:mt-10 lg:mt-12">
-          <h2 className="text-center font-heading text-[16px] font-bold leading-snug text-[#51374F] drop-shadow-[1px_2px_1px_rgba(0,0,0,0.2)] sm:text-[21px] lg:text-[27px]">
-            APA SAJA SYARAT DAFTAR SEMINAR TUGAS AKHIR?
-          </h2>
+    
+          <h3 className="font-heading text-center text-[14px] font-bold uppercase leading-snug tracking-[0.6px] text-[#51374F] drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)] mt-[12px] sm:mt-8 sm:text-xl lg:mt-[20px] lg:text-[40px] lg:leading-[16px]">
+          APA SAJA SYARAT DAFTAR SEMINAR TUGAS AKHIR?
+          </h3>
 
-          <div className="mx-auto mt-7 w-full max-w-[1056px] space-y-6 font-heading text-[11px] leading-relaxed text-[#51374F] sm:mt-8 sm:space-y-7 sm:text-[14px] lg:mt-9 lg:space-y-8 lg:text-[16px]">
+          <div className="mx-auto mt-3 w-full max-w-[1056px] space-y-6 font-heading text-[11px] leading-relaxed text-[#51374F] sm:mt-8 sm:space-y-7 sm:text-[14px] lg:mt-9 lg:space-y-8 lg:text-[16px]">
             {/* Persyaratan 1 */}
             <div>
               <h3 className="text-[14px] font-bold leading-tight sm:text-[15px] lg:text-[20px]">
@@ -165,9 +164,9 @@ export default function DaftarSeminar() {
 
         {/* Alur Pengajuan */}
         <div className="mt-12 sm:mt-14 lg:mt-16">
-          <h2 className="text-center font-heading text-[16px] font-bold leading-snug text-[#51374F] drop-shadow-[1px_2px_1px_rgba(0,0,0,0.2)] sm:text-[21px] lg:text-[27px]">
-            ALUR PENGAJUAN
-          </h2>
+          <h3 className="font-heading text-center text-[14px] font-bold uppercase leading-snug tracking-[0.6px] text-[#51374F] drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)] mt-[20px] sm:text-xl lg:mt-[70px] lg:text-[40px] lg:leading-[16px]">
+          ALUR PENGAJUAN
+          </h3>
 
           {/* Grid Step Card: 2 kolom x 2 baris di mobile */}
           <div className="mx-auto mt-5 grid max-w-[1100px] grid-cols-2 gap-x-3 gap-y-6 sm:mt-7 sm:gap-x-8 sm:gap-y-10 lg:mt-10 lg:gap-x-12 lg:gap-y-12">
