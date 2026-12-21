@@ -9,16 +9,19 @@ const kabinet_list = [
     {
         id_kabinet: 1,
         nama_kabinet: "Advaya Cita",
+        tahun_kerja: "2026/2027",
         tagline: "Satu Cita, Satu Gerak, Satu Dampak",
     },
     {
         id_kabinet: 2,
         nama_kabinet: "Gelora Harmoni",
+        tahun_kerja: "2025/2026",
         tagline: "Satu Hati untuk Sistem Informasi",
     },
     {
         id_kabinet: 3,
         nama_kabinet: "Aksaya Patra",
+        tahun_kerja: "2024/2025",
         tagline: "Sinergikan Potensi, Wujudkan Mimpi",
     },
 ];
@@ -30,20 +33,21 @@ export const MOCK_BY_KABINET_ID: Record<string, KabinetResponse> = {
             id: 1,
             foto_kabinet: `${advaya_dir}/kabinet1.webp`,
             nama_kabinet: "Advaya Cita",
+            tahun_kerja: "2026/2027",
             tagline: "Satu Cita, Satu Gerak, Satu Dampak",
             logo: `${advaya_dir}/logo/logo.webp`,
             elemen_logo: [
-                {
-                    id: 1,
-                    nama_elemen: "Lingkaran",
-                    gambar_elemen: `${advaya_dir}/logo/lingkaran.webp`,
-                    deskripsi_elemen: "Melambangkan ajaran Advaita (tiada dualitas), di mana seluruh anggota meleburkan ego pribadi demi pengabdian tunggal yang utuh pada satu jiwa kabinet."
-                },
                 {
                     id: 2,
                     nama_elemen: "Jatayu",
                     gambar_elemen: `${advaya_dir}/logo/jatayu.webp`,
                     deskripsi_elemen: "Menegaskan identitas Sistem Informasi melalui simbol konektor alur yang menyatukan berbagai proses berbeda agar tetap sinkron dalam satu sistem yang terintegrasi."
+                },
+                {
+                    id: 1,
+                    nama_elemen: "Lingkaran",
+                    gambar_elemen: `${advaya_dir}/logo/lingkaran.webp`,
+                    deskripsi_elemen: "Melambangkan ajaran Advaita (tiada dualitas), di mana seluruh anggota meleburkan ego pribadi demi pengabdian tunggal yang utuh pada satu jiwa kabinet."
                 },
                 {
                     id: 3,
@@ -52,7 +56,7 @@ export const MOCK_BY_KABINET_ID: Record<string, KabinetResponse> = {
                     deskripsi_elemen: "Merepresentasikan 9 departemen pilar kabinet yang saling bersinergi membentuk kesatuan sayap yang kokoh untuk menerbangkan visi bersama."
                 },
             ],
-            desc: "Advaya berarti tunggal atau tiada duanya, simbol kesatuan seluruh anggota dalam satu jiwa kabinet.\nCita berarti harapan dan tujuan, arah bersama untuk mewadahi aspirasi dan inovasi mahasiswa Sistem Informasi.",
+            deskripsi: "Advaya berarti tunggal atau tiada duanya, simbol kesatuan seluruh anggota dalam satu jiwa kabinet.\nCita berarti harapan dan tujuan, arah bersama untuk mewadahi aspirasi dan inovasi mahasiswa Sistem Informasi.",
             visi: "Mewujudkan Himpunan Sistem Informasi yang responsif dan mampu memperjuangkan aspirasi mahasiswa/i serta menjadi wadah pengembangan potensi akademik maupun non-akademik, melalui penguatan fondasi internal organisasi.",
             misi: [
                 "1. Membangun sistem kerja internal yang profesional dan kolaboratif melalui penyelarasan tugas dan fungsi, penguatan koordinasi antar-departemen, serta penerapan manajemen organisasi yang efektif dan transparan.",

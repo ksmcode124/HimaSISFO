@@ -7,6 +7,8 @@ import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 import { Spinner } from "@/components/ui/spinner";
 import {
     KabinetHeroSection,
+    ProfileKabinetSection,
+    TentangKabinetSection,
     FilosofiSection,
     IntiHimpunanSection,
     DepartemenListSection,
@@ -66,6 +68,8 @@ export default function Page() {
                         ornament5: "var(--kabinet-gradient-ornament-5)",
                     }}
                 />
+                <ProfileKabinetSection currentKabinet={currentKabinet} />
+                <TentangKabinetSection currentKabinet={currentKabinet} />
                 <FilosofiSection
                     data={currentKabinet}
                     kabinet={kabinet}
