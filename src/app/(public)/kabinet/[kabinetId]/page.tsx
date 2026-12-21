@@ -1,13 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
+import { useNavbarTheme } from "@/features/navigation";
 import { useParams } from "next/navigation";
 import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 import { Spinner } from "@/components/ui/spinner";
 import {
     KabinetHeroSection,
+    ProfileKabinetSection,
+    TentangKabinetSection,
     FilosofiSection,
     IntiHimpunanSection,
     DepartemenListSection,
+    WaveDivider,
 } from "@/features/kabinet";
 import { ShellLayer } from "@/components/layout/shellLayer";
 import { ThemeProvider } from "@/features/kabinet/components/themeProvider";
@@ -15,10 +20,17 @@ import { translateToSlug } from "@/lib/utils/translateSlug";
 import { get_kabinet_theme } from "@/lib/theme/kabinetTheme";
 
 export default function Page() {
+    const { set_theme, reset_theme } = useNavbarTheme();
+
     const params = useParams();
     const kabinetId = params.kabinetId as string;
-
     const { displayData, isLoading, isError } = useKabinetDisplay(kabinetId);
+
+    useEffect(() => {
+        if (!displayData) return;
+        set_theme(get_kabinet_theme(displayData.currentKabinet.id));
+        return () => reset_theme();
+    }, [displayData, set_theme, reset_theme]);
 
     if (isLoading) {
         return (
@@ -43,7 +55,7 @@ export default function Page() {
     const theme = get_kabinet_theme(currentKabinet.id);
     return (
         <ThemeProvider theme={theme}>
-            <ShellLayer backgroundColor={"var(--kabinet-bg)"}>
+            <ShellLayer backgroundColor={"var(--kabinet-bg)"} className="min-h-screen">
                 <KabinetHeroSection
                     currentKabinet={currentKabinet}
                     kabinetList={kabinetList}
@@ -57,6 +69,11 @@ export default function Page() {
                         ornament5: "var(--kabinet-gradient-ornament-5)",
                     }}
                 />
+                <div aria-hidden className="relative z-20 h-0 lg:hidden">
+                    <WaveDivider className="absolute inset-x-0 top-0 -translate-y-1/2" />
+                </div>
+                <ProfileKabinetSection currentKabinet={currentKabinet} />
+                <TentangKabinetSection currentKabinet={currentKabinet} />
                 <FilosofiSection
                     data={currentKabinet}
                     kabinet={kabinet}

@@ -109,7 +109,7 @@ export async function GET(
       );
     }
 
-    const response: KabinetResponse = {
+    const response = {
       kabinet: {
         id: kabinet.id_kabinet,
         nama_kabinet: kabinet.nama_kabinet,
