@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Plus_Jakarta_Sans, Poppins, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Poppins, Inter, Epilogue } from "next/font/google";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -20,6 +20,13 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const epilogue = Epilogue({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-epilogue-src",
   display: "swap",
 });
 
@@ -82,7 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id"
-      className={`${jakarta.variable} ${poppins.variable} ${inter.variable}`}
+      className={`${jakarta.variable} ${poppins.variable} ${inter.variable} ${epilogue.variable}`}
       suppressHydrationWarning
     >
       <head>
