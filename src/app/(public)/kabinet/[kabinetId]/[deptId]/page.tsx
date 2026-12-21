@@ -57,10 +57,19 @@ export default function page() {
         <KabinetHeroSection
           currentKabinet={currentKabinet}
           kabinetList={kabinetList}
+          colorMap={{
+            heroBackground: "var(--kabinet-gradient-hero-background)",
+            titleText: "var(--kabinet-gradient-name-text)",
+            layerBackground: "var(--kabinet-gradient-layer-background)",
+            pita: "var(--kabinet-gradient-pita)",
+            ornament2: "var(--kabinet-gradient-ornament-2)",
+            ornament3: "var(--kabinet-gradient-ornament-3)",
+            ornament5: "var(--kabinet-gradient-ornament-5)",
+          }}
         />
-        <ProfileKabinetSection data={currentKabinet} />
+        <ProfileKabinetSection currentKabinet={currentKabinet} />
         <FilosofiSection data={currentKabinet} />
-        <TentangKabinetSection data={currentKabinet} />
+        <TentangKabinetSection currentKabinet={currentKabinet} />
         <IntiHimpunanSection data={currentKabinet.departemenInti} />
         <DepartemenListSection
           kabinetId={String(currentKabinet.id)}
