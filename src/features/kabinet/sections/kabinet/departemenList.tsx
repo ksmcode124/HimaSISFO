@@ -46,12 +46,14 @@ export default function DepartemenListSection({ data, kabinetId }: Props) {
 
   return (
     <section
-      className="relative w-full overflow-hidden pt-14 pb-[346px] md:pt-20 md:pb-[281px]"
+      className="relative w-full overflow-hidden pt-14 pb-16 md:pt-20 md:pb-[281px]"
       style={{
         backgroundColor: "var(--kabinet-departemen-bg, #F0D7CB)",
       }}
     >
-      <StainTexture />
+      <div className="hidden md:block">
+        <StainTexture />
+      </div>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4">
         <div className="relative mb-10 flex w-[230px] items-center justify-center sm:w-[280px] md:mb-16 md:h-[120px] md:w-[644px]">

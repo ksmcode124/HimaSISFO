@@ -57,8 +57,9 @@ export interface Kabinet {
   id: number;
   foto_kabinet: string | null;
   nama_kabinet: string;
-  tagline: string;
-  desc: string;
+  tahun_kerja: string;
+  tagline?: string | null;
+  deskripsi: string | null;
   visi: string | null;
   misi: string | null;
   logo: string | null;
@@ -71,8 +72,6 @@ export interface KabinetResponse {
   kabinet: Kabinet;
   departemen: DepartemenListItem[];
   kabinetList: KabinetListItem[];
-  tahun_kerja: string;
-  tagline?: string | null;
 }
 
 // Response API

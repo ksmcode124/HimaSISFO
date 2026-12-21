@@ -12,6 +12,7 @@ import {
     FilosofiSection,
     IntiHimpunanSection,
     DepartemenListSection,
+    WaveDivider,
 } from "@/features/kabinet";
 import { ShellLayer } from "@/components/layout/shellLayer";
 import { ThemeProvider } from "@/features/kabinet/components/themeProvider";
@@ -68,6 +69,9 @@ export default function Page() {
                         ornament5: "var(--kabinet-gradient-ornament-5)",
                     }}
                 />
+                <div aria-hidden className="relative z-20 h-0 lg:hidden">
+                    <WaveDivider className="absolute inset-x-0 top-0 -translate-y-1/2" />
+                </div>
                 <ProfileKabinetSection currentKabinet={currentKabinet} />
                 <TentangKabinetSection currentKabinet={currentKabinet} />
                 <FilosofiSection

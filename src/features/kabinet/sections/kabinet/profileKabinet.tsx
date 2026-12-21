@@ -18,7 +18,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
   return (
     <section
       id="profil-kabinet"
-      className="@container relative w-full overflow-hidden [--u:1px] lg:[--u:calc(100cqw/1280)]"
+      className="@container relative w-full overflow-x-clip [--u:1px] lg:overflow-hidden lg:[--u:calc(100cqw/1280)]"
       style={
         {
           "--profil-bg":
@@ -30,7 +30,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
       {/* Lanjutan gelombang hero */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-[220px] z-0 lg:top-[calc(-263*var(--u))]"
+        className="pointer-events-none absolute inset-x-0 z-0 hidden lg:top-[calc(-263*var(--u))] lg:block"
       >
         <WaveDivider />
       </div>
@@ -57,6 +57,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
           <rect width="1280" height="946" style={{ fill: "var(--profil-bg)" }} />
           <image
             href={`${asset_dir}/blobPattern.webp`}
+            y="100"
             width="1280"
             height="946"
             preserveAspectRatio="xMidYMid slice"
@@ -68,25 +69,20 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
 
       {/* Awan: mobile dan desktop */}
       <Cloud
-        side="right"
-        className="z-[2] lg:hidden top-[653px] left-[221px] w-[289px] rotate-[-5.74deg]"
-      />
-      <Cloud
         side="left"
-        className="z-[2] lg:hidden top-[958px] left-[-141px] w-[289px] rotate-[171.18deg]"
+        className="z-[2] hidden lg:block lg:top-[calc(510*var(--u))] lg:left-[calc(-65*var(--u))] lg:w-[calc(640*var(--u))]"
       />
       <Cloud
         side="right"
-        className="z-[2] lg:hidden top-[1261px] left-[235px] w-[272px] rotate-[1.84deg]"
+        className="z-[2] hidden lg:block lg:top-[calc(500*var(--u))] lg:right-[calc(-55*var(--u))] lg:w-[calc(560*var(--u))]"
       />
 
-      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-6 pb-16 pt-[110px] lg:px-0 lg:pb-[calc(132*var(--u))] lg:pt-[calc(180*var(--u))]">
-        <h2
-          className="bg-clip-text text-center font-['Poppins'] text-[36px] font-bold uppercase leading-none text-transparent lg:text-[length:calc(64*var(--u))]"
-          style={{ backgroundImage: "var(--kabinet-gradient-text)" }}
-        >
-          Profil Kabinet
-        </h2>
+      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-6 pb-[150px] pt-[110px] lg:px-0 lg:pb-[calc(132*var(--u))] lg:pt-[calc(180*var(--u))]">        <h2
+        className="bg-clip-text text-center font-['Poppins'] text-[36px] font-bold uppercase leading-none text-transparent lg:text-[length:calc(64*var(--u))]"
+        style={{ backgroundImage: "var(--kabinet-gradient-text)" }}
+      >
+        Profil Kabinet
+      </h2>
 
         {logo && (
           <Image
@@ -95,7 +91,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
             width={420}
             height={420}
             priority
-            className="mt-8 h-[215px] w-[215px] object-contain lg:mt-[calc(43*var(--u))] lg:h-auto lg:w-[calc(420*var(--u))]"
+            className="pointer-events-none mt-8 h-[215px] w-[215px] object-contain lg:mt-[calc(43*var(--u))] lg:h-auto lg:w-[calc(420*var(--u))]"
           />
         )}
 
@@ -104,7 +100,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
             <li
               key={elemen.id}
               className={[
-                "flex w-full max-w-[329px] flex-col items-center justify-center rounded-2xl px-[38px] py-3 text-center lg:max-w-none lg:rounded-[calc(16*var(--u))] lg:px-[calc(36*var(--u))] lg:py-[calc(24*var(--u))]",
+                "relative flex w-full max-w-[329px] flex-col items-center justify-center rounded-2xl px-[38px] py-3 text-center lg:max-w-none lg:rounded-[calc(16*var(--u))] lg:px-[calc(36*var(--u))] lg:py-[calc(24*var(--u))]",
                 i === 2
                   ? "lg:min-h-[calc(286*var(--u))] lg:w-[calc(532*var(--u))]"
                   : "lg:min-h-[calc(359*var(--u))] lg:w-[calc(440*var(--u))]",
@@ -132,6 +128,16 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
                 <p className="mt-2 text-center font-['Poppins'] text-[14px] leading-[22px] lg:text-justify lg:text-[length:calc(16*var(--u))] lg:leading-[calc(26*var(--u))]">
                   {elemen.deskripsi_elemen}
                 </p>
+              )}
+              {/* awan di mobile */}
+              {i === 1 && (
+                <Cloud side="left" className="pointer-events-none z-20 w-[230px] -left-[100px] top-[calc(100%-70px)] lg:hidden" />
+              )}
+              {i === 0 && (
+                <Cloud side="right" className="pointer-events-none z-20 w-[230px] -right-[100px] top-[calc(100%-35px)] lg:hidden" />
+              )}
+              {i === 2 && (
+                <Cloud side="right" className="pointer-events-none z-20 w-[230px] -right-[100px] top-[calc(100%-75px)] lg:hidden" />
               )}
             </li>
           ))}

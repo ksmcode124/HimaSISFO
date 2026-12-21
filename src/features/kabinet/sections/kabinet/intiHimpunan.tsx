@@ -38,7 +38,7 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
 
   return (
     <section
-      className="relative w-full overflow-hidden pb-24 md:pb-32"
+      className="relative w-full overflow-hidden pb-18 md:pb-32"
       style={{
         background:
           "linear-gradient(180deg, var(--kabinet-bg, #FDF0E9) 65%, var(--kabinet-departemen-bg, #F0D7CB) 100%)",
@@ -46,15 +46,15 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 [--inti-fade-stop:94%] md:[--inti-fade-stop:84%]"
         style={{
           top: "35vw",
           backgroundImage: `url('${default_bg}')`,
           backgroundSize: "cover",
           backgroundPosition: "center top",
           backgroundRepeat: "no-repeat",
-          maskImage: "linear-gradient(to bottom, black 0%, black 84%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 84%, transparent 100%)",
+          maskImage: "linear-gradient(to bottom, black 0%, black var(--inti-fade-stop), transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black var(--inti-fade-stop), transparent 100%)",
         }}
       />
       <WaveDivider className="relative z-10" />

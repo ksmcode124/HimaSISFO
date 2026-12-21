@@ -33,8 +33,8 @@ export const MOCK_BY_KABINET_ID: Record<string, KabinetResponse> = {
             id: 1,
             foto_kabinet: `${advaya_dir}/kabinet1.webp`,
             nama_kabinet: "Advaya Cita",
-            tahun_kerja: "2026/2027",
             tagline: "Satu Cita, Satu Gerak, Satu Dampak",
+            tahun_kerja: "2026/2027",
             logo: `${advaya_dir}/logo/logo.webp`,
             elemen_logo: [
                 {
@@ -56,7 +56,7 @@ export const MOCK_BY_KABINET_ID: Record<string, KabinetResponse> = {
                     deskripsi_elemen: "Merepresentasikan 9 departemen pilar kabinet yang saling bersinergi membentuk kesatuan sayap yang kokoh untuk menerbangkan visi bersama."
                 },
             ],
-            deskripsi: "Advaya berarti tunggal atau tiada duanya, simbol kesatuan seluruh anggota dalam satu jiwa kabinet.\nCita berarti harapan dan tujuan, arah bersama untuk mewadahi aspirasi dan inovasi mahasiswa Sistem Informasi.",
+            deskripsi: "Advaya dalam bahasa Sanskerta berarti “tanpa dualitas” atau “tidak ada dua hal yang berbeda”. Ini sering dipakai untuk menyatakan kesatuan, harmoni, atau keutuhan.\nCita berarti cita-cita, visi, atau keinginan luhur.",
             visi: "Mewujudkan Himpunan Sistem Informasi yang responsif dan mampu memperjuangkan aspirasi mahasiswa/i serta menjadi wadah pengembangan potensi akademik maupun non-akademik, melalui penguatan fondasi internal organisasi.",
             misi: [
                 "1. Membangun sistem kerja internal yang profesional dan kolaboratif melalui penyelarasan tugas dan fungsi, penguatan koordinasi antar-departemen, serta penerapan manajemen organisasi yang efektif dan transparan.",

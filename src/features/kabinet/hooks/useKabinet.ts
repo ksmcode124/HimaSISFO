@@ -12,7 +12,6 @@ const mapToKabinetDisplay = (data: KabinetResponse) => {
         ? [data.kabinet.foto_kabinet]
         : [],
     tahun_kerja: "",
-    deskripsi: null
   };
 
   const kabinetList: KabinetListItem[] = data.kabinetList.map((kabinet) => ({

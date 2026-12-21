@@ -95,7 +95,7 @@ export default function KabinetHeroSection({
         {/* Gelombang. Mobile: 246 (sambung ke profil). Desktop: 579 */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-[286px] z-10 lg:top-[calc(579*var(--u))]"
+          className="pointer-events-none absolute inset-x-0 top-[286px] z-10 hidden lg:top-[calc(579*var(--u))] lg:block"
         >
           <WaveDivider />
         </div>

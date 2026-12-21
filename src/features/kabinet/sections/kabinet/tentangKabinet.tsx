@@ -32,7 +32,7 @@ function Ribbon({
       <Image src={src} alt="" aria-hidden fill unoptimized className="object-contain" />
       <div className="absolute inset-0 flex items-center justify-center">
         <span
-          className={`font-['Poppins'] font-semibold leading-none ${text_class}`}
+          className={`pb-[2px] font-['Poppins'] font-semibold leading-[1.2] ${text_class}`}
           style={ribbon_text_style}
         >
           {label}
@@ -44,9 +44,12 @@ function Ribbon({
 
 function BoldFirstWord({ text }: { text: string }) {
   const [first, ...rest] = text.split(" ");
+  const has_connector = first === "Sedangkan";
+  const bold_word = has_connector ? rest.shift() : first;
   return (
     <>
-      <strong className="font-bold">{first}</strong>
+      {has_connector && `${first} `}
+      <strong className="font-bold">{bold_word}</strong>
       {rest.length > 0 && ` ${rest.join(" ")}`}
     </>
   );
@@ -75,7 +78,7 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
 
   return (
     <section
-      className="@container relative w-full overflow-hidden [--u:1px] lg:[--u:calc(100cqw/1280)]"
+      className="@container relative w-full overflow-x-clip [--u:1px] lg:[--u:calc(100cqw/1280)]"
       style={
         {
           "--profil-bg":
@@ -84,6 +87,49 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
         } as CSSProperties
       }
     >
+      <svg
+        aria-hidden
+        viewBox="0 70 1280 260"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute left-0 top-[312px] z-0 h-[calc(100cqw*195/1280)] w-full lg:top-[calc(470*var(--u))] lg:h-[calc(260*var(--u))]"
+      >
+        <image
+          href={`${asset_dir}/brushbg.svg`}
+          className="lg:hidden"
+          transform="translate(1280 0) scale(-1 1)"
+          width="1280"
+          height="1000"
+        />
+        <image
+          href={`${asset_dir}/brushbg.svg`}
+          className="hidden lg:block"
+          transform="translate(1600 0) scale(-1.1 1)"
+          width="1280"
+          height="1000"
+        />
+      </svg>
+      <svg
+        aria-hidden
+        viewBox="0 390 1280 270"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute left-0 top-[589px] z-0 h-[calc(100cqw*180/1280)] w-full lg:top-[calc(820*var(--u))] lg:h-[calc(270*var(--u))]"
+      >
+        <image
+          href={`${asset_dir}/brushbg.svg`}
+          className="lg:hidden"
+          transform="translate(1280 0) scale(-1 1)"
+          width="1280"
+          height="1000"
+        />
+        <image
+          href={`${asset_dir}/brushbg.svg`}
+          className="hidden lg:block"
+          transform="translate(1100 0) scale(-1.1 1)"
+          width="1280"
+          height="1000"
+        />
+      </svg>
+
       {/* ===== Tentang Kabinet ===== */}
       <div className="relative z-10 flex flex-col items-center px-6 pb-8 pt-10 lg:px-0 lg:pb-[calc(28*var(--u))] lg:pt-[calc(18*var(--u))]">
         <Ribbon
@@ -106,14 +152,15 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
       </div>
 
       {/* ===== Visi & Misi ===== */}
-      <div className="relative px-6 pb-20 pt-4 lg:h-[calc(1255*var(--u))] lg:px-0 lg:pb-0 lg:pt-0">
+      <div className="relative z-10 px-6 pb-8 pt-4 lg:h-[calc(1255*var(--u))] lg:px-0 lg:pb-0 lg:pt-0">
         {/* Pola di bagian bawah, memudar ke atas */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] lg:h-[calc(700*var(--u))]"
+          className="pointer-events-none absolute inset-x-0 bottom-[-18vw] z-0 h-[320px] lg:h-[calc(700*var(--u))]"
           style={{
-            maskImage: "linear-gradient(to bottom, transparent, #000 45%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 45%)",
+            background: "var(--profil-bg)",
+            maskImage: "linear-gradient(to bottom, transparent, #000 40%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 40%)",
           }}
         >
           <Image
@@ -121,31 +168,9 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
             alt=""
             fill
             unoptimized
-            className="object-cover opacity-60"
+            className="object-cover object-bottom opacity-100"
           />
         </div>
-
-        {/* Kuas: kanan atas dan kiri (dicerminkan), desktop saja */}
-        <Image
-          src={`${asset_dir}/bgBrush.svg`}
-          alt=""
-          aria-hidden
-          width={0}
-          height={0}
-          unoptimized
-          className="pointer-events-none absolute right-0 hidden h-auto max-w-none lg:top-[calc(20*var(--u))] lg:block"
-          style={{ width: "calc(650 * var(--u, 1px))" }}
-        />
-        <Image
-          src={`${asset_dir}/bgBrush.svg`}
-          alt=""
-          aria-hidden
-          width={0}
-          height={0}
-          unoptimized
-          className="pointer-events-none absolute left-0 hidden h-auto max-w-none -scale-x-100 lg:top-[calc(380*var(--u))] lg:block"
-          style={{ width: "calc(640 * var(--u, 1px))" }}
-        />
 
         {/* Visi */}
         <div className="relative flex flex-col items-center lg:absolute lg:left-[calc(79*var(--u))] lg:top-[calc(63*var(--u))] lg:items-start">
@@ -182,12 +207,6 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
         </div>
       </div>
 
-      {/* Peleburan ke warna halaman di dasar section */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[120px] lg:h-[calc(200*var(--u))]"
-        style={{ background: "linear-gradient(to bottom, transparent, var(--kabinet-bg))" }}
-      />
     </section>
   );
 }
