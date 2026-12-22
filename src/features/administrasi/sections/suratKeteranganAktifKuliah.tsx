@@ -61,7 +61,7 @@ export default function SuratKeteranganAktif() {
   const half = Math.ceil(keperluan.length / 2);
 
   return (
-    <section className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-10 pt-0 sm:-mt-[60px] sm:px-8 sm:pb-14 lg:-mt-[100px] lg:px-12 lg:pb-20">
+    <section className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-10 pt-0 sm:-mt-[60px] sm:px-8 sm:pb-14 lg:-mt-[200px] lg:px-12 lg:pb-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 hidden select-none lg:block"

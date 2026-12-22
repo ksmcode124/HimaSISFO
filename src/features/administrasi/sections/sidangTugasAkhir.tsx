@@ -275,7 +275,7 @@ export default function DaftarSidangTugasAkhir() {
   return (
     <section
       id={data.slug}
-      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[100px] lg:px-[66px] lg:pb-16"
+      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:mt-[-200px] lg:px-[66px] lg:pb-16"
     >
       <div className="mx-auto flex max-w-[1147px] flex-col items-center text-center">
         <h1 className="mx-auto flex min-h-[66px] w-[350px] max-w-full items-center justify-center font-['Plus_Jakarta_Sans',sans-serif] text-[26px] font-extrabold uppercase leading-none tracking-normal text-[#51374F] opacity-100 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.35)] sm:min-h-[100px] sm:w-auto sm:max-w-[680px] sm:text-[48px] lg:min-h-[202px] lg:max-w-[977px] lg:text-[80px] lg:drop-shadow-[3px_4px_4.5px_rgba(0,0,0,0.35)]">
