@@ -13,7 +13,7 @@ export function YudisiumSection() {
   return (
     <section
       id="yudisium"
-      className="relative z-10 -mb-[8px] -mt-9 w-full px-4 py-0 sm:-mb-[15px] sm:-mt-[60px] sm:px-6 lg:-mb-[23px] lg:-mt-[100px] lg:px-8"
+      className="relative z-10 -mb-[8px] -mt-9 w-full px-4 py-0 sm:-mb-[15px] sm:-mt-[60px] sm:px-6 lg:-mb-[23px] lg:-mt-[200px] lg:px-8"
     >
       <div className="mx-auto flex w-full max-w-[342px] flex-col items-center sm:max-w-[660px] lg:max-w-[1152px]">
         <h2 className="font-heading text-center text-[28px] font-extrabold uppercase leading-none tracking-normal text-[#51374F] drop-shadow-[1.02px_1.36px_1.53px_rgba(0,0,0,0.35)] sm:text-5xl sm:drop-shadow-[2px_2.6px_3px_rgba(0,0,0,0.35)] lg:display2 lg:leading-none lg:drop-shadow-[3px_4px_4.5px_rgba(0,0,0,0.35)]">
