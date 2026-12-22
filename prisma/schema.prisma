@@ -22,6 +22,7 @@ model kabinet {
   visi          String?
   misi          String?
   tentang_kabinet     String?
+  tagline     String?
   foto_kabinet  String?  // di ERD tertulis integer, tapi untuk url/path paling aman String
   gambar_logo   String?
 
