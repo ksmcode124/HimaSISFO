@@ -203,7 +203,7 @@ export default function Aspirasi() {
                     value={nama}
                     maxLength={100}
                     onChange={(e) => setNama(e.target.value)}
-                    placeholder="Contoh: Rizky Pratama"
+                    placeholder="Contoh: Ferdyan Khamil"
                     className="body2 h-9 w-full rounded-lg border border-[#D4DFEF] bg-white px-3 text-[#333333] outline-none placeholder:text-[#AAAAAA] focus:border-[#2675B5] md:h-10"
                   />
 

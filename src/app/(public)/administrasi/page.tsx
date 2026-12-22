@@ -16,7 +16,7 @@ export default function AdministrasiPage() {
     <section className="relative overflow-hidden flex min-h-[100svh] flex-col items-center justify-center">
       <RepeatingBackground className="max-w-full relative">
       <HeroSection />
-      <GapGelombang className="z-20 absolute mt-[-75px] lg:mt-[-280px] xl:mt-[-330px]"/>
+      <GapGelombang className="z-20 absolute mt-[-78px] md:mt-[-200px] lg:mt-[-210px] xl:mt-[-330px]"/>
       <SuratKeteranganAktif />
       <GapGelombang className="h-auto w-full" />
       <SanggahUkt />

@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useLayoutEffect, useRef, useState, useCallback } from "react";
 
 interface StepCardProps {
   number: string;
@@ -15,9 +17,76 @@ export function StepCard({
   badge,
   className = "",
 }: StepCardProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const [fontSize, setFontSize] = useState<number>(16);
+
+  const fitText = useCallback(() => {
+    const container = containerRef.current;
+    const textEl = textRef.current;
+    if (!container || !textEl) return;
+
+    const width = window.innerWidth;
+    const baseSize = width >= 1024 ? 16 : width >= 640 ? 12 : 7;
+    const minSize = 1; // Batas bawah agar teks panjang tetap muat tanpa terpotong
+    const step = 0.5;
+
+    let currentSize = baseSize;
+    textEl.style.fontSize = `${currentSize}px`;
+    textEl.style.lineHeight = currentSize <= 8 ? "1.15" : "1.25";
+
+    const isOverflowing = () => {
+      const cRect = container.getBoundingClientRect();
+      const tRect = textEl.getBoundingClientRect();
+      const tolerance = 1;
+
+      return (
+        textEl.scrollHeight > container.clientHeight + tolerance ||
+        textEl.scrollWidth > container.clientWidth + tolerance ||
+        tRect.height > cRect.height + tolerance ||
+        tRect.width > cRect.width + tolerance
+      );
+    };
+
+    let guard = 0;
+    while (currentSize > minSize && isOverflowing() && guard < 120) {
+      currentSize = Math.max(minSize, Number((currentSize - step).toFixed(2)));
+      textEl.style.fontSize = `${currentSize}px`;
+      textEl.style.lineHeight = currentSize <= 8 ? "1.12" : "1.22";
+      guard++;
+    }
+
+    setFontSize(currentSize);
+  }, []);
+
+  useLayoutEffect(() => {
+    let rafId = 0;
+    const scheduleFit = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        fitText();
+      });
+    };
+
+    scheduleFit();
+    document.fonts?.ready?.then(scheduleFit);
+
+    const observer = new ResizeObserver(scheduleFit);
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    window.addEventListener("resize", scheduleFit);
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("resize", scheduleFit);
+    };
+  }, [fitText, title, subItems, badge]);
+
   return (
     <div
-      className={`relative w-full max-w-[161px] h-[58px] sm:h-auto sm:max-w-[310px] sm:min-h-[112px] lg:max-w-[473px] lg:min-h-[171px] flex flex-col select-none ${className}`}
+      className={`relative w-full max-w-[161px] h-[58px] sm:max-w-[310px] sm:h-[112px] lg:max-w-[473px] lg:h-[171px] flex flex-col select-none ${className}`}
     >
       {/* Layer 1: Latar belakang gradien Linear (#F07E48 0% -> #945739 100%) + Drop Shadow */}
       <div
@@ -32,7 +101,7 @@ export function StepCard({
       </div>
 
       {/* Layer 2: Kartu putih utama di bagian atas-kanan + Drop Shadow */}
-      <div className="relative flex-1 flex items-center ml-[10px] mb-[6px] sm:ml-[20px] sm:mb-[11px] lg:ml-[30px] lg:mb-[16px] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)]">
+      <div className="relative flex-1 min-h-0 flex items-center ml-[10px] mb-[6px] sm:ml-[20px] sm:mb-[11px] lg:ml-[30px] lg:mb-[16px] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)]">
         <svg
           viewBox="0 0 443 155"
           fill="none"
@@ -55,21 +124,30 @@ export function StepCard({
         </svg>
 
         {/* Konten Teks + Badge */}
-        <div className="relative z-10 w-full min-h-[50px] sm:min-h-[85px] lg:min-h-[150px] flex items-center justify-between pl-[35px] pr-2.5 py-2 sm:pl-[42px] sm:pr-5 sm:py-3 lg:pl-[100px] lg:pr-7 lg:py-3.5">
-          <div className="min-w-0 flex-1 text-[#1A1A1A] text-[5px] sm:text-[10px] lg:text-[16px] font-medium uppercase leading-tight sm:leading-snug tracking-wide break-words [overflow-wrap:anywhere]">
-            <div>{title}</div>
-            {subItems && subItems.length > 0 && (
-              <ul className="mt-1 list-disc pl-3 normal-case text-[5px] sm:text-[10px] lg:text-[16px]">
-                {subItems.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-            )}
+        <div className="relative z-10 w-full h-full flex items-center justify-between pl-[38px] pr-2.5 py-1 sm:pl-[48px] sm:pr-5 sm:py-2 lg:pl-[104px] lg:pr-7 lg:py-3 overflow-hidden">
+          {/* Pakai block/justify-center (bukan flex items-center) agar scrollHeight akurat */}
+          <div
+            ref={containerRef}
+            className="min-w-0 flex-1 h-full overflow-hidden flex flex-col justify-center"
+          >
+            <div
+              ref={textRef}
+              style={{ fontSize: `${fontSize}px` }}
+              className="w-full text-[#1A1A1A] font-medium uppercase tracking-wide break-words [overflow-wrap:anywhere]"
+            >
+              <div>{title}</div>
+              {subItems && subItems.length > 0 && (
+                <ul className="mt-0.5 list-disc pl-3 normal-case">
+                  {subItems.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
 
-          {badge && <div className="shrink-0">{badge}</div>}
+          {badge && <div className="shrink-0 ml-1.5">{badge}</div>}
         </div>
-        {badge}
       </div>
     </div>
   );
