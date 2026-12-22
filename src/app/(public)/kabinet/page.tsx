@@ -7,26 +7,27 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
-import kabinetDataRaw from "@/features/kabinet/data/kabinet.json";
 import { KabinetResponse } from "@/features/kabinet/types";
-
-const data = kabinetDataRaw as unknown as KabinetResponse;
+import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
 
 export default function KabinetPage() {
   const router = useRouter();
+  const { displayData } = useKabinetDisplay("1");
 
   useEffect(() => {
-    const list = data.kabinetList || [];
+    const list = displayData?.kabinetList || [];
+    if (list.length === 0) return;
+
     const terbaru = [...list].sort((a, b) => {
-      const tahunA = parseInt(a.tahun_kerja.split("/")[0]);
-      const tahunB = parseInt(b.tahun_kerja.split("/")[0]);
+      const tahunA = parseInt(a.tahun_kerja?.split("/")[0] || "0");
+      const tahunB = parseInt(b.tahun_kerja?.split("/")[0] || "0");
       return tahunB - tahunA;
     })[0];
 
     if (terbaru) {
       router.replace(`/kabinet/${terbaru.id_kabinet}`);
     }
-  }, [router]);
+  }, [displayData, router]);
 
   return (
     <div className="flex min-h-screen items-center justify-center">

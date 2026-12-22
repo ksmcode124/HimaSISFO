@@ -102,13 +102,13 @@ export const pengajuan_sanggah_data: administrasi_section = {
     {
       number: "04",
       title: "Pilih alasan pengajuan sanggah yang sesuai",
-      sub_items: [
-        "Penetapan ulang: perubahan kemampuan ekonomi (penurunan) orang tua/wali/mahasiswa penanggung UKT",
-        "Pembebasan karena bencana: bencana alam yang mengakibatkan hilangnya kemampuan membayar UKT",
-        "Pembebasan karena telah menyelesaikan studi atau cuti kuliah",
-        "Pengajuan angsuran UKT",
-        "Pengurangan paling banyak 50% bagi mahasiswa yang mengambil Tugas Akhir dan/atau matkul selain TA < 7 SKS",
-      ],
+      // sub_items: [
+      //   "Penetapan ulang: perubahan kemampuan ekonomi (penurunan) orang tua/wali/mahasiswa penanggung UKT",
+      //   "Pembebasan karena bencana: bencana alam yang mengakibatkan hilangnya kemampuan membayar UKT",
+      //   "Pembebasan karena telah menyelesaikan studi atau cuti kuliah",
+      //   "Pengajuan angsuran UKT",
+      //   "Pengurangan paling banyak 50% bagi mahasiswa yang mengambil Tugas Akhir dan/atau matkul selain TA < 7 SKS",
+      // ],
     },
     {
       number: "05",

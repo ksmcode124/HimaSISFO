@@ -7,8 +7,6 @@ import Ekosistem from "@/features/beranda/sections/ekosistem";
 import Komunitas from "@/features/beranda/sections/komunitas";
 import Spotify from "@/features/beranda/sections/spotify";
 import Aspirasi from "@/features/beranda/sections/aspirasi";
-// import Awan from "@/features/beranda/components/awan";
-// import Pita from "@/features/beranda/components/pita";
 import { ShellLayer } from "@/components/layout/shellLayer";
 import { SiteFooter } from "@/components/layout";
 import { berandaData } from "@/features/beranda";
@@ -25,8 +23,6 @@ export default function Page() {
       <Ekosistem />
       <Komunitas />
       <Aspirasi />
-      {/* <Graphics /> */}
-      {/* <BehindTheWeb /> */}
       <Spotify />
     </BackgroundWave>
   </ShellLayer >

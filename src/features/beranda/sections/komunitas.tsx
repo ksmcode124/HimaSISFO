@@ -5,7 +5,7 @@ const dataKomunitas = [
   {
     title: "Futsal",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+      "Komunitas olahraga futsal mahasiswa di bawah naungan Departemen Minat dan Bakat HIMASISFO.",
     icon: "/assets/beranda/komunitas/fa_futbol-o.svg",
     photo: "/assets/beranda/komunitas/futsal.webp", // GANTI dengan foto kamu
     href: "/komunitas/futsal",
@@ -13,7 +13,7 @@ const dataKomunitas = [
   {
     title: "Basket",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+      "Komunitas olahraga basket mahasiswa di bawah naungan Departemen Minat dan Bakat HIMASISFO.",
     icon: "/assets/beranda/komunitas/fluent_sport-basketball-24-regular.svg", // sesuaikan nama file
     photo: "/assets/beranda/komunitas/basket.webp", // GANTI dengan foto kamu
     href: "/komunitas/basket",
@@ -21,7 +21,7 @@ const dataKomunitas = [
   {
     title: "Badminton",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+      "Komunitas olahraga badminton mahasiswa di bawah naungan Departemen Minat dan Bakat HIMASISFO.",
     icon: "/assets/beranda/komunitas/boxicons_shuttlecock.svg", // sesuaikan nama file
     photo: "/assets/beranda/komunitas/badminton.webp", // GANTI dengan foto kamu
     href: "/komunitas/badminton",
@@ -29,7 +29,7 @@ const dataKomunitas = [
   {
     title: "Arak-Arakan",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+      "Komunitas arak-arakan maahsiswa di bawah naungan Departemen Minat dan Bakat HIMASISFO.",
     icon: "/assets/beranda/komunitas/lucide_drum.svg",
     photo: "/assets/beranda/komunitas/arak_arakan.webp", // GANTI dengan foto kamu
     href: "/komunitas/arak-arakan",
@@ -59,18 +59,16 @@ export default function Komunitas() {
             return (
               <article
                 key={item.title}
-                className={`flex h-full w-full overflow-hidden rounded-xl bg-white-light shadow-sm ${
-                  photoKanan ? "flex-row-reverse" : "flex-row"
-                }`}
+                className={`flex h-full w-full overflow-hidden rounded-xl bg-white-light shadow-sm ${photoKanan ? "flex-row-reverse" : "flex-row"
+                  }`}
               >
                 {/* Foto: lingkaran 300px yang dipotong oleh kartu
                     (overflow-hidden di <article>), sama seperti Figma.
                     Lebar area: Mobile 165px | Tablet 170px | Desktop 190px */}
                 <div className="relative h-full w-[165px] shrink-0 md:w-[170px] lg:w-[190px]">
                   <div
-                    className={`absolute top-1/2 h-[300px] w-[300px] -translate-y-1/2 overflow-hidden rounded-full border-[4px] border-secondary-blue-normal ${
-                      photoKanan ? "left-0" : "right-0"
-                    }`}
+                    className={`absolute top-1/2 h-[300px] w-[300px] -translate-y-1/2 overflow-hidden rounded-full border-[4px] border-secondary-blue-normal ${photoKanan ? "left-0" : "right-0"
+                      }`}
                   >
                     <Image
                       src={item.photo}
@@ -86,9 +84,8 @@ export default function Komunitas() {
                     Mobile: p-3
                     Tablet+: atas-bawah 16px, sisi luar 24px, sisi dekat foto 16px (Figma) */}
                 <div
-                  className={`flex min-w-0 flex-1 flex-col items-start justify-center p-3 md:py-2 ${
-                    photoKanan ? "md:pl-6 md:pr-4" : "md:pl-4 md:pr-6"
-                  }`}
+                  className={`flex min-w-0 flex-1 flex-col items-start justify-center p-3 md:py-2 ${photoKanan ? "md:pl-6 md:pr-4" : "md:pl-4 md:pr-6"
+                    }`}
                 >
                   {/* Icon 32x32 */}
                   <Image

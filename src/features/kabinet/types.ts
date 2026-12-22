@@ -57,6 +57,7 @@ export interface Kabinet {
   id: number;
   nama_kabinet: string;
   tahun_kerja: string;
+  tagline?: string | null;
   visi: string | null;
   misi: string | null;
   foto_kabinet: string[];
