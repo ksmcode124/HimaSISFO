@@ -9,7 +9,6 @@ import {
     KabinetHeroSection,
     ProfileKabinetSection,
     TentangKabinetSection,
-    FilosofiSection,
     IntiHimpunanSection,
     DepartemenListSection,
     WaveDivider,
@@ -74,23 +73,6 @@ export default function Page() {
                 </div>
                 <ProfileKabinetSection currentKabinet={currentKabinet} />
                 <TentangKabinetSection currentKabinet={currentKabinet} />
-                <FilosofiSection
-                    data={currentKabinet}
-                    kabinet={kabinet}
-                    colorMap={{
-                        background: "var(--kabinet-background)",
-                        text: "var(--kabinet-color-text)",
-                        pita: "var(--kabinet-gradient-pita)",
-                        filosofiBackground: "var(--kabinet-gradient-filosofi-background)",
-                        tentangText: "var(--kabinet-gradient-tentang-text)",
-                        tentangBorder: "var(--kabinet-gradient-tentang-border)",
-                        visiMisi: "var(--kabinet-gradient-visi-misi)",
-                        visiMisiInnerBg: "var(--kabinet-bg)",
-                        cardBorder: "var(--kabinet-color-dept-card-border)",
-                        chevronIcon: "var(--kabinet-color-chevron-icon)",
-                        borderGradient: "var(--kabinet-gradient-dept-card-button)",
-                    }}
-                />
                 <IntiHimpunanSection
                     data={raw.kabinet.departemenInti}
                     colorMap={{

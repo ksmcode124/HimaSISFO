@@ -125,19 +125,19 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
                 {elemen.nama_elemen}
               </h3>
               {elemen.deskripsi_elemen && (
-                <p className="mt-2 text-center font-['Poppins'] text-[14px] leading-[22px] lg:text-justify lg:text-[length:calc(16*var(--u))] lg:leading-[calc(26*var(--u))]">
+                <p className="mt-2 text-justify font-['Poppins'] text-[14px] leading-[22px] lg:text-justify lg:text-[length:calc(16*var(--u))] lg:leading-[calc(26*var(--u))]">
                   {elemen.deskripsi_elemen}
                 </p>
               )}
               {/* awan di mobile */}
               {i === 1 && (
-                <Cloud side="left" className="pointer-events-none z-20 w-[230px] -left-[100px] top-[calc(100%-70px)] lg:hidden" />
+                <Cloud side="left" className="pointer-events-none z-20 w-57.5 -right-25 top-[calc(100%-70px)] lg:hidden" />
               )}
               {i === 0 && (
-                <Cloud side="right" className="pointer-events-none z-20 w-[230px] -right-[100px] top-[calc(100%-35px)] lg:hidden" />
+                <Cloud side="right" className="pointer-events-none z-20 w-57.5 -right-25 top-[calc(100%-100px)] lg:hidden" />
               )}
               {i === 2 && (
-                <Cloud side="right" className="pointer-events-none z-20 w-[230px] -right-[100px] top-[calc(100%-75px)] lg:hidden" />
+                <Cloud side="right" className="pointer-events-none z-20 w-57.5 -right-25 top-[calc(100%-100px)] lg:hidden" />
               )}
             </li>
           ))}
