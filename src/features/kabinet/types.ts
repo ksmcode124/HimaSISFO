@@ -50,6 +50,7 @@ export interface KabinetListItem {
   id_kabinet: number;
   nama_kabinet: string;
   tahun_kerja: string;
+  tagline: string | null;
 }
 
 // Kabinet utama
@@ -57,7 +58,7 @@ export interface Kabinet {
   id: number;
   nama_kabinet: string;
   tahun_kerja: string;
-  tagline?: string | null;
+  tagline: string | null;
   visi: string | null;
   misi: string | null;
   foto_kabinet: string[];
@@ -80,3 +81,9 @@ export interface DepartemenResponse {
   proker: Proker[];
   anggota: Anggota[];
 }
+
+import type { Kabinet as KabinetApi } from "@/lib/types/interface";
+
+export type KabinetDisplay = Omit<KabinetApi, "foto_kabinet"> & {
+  foto_kabinet: string[];
+};

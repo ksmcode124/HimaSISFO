@@ -49,7 +49,7 @@ export interface KabinetListItem {
   id_kabinet: number;
   nama_kabinet: string;
   tahun_kerja: string;
-  tagline?: string | null;
+  tagline: string | null;
 }
 
 // Kabinet utama
@@ -58,7 +58,7 @@ export interface Kabinet {
   foto_kabinet: string | null;
   nama_kabinet: string;
   tahun_kerja: string;
-  tagline?: string | null;
+  tagline: string | null;
   deskripsi: string | null;
   visi: string | null;
   misi: string | null;

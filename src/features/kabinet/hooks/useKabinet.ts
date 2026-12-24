@@ -1,18 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { getKabinetDisplay } from "@/features/kabinet/services/kabinet";
-import { Kabinet, KabinetListItem, DepartemenListItem } from "../types";
+import { KabinetListItem, DepartemenListItem } from "../types";
 import { KabinetResponse } from "@/lib/types/interface";
+import type { KabinetDisplay } from "../types";
 
 const mapToKabinetDisplay = (data: KabinetResponse) => {
-  const currentKabinet: Kabinet = {
-    ...data.kabinet,
-    foto_kabinet: Array.isArray(data.kabinet.foto_kabinet)
-      ? data.kabinet.foto_kabinet
-      : data.kabinet.foto_kabinet
-        ? [data.kabinet.foto_kabinet]
-        : [],
-    tahun_kerja: "",
-  };
+const currentKabinet: KabinetDisplay = {
+  ...data.kabinet,
+  foto_kabinet: data.kabinet.foto_kabinet
+    ? [data.kabinet.foto_kabinet]
+    : [],
+};
 
   const kabinetList: KabinetListItem[] = data.kabinetList.map((kabinet) => ({
     ...kabinet,
