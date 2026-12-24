@@ -1,7 +1,6 @@
 // Kabinet Sections
 export { default as KabinetHeroSection } from './sections/kabinet/heroKabinet';
 export { default as ProfileKabinetSection } from './sections/kabinet/profileKabinet';
-export { default as FilosofiSection } from './sections/kabinet/filosofiLogo';
 export { default as TentangKabinetSection } from './sections/kabinet/tentangKabinet';
 export { default as IntiHimpunanSection } from './sections/kabinet/intiHimpunan';
 export { default as DepartemenListSection } from './sections/kabinet/departemenList';
