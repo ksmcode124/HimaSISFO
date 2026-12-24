@@ -134,6 +134,7 @@ export interface KabinetResponseAdmin {
   visi: string | null;
   misi: string | null;
   deskripsi: string | null;
+  tagline: string | null;
   foto_kabinet: string | null;
   gambar_logo: string | null;
   elemen_logo: ElemenLogo[];

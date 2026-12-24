@@ -47,6 +47,7 @@ export async function GET(
         id_kabinet: true,
         nama_kabinet: true,
         tahun_kerja: true,
+        tagline: true,
       },
       orderBy: { tahun_kerja: "asc" },
     });
@@ -118,6 +119,7 @@ export async function GET(
         misi: kabinet.misi,
         foto_kabinet: kabinet.foto_kabinet,
         deskripsi: kabinet.tentang_kabinet,
+        tagline: kabinet.tagline,
         logo: kabinet.gambar_logo,
         elemen_logo: kabinet.elemen_kabinet.map((el) => ({
           id: el.id_elemen_kabinet,
