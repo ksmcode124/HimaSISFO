@@ -11,9 +11,9 @@ export { default as WisudaYudisium } from "./data/wisuda-yudisium.json"
 
 // SECTIONS (PAGE COMPOSITION)
 export { BreadcrumbSection } from "./sections/breadcrumbSection"
-export { HeroSection } from "./sections/heroSection"
+export { default as HeroSection } from "./sections/heroSection"
 export { KemahasiswaanMainSection } from "./sections/kemahasiswaanMainSection"
-export { BlankoSection } from "./sections/blankoSection"
+export { default as BlankoSection } from "./sections/blanko"
 export { BlankoMainSection } from "./sections/blankoMainSection"
 export { ProsesAkademikMainSection } from "./sections/prosesAkademikMainSection"
 export { WisudaYudisiumMainSection } from "./sections/wisudaYudisiumMainSection"

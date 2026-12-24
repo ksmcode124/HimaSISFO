@@ -8,6 +8,7 @@ export { default as DepartemenListSection } from './sections/kabinet/departemenL
 // Departemen Sections
 export { default as DepartemenHeroSection } from './sections/departemen/heroDepartemen';
 export { default as DepartemenFilosofiSection } from './sections/departemen/filosofiLogo';
+export { default as FilosofiSection } from './sections/departemen/filosofiLogo';
 export { default as TentangDepartemenSection } from './sections/departemen/tentangDepartemen';
 export { default as ProkerSection } from './sections/departemen/prokerList';
 export { default as StaffSection } from './sections/departemen/pengurusDepartemen';
