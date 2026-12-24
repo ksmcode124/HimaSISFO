@@ -76,7 +76,7 @@ export default function DaftarSeminar() {
   ).filter((link): link is administrasi_link => Boolean(link));
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden lg:mt-[-200px]">
       {/* Konten utama */}
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12">
         {/* Judul utama */}

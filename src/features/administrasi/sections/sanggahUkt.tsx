@@ -47,7 +47,7 @@ export default function SanggahUkt() {
   const steps = data.steps ?? [];
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden lg:mt-[-200px]">
       
       {/* Konten Utama */}
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 sm:px-8 lg:px-12">
@@ -61,12 +61,12 @@ export default function SanggahUkt() {
 
 
           {/* Penjelasan Sanggah UKT */}
-          <div className="mx-auto mt-10 max-w-[900px] sm:mt-12 lg:mt-14">
+          <div className="mx-auto mt-10 max-w-[1099px] sm:mt-12 lg:mt-14">
             <h2 className="font-heading text-base font-extrabold text-[#503750] sm:text-xl lg:text-2xl">
               KAPAN KITA BISA MELAKUKAN SANGGAH UKT?
             </h2>
 
-            <p className="mt-1 font-heading text-[11px] leading-relaxed text-[#503750] sm:text-sm lg:text-base">
+            <p className="mt-1 font-heading text-[11px] leading-relaxed text-[#503750] sm:text-sm lg:text-[24px]">
               Sanggah UKT dapat diajukan saat terjadi penurunan kemampuan
               ekonomi orang tua atau penanggung biaya, maupun ketika keluarga
               terdampak bencana alam hingga kehilangan mata pencaharian.

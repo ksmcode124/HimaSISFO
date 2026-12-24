@@ -47,7 +47,7 @@ export function KerjaPraktikSection() {
   return (
     <section
       id="kerja-praktik"
-      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[100px] lg:px-[66px] lg:pb-16"
+      className="relative z-10 -mt-9 w-full overflow-x-clip px-4 pb-8 pt-0 sm:-mt-[60px] sm:px-6 sm:pb-12 lg:-mt-[200px] lg:px-[66px] lg:pb-16"
     >
       {/* Dekorasi Spotting di belakang card (kiri-kanan bergantian sesuai desain) */}
       <div

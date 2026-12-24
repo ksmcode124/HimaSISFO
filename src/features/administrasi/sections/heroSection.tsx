@@ -6,7 +6,7 @@ export default function HeroSection() {
 
 
       {/* Overlay Warna Cokelat - elemen sendiri */}
-      <div className="absolute inset-0 bg-[#8C3C16]/16 sm:bg-[#8C3C16]/19 md:bg-[#8C3C16]/23 lg:bg-[#8C3C16]/25" /> 
+      <div className="absolute inset-0 bg-[#8C3C16]/21 sm:bg-[#8C3C16]/22 md:bg-[#8C3C16]/23 lg:bg-[#8C3C16]/25" /> 
 
      
       

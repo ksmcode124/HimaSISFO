@@ -68,7 +68,7 @@ export default function Blanko() {
       </div>
 
       {/* Gap Bawah */}
-      <div className="absolute bottom-0 inset-x-0 z-30 w-full pointer-events-none h-[39.75px] sm:h-[55px] md:h-[75px] lg:h-[134.92px] xl:h-[150px] 2xl:h-[170px]">
+      <div className="absolute bottom-0 inset-x-0 z-30 w-full pointer-events-none h-[48.75px] sm:h-[55px] md:h-[75px] lg:h-[134.92px] xl:h-[150px] 2xl:h-[170px]">
         <GapBlanko />
       </div>
     </section>
