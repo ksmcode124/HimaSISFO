@@ -2,6 +2,7 @@ import WaveDivider from "../../components/ornaments/waveDivider";
 import CarouselPeople from "../../components/carouselPeople";
 import type { IntiMember } from "../../components/personCard";
 import type { DepartemenInti } from "@/lib/types/interface";
+import Image from "next/image";
 
 export type IntiColorMap = {
   text?: string;
@@ -61,14 +62,16 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
 
       <div className="relative z-20 mx-auto -mt-[20vw] flex max-w-6xl flex-col items-center px-4 pt-4 md:-mt-[10vw] md:pt-8">
         {resolvedLogo ? (
-          <img
+          <Image
             src={resolvedLogo}
             alt="Logo Inti Himpunan"
             draggable={false}
-            className="pointer-events-none mb-3 h-[150px] w-[150px] select-none object-contain"
+            width={37.5}
+            height={37.5}
+            className="pointer-events-none mb-3 h-37.5 w-37.5 select-none object-contain"
           />
         ) : (
-          <div className="mb-3 h-[70px] w-[70px]" aria-hidden />
+          <div className="mb-3 h-17.5 w-17.5" aria-hidden />
         )}
 
         <h2

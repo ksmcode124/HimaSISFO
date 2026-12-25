@@ -68,13 +68,22 @@ export default function KabinetHeroSection({
             className="absolute inset-0 opacity-40 mix-blend-multiply"
             style={{ background: "var(--kabinet-primary)" }}
           />
-          <div className="absolute inset-0 bg-linear-to-r from-black/45 via-black/10 to-transparent" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-0 h-full w-[70%] lg:-left-[calc(20*var(--u))] lg:h-full lg:w-[calc(477*var(--u))]"
+            style={{
+              background:
+                "linear-gradient(to right, var(--kabinet-fade) 0%, color-mix(in srgb, var(--kabinet-fade) 50%, transparent) 50%, transparent 100%)",
+              ["--kabinet-fade" as string]:
+                "color-mix(in srgb, var(--kabinet-accent) 82%, black)",
+            }}
+          />
         </div>
 
         {/* Teks. Mobile: lebar 297, gap 8px. Desktop: rata kiri, lebar 437, padding kiri 80 */}
         <div className="relative z-20 flex h-full w-full flex-col items-center px-6 pt-[110px] text-center lg:items-start lg:px-[calc(80*var(--u))] lg:pt-[calc(220*var(--u))] lg:text-left">
           <div className="flex w-full max-w-[297px] flex-col items-center gap-2 lg:max-w-[calc(437*var(--u))] lg:items-start lg:gap-0">
-            <h1 className="font-['Poppins'] text-[48px] font-bold uppercase leading-[1.05] drop-shadow-[2px_2px_6px_rgba(0,0,0,0.3)] lg:text-[length:calc(80*var(--u))]">
+            <h1 className="font-['Poppins'] text-[48px] leading-[1.05] font-bold uppercase drop-shadow-[2px_2px_6px_rgba(0,0,0,0.3)] lg:text-[length:calc(80*var(--u))]">
               Kabinet {currentKabinet.nama_kabinet}
             </h1>
             {currentKabinet.tagline && (

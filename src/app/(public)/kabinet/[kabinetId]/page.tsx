@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useNavbarTheme } from "@/features/navigation";
 import { useParams } from "next/navigation";
 import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
-import { Spinner } from "@/components/ui/spinner";
 import {
     KabinetHeroSection,
     ProfileKabinetSection,
@@ -17,6 +16,7 @@ import { ShellLayer } from "@/components/layout/shellLayer";
 import { ThemeProvider } from "@/features/kabinet/components/themeProvider";
 import { translateToSlug } from "@/lib/utils/translateSlug";
 import { get_kabinet_theme } from "@/lib/theme/kabinetTheme";
+import KabinetPageSkeleton from "@/features/kabinet/components/kabinetSkeleton";
 
 export default function Page() {
     const { set_theme, reset_theme } = useNavbarTheme();
@@ -31,21 +31,13 @@ export default function Page() {
         return () => reset_theme();
     }, [displayData, set_theme, reset_theme]);
 
-    if (isLoading) {
+    if (isLoading || !displayData) {
         return (
-            <div className="flex min-h-screen items-center justify-center">
-                <Spinner className="size-12" />
-            </div>
-        );
-    }
-
-    if (isError || !displayData) {
-        return (
-            <div className="flex min-h-[60vh] items-center justify-center text-center">
-                <h1 className="text-md md:text-xl font-bold text-gray-800">
-                    Data Kabinet Tidak Ditemukan
-                </h1>
-            </div>
+            <ThemeProvider theme={get_kabinet_theme(Number(kabinetId))}>
+                <ShellLayer backgroundColor="var(--kabinet-bg)">
+                    <KabinetPageSkeleton />
+                </ShellLayer>
+            </ThemeProvider>
         );
     }
 
