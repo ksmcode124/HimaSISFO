@@ -102,6 +102,24 @@ export async function GET(
         },
       },
     })) as DepartemenIntiWithRelations | null; // ✅ Type-safe, no 'any'!
+    
+    const prioritasJabatan = [
+      "Ketua Himpunan",
+      "Wakil Ketua Himpunan",
+      "Sekretaris I",
+      "Sekretaris II",
+      "Bendahara I",
+      "Bendahara II",
+    ];
+
+    if (departemenInti) {
+      departemenInti.detailAnggota.sort((a, b) => {
+        return (
+          prioritasJabatan.indexOf(a.nama_jabatan) -
+          prioritasJabatan.indexOf(b.nama_jabatan)
+        );
+      });
+    }
 
     if (!departemenInti) {
       return NextResponse.json(
