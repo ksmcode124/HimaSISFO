@@ -25,7 +25,7 @@ export default function KabinetPage() {
     })[0];
 
     if (terbaru) {
-      router.replace(`/kabinet/${terbaru.id_kabinet}`);
+      router.replace(`/kabinet/3`);
     }
   }, [displayData, router]);
 

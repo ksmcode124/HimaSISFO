@@ -63,13 +63,13 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
   if (!currentKabinet) return null;
 
   const paragraf = (currentKabinet.deskripsi ?? "")
-    .split("\n")
+    .split("<br>")
     .map((s) => s.trim())
     .filter(Boolean);
 
   // misi di data berupa satu string "1. ...\n2. ..."; nomor dibuang karena <ol> membuat nomornya
   const misi_items = (currentKabinet.misi ?? "")
-    .split("\n")
+    .split("<br>")
     .map((s) => s.replace(/^\s*\d+\.\s*/, "").trim())
     .filter(Boolean);
 

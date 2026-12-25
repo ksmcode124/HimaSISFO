@@ -2,7 +2,7 @@ import { api } from "@/lib/services/api";
 import { KabinetResponse } from "@/lib/types/interface";
 import { MOCK_BY_KABINET_ID } from "../data/mockKabinet";
 
-const USE_MOCK = true; // ubah jadi false aja kalo udah ada api
+const USE_MOCK = false; // ubah jadi false aja kalo udah ada api
 
 export const getKabinetDisplay = async (id: string): Promise<KabinetResponse> => {
   if (USE_MOCK) {

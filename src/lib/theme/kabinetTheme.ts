@@ -85,7 +85,7 @@ export const default_theme: kabinet_theme = {
 
 // key bisa id_kabinet (paling stabil)
 export const kabinet_theme_by_id: Record<number, kabinet_theme> = {
-  1: {
+  3: {
     // kabinet advaya cita
     primary: "var(--color-primary-brown-normal)",
     secondary: "var(--color-secondary-violet-normal)",
