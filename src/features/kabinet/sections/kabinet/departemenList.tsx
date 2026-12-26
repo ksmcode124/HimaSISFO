@@ -134,9 +134,7 @@ export default function DepartemenListSection({ data, kabinetId }: Props) {
                     </div>
 
                     <div className="flex w-[250px] shrink-0 flex-col items-start justify-center pr-8 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100">
-                      <p
-                        className={`mb-2.5 line-clamp-2 bg-clip-text leading-[1.08] font-bold tracking-normal text-transparent ${dept.nama_departemen.length > 14 ? "text-[26px]" : "text-[48px]"
-                          }`}
+                      <p className="mb-2.5 line-clamp-3 bg-clip-text text-[26px] leading-[1.08] font-bold tracking-normal text-transparent"
                         style={{
                           backgroundImage:
                             "var(--gradient, linear-gradient(180deg, #F07E48 0%, #945739 100%))",
