@@ -1,5 +1,4 @@
 import HeroSection from "@/features/komunitas/sections/hero";
-import { komunitas_list } from "@/features/komunitas/data/komunitas";
 import { notFound } from "next/navigation";
 import Jersey from "@/features/komunitas/sections/jersey";
 import { get_komunitas } from "@/features/komunitas/data/komunitas";
@@ -41,7 +40,7 @@ export default async function KomunitasDetailPage({
       <Pencapaian komunitasId={data.slug} />
       <Jersey items={data.jersey} />
       <Dokumentasi komunitasId={data.slug} />
-      <JoinCTA komunitasId={data.slug}/>
+      <JoinCTA komunitasId={data.slug} />
     </main>
   );
 }

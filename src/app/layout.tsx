@@ -89,6 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id"
+      data-scroll-behavior="smooth"
       className={`${jakarta.variable} ${poppins.variable} ${inter.variable} ${epilogue.variable}`}
       suppressHydrationWarning
     >

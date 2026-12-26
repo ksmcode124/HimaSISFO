@@ -49,7 +49,7 @@ export default function HeroSection({
 
       <div className="relative mx-auto w-full md:max-w-[720px] lg:max-w-[1055px]">
         <div className="mb-3 flex items-center font-title text-sm font-medium leading-none tracking-normal sm:text-base md:mb-6 md:text-2xl lg:text-[32px]">
-          <Link href="/" className="text-[#1A78C2] no-underline">
+          <Link href="/#komunitas" className="text-[#1A78C2] no-underline">
             Beranda
           </Link>
           <span className="mx-2 text-[#1A78C2]">/</span>
