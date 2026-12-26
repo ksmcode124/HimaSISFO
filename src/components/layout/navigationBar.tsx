@@ -108,8 +108,7 @@ export default function NavigationBar() {
                         <Image src="/assets/shared/logos/logo-himasisfo.webp" alt="Logo HIMASISFO" width={40} height={40} />
                     </span>
                     <span className="font-heading text-xl font-bold text-black-normal">
-                        HIMA<span className="text-(--nav-brand)">SISFO</span>
-                    </span>
+                        HIMA<span className="bg-(image:--nav-brand) bg-clip-text text-transparent">SISFO</span>                    </span>
                 </Link>
 
                 {/* menu */}
