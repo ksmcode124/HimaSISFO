@@ -18,10 +18,12 @@ const currentKabinet: KabinetDisplay = {
       "tahun_kerja" in kabinet ? (kabinet.tahun_kerja as string) : "",
   }));
 
-  const departemenList: DepartemenListItem[] = data.departemen.map((d) => ({
-    id_departemen: d.id_departemen,
-    nama_departemen: d.nama_departemen,
-    logo_departemen: d.logo_departemen,
+  const departemenList: DepartemenListItem[] = data.departemen
+    .filter((d) => d.id_departemen !== data.kabinet.departemenInti.id)
+    .map((d) => ({
+      id_departemen: d.id_departemen,
+      nama_departemen: d.nama_departemen,
+      logo_departemen: d.logo_departemen,
   }));
 
   return { currentKabinet, kabinetList, departemenList, raw: data };
