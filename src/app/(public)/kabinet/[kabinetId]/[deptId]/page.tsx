@@ -3,32 +3,31 @@
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useNavbarTheme } from "@/features/navigation";
-import { useKabinetDisplay } from "@/features/kabinet/hooks/useKabinet";
-import { Spinner } from "@/components/ui/spinner";
+import { useDepartemenDetail } from "@/features/kabinet/hooks/useDepartemen";
 import {
   ThemeProvider,
-  KabinetHeroSection,
-  ProfileKabinetSection,
-  FilosofiSection,
-  TentangKabinetSection,
-  IntiHimpunanSection,
-  DepartemenListSection,
+  DepartemenHeroSection,
+  DepartemenFilosofiSection,
+  TentangDepartemenSection,
+  ProkerSection,
+  StaffSection,
 } from "@/features/kabinet";
+import { Spinner } from "@/components/ui/spinner";
 import { ShellLayer } from "@/components/layout/shellLayer";
 import { get_kabinet_theme } from "@/lib/theme/kabinetTheme";
 
-export default function page() {
+export default function Departemenpage() {
   const params = useParams();
-  const kabinetId = params.kabinetId as string;
+  const kabinet_id = Number(params.kabinetId);
+  const dept_id = params.deptId as string;
   const { set_theme, reset_theme } = useNavbarTheme();
 
-  const { displayData, isLoading, isError } = useKabinetDisplay(kabinetId);
+  const { detailData: detail_data, isLoading, isError } = useDepartemenDetail(dept_id);
 
   useEffect(() => {
-    if (!displayData) return;
-    set_theme(get_kabinet_theme(displayData.currentKabinet.id));
+    set_theme(get_kabinet_theme(kabinet_id));
     return () => reset_theme();
-  }, [displayData, set_theme, reset_theme]);
+  }, [kabinet_id, set_theme, reset_theme]);
 
   if (isLoading) {
     return (
@@ -38,7 +37,7 @@ export default function page() {
     );
   }
 
-  if (isError || !displayData) {
+  if (isError || !detail_data) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center text-center">
         <h1 className="text-md md:text-xl font-bold text-gray-800">
@@ -48,33 +47,23 @@ export default function page() {
     );
   }
 
-  const { currentKabinet, kabinetList, departemenList } = displayData;
-  const theme = get_kabinet_theme(currentKabinet.id);
+  const { info, proker, anggota } = detail_data;
 
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={get_kabinet_theme(kabinet_id)}>
       <ShellLayer backgroundColor="var(--kabinet-bg)">
-        <KabinetHeroSection
-          currentKabinet={currentKabinet}
-          kabinetList={kabinetList}
-          colorMap={{
-            heroBackground: "var(--kabinet-gradient-hero-background)",
-            titleText: "var(--kabinet-gradient-name-text)",
-            layerBackground: "var(--kabinet-gradient-layer-background)",
-            pita: "var(--kabinet-gradient-pita)",
-            ornament2: "var(--kabinet-gradient-ornament-2)",
-            ornament3: "var(--kabinet-gradient-ornament-3)",
-            ornament5: "var(--kabinet-gradient-ornament-5)",
-          }}
-        />
-        <ProfileKabinetSection currentKabinet={currentKabinet} />
-        <FilosofiSection data={currentKabinet} />
-        <TentangKabinetSection currentKabinet={currentKabinet} />
-        <IntiHimpunanSection data={currentKabinet.departemenInti} />
-        <DepartemenListSection
-          kabinetId={String(currentKabinet.id)}
-          data={departemenList}
-        />
+        {/* ini buat ngecek doang ges */}
+        {/* 
+        <h1 className="py-24 text-center text-2xl font-bold">
+          {info.nama_departemen}
+        </h1> 
+        */}
+
+        <DepartemenHeroSection data={info} />
+        <DepartemenFilosofiSection data={info.elemen_departemen} />
+        <TentangDepartemenSection data={info} />
+        <ProkerSection data={proker} />
+        <StaffSection data={anggota} />
       </ShellLayer>
     </ThemeProvider>
   );
