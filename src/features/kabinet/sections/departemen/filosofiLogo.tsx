@@ -1,4 +1,5 @@
 import type { ElemenDepartemen } from "@/lib/types/interface";
+import Image from 'next/image';
 
 export default function DepartemenFilosofiLogo({ data }: { data: ElemenDepartemen[] }) {
   return (
