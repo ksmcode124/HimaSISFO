@@ -36,12 +36,12 @@ export default function CarouselPeople({ anggota }: Props) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="grid w-[359.1px] max-w-full items-end overflow-hidden pt-10 md:w-[720px] md:pt-[72px] lg:w-[1020.78px] lg:pt-24">
+      <div className="grid w-[359.1px] max-w-full items-end overflow-hidden pt-10 md:w-[720px] md:pt-[72px] lg:w-[calc(1020.78*var(--u))] lg:pt-[calc(96*var(--u))]">
         {slides.map(([left, right], idx) => (
           <div
             key={idx}
             aria-hidden={idx !== safeIndex}
-            className={`col-start-1 row-start-1 grid w-full grid-cols-2 items-end justify-items-center gap-3 transition-opacity duration-500 ease-in-out md:gap-8 lg:gap-12 ${idx === safeIndex ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+            className={`col-start-1 row-start-1 grid w-full grid-cols-2 items-end justify-items-center gap-3 transition-opacity duration-500 ease-in-out md:gap-8 lg:gap-[calc(48*var(--u))] ${idx === safeIndex ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
               }`}
           >
             <PersonCard member={left} />
@@ -56,7 +56,7 @@ export default function CarouselPeople({ anggota }: Props) {
             type="button"
             onClick={handlePrev}
             aria-label="Sebelumnya"
-            className="flex h-[17.12px] w-[17.12px] items-center justify-center rounded-full bg-[#42273B] text-white shadow-md transition hover:scale-105 hover:bg-[#57344E] active:scale-95 md:h-[48.67px] md:w-[48.67px]"
+            className="flex h-[17.12px] w-[17.12px] items-center justify-center rounded-full bg-[#42273B] text-white shadow-md transition hover:scale-105 hover:bg-[#57344E] active:scale-95 md:h-[48.67px] md:w-[48.67px] lg:h-[calc(48.67*var(--u))] lg:w-[calc(48.67*var(--u))]"
           >
             <ChevronLeft className="h-2.5 w-2.5 md:h-6 md:w-6" />
           </button>
@@ -65,7 +65,7 @@ export default function CarouselPeople({ anggota }: Props) {
             type="button"
             onClick={handleNext}
             aria-label="Berikutnya"
-            className="flex h-[17.12px] w-[17.12px] items-center justify-center rounded-full bg-[#42273B] text-white shadow-md transition hover:scale-105 hover:bg-[#57344E] active:scale-95 md:h-[48.67px] md:w-[48.67px]"
+            className="flex h-[17.12px] w-[17.12px] items-center justify-center rounded-full bg-[#42273B] text-white shadow-md transition hover:scale-105 hover:bg-[#57344E] active:scale-95 md:h-[48.67px] md:w-[48.67px] lg:h-[calc(48.67*var(--u))] lg:w-[calc(48.67*var(--u))]"
           >
             <ChevronRight className="h-2.5 w-2.5 md:h-6 md:w-6" />
           </button>
