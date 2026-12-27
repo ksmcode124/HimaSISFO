@@ -9,7 +9,6 @@ import {
   DepartemenHeroSection,
   DepartemenFilosofiSection,
   TentangDepartemenSection,
-  ProkerSection,
   StaffSection,
 } from "@/features/kabinet";
 import { Spinner } from "@/components/ui/spinner";
@@ -61,8 +60,7 @@ export default function Departemenpage() {
 
         <DepartemenHeroSection data={info} />
         <DepartemenFilosofiSection data={info.elemen_departemen} />
-        <TentangDepartemenSection data={info} />
-        <ProkerSection data={proker} />
+        <TentangDepartemenSection data={info} proker={proker} />
         <StaffSection data={anggota} />
       </ShellLayer>
     </ThemeProvider>

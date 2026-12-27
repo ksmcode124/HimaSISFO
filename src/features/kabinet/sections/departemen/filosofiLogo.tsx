@@ -1,3 +1,15 @@
-export default function DepartemenFilosofiLogo(_props: Record<string, unknown>) {
-  return null;
+import type { ElemenDepartemen } from "@/lib/types/interface";
+
+export default function DepartemenFilosofiLogo({ data }: { data: ElemenDepartemen[] }) {
+  return (
+    <section>
+      <h2>Filosofi Logo</h2>
+      {data.map((item) => (
+        <div key={item.id}>
+          <h3>{item.nama_elemen}</h3>
+          <p>{item.deskripsi_elemen}</p>
+        </div>
+      ))}
+    </section>
+  );
 }
