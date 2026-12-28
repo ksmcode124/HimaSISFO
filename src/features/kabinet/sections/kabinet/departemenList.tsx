@@ -47,7 +47,7 @@ export default function DepartemenListSection({ data, kabinetId }: Props) {
 
   return (
     <section
-      className="@container relative w-full overflow-hidden pt-14 pb-16 [--u:1px] md:pt-20 md:pb-[70.25] lg:pt-[calc(80*var(--u))] lg:pb-[calc(281*var(--u))] lg:[--u:calc(100cqw/1280)]"
+      className="@container relative w-full overflow-hidden pt-14 pb-16 [--u:1px] md:pt-20 md:pb-[281px] lg:pt-[calc(80*var(--u))] lg:pb-[calc(281*var(--u))] lg:[--u:calc(100cqw/1280)]"
       style={{
         backgroundColor: "var(--kabinet-departemen-bg, #F0D7CB)",
       }}
@@ -57,7 +57,7 @@ export default function DepartemenListSection({ data, kabinetId }: Props) {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 lg:max-w-none">
-        <div className="relative mb-10 flex w-[57.5] items-center justify-center sm:w-[70] md:mb-16 md:h-[30] md:w-[161] lg:mb-[calc(64*var(--u))] lg:h-[calc(120*var(--u))] lg:w-[calc(644*var(--u))]">
+        <div className="relative mb-10 flex w-[230px] items-center justify-center sm:w-[280px] md:mb-16 md:h-[120px] md:w-[644px] lg:mb-[calc(64*var(--u))] lg:h-[calc(120*var(--u))] lg:w-[calc(644*var(--u))]">
           <Image
             src={scroll_src}
             alt=""
