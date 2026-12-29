@@ -98,13 +98,17 @@ export default function PengurusDepartemen({
       {/* subtle organic pattern overlay */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 opacity-25"
+        className="pointer-events-none absolute inset-0 z-0 opacity-80 mix-blend-overlay"
         style={{
           backgroundImage:
-            "url('/assets/kabinet/advayaCita/components/blobPattern.webp')",
+            "url('/assets/kabinet/advayaCita/components/blob2.svg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
+          maskImage:
+            "linear-gradient(to bottom, black 0%, black 10%, transparent 72%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, black 0%, black 10%, transparent 72%)",
         }}
       />
 
@@ -149,21 +153,19 @@ export default function PengurusDepartemen({
             {totalSlides > 0 && (
               <>
                 <div
-                  className={`grid w-full max-w-[390px] items-end overflow-hidden pt-10 md:max-w-[760px] md:pt-24 lg:w-[calc(1060*var(--u))] lg:max-w-none lg:pt-[calc(115*var(--u))] ${
-                    topMembers.length > 0
-                      ? "mt-2 md:mt-0 lg:mt-0"
-                      : ""
-                  }`}
+                  className={`grid w-full max-w-[390px] grid-cols-1 items-end overflow-hidden pt-10 md:max-w-[760px] md:pt-24 lg:w-[calc(1060*var(--u))] lg:max-w-none lg:pt-[calc(115*var(--u))] ${topMembers.length > 0
+                    ? "mt-2 md:mt-0 lg:mt-0"
+                    : ""
+                    }`}
                 >
                   {staffSlides.map((group, idx) => (
                     <div
                       key={idx}
                       aria-hidden={idx !== safeIndex}
-                      className={`col-start-1 row-start-1 mx-auto grid w-full items-end justify-items-center gap-x-2.5 gap-y-10 transition-opacity duration-500 ease-in-out md:gap-x-8 md:gap-y-20 lg:max-w-none lg:gap-x-[calc(40*var(--u))] lg:gap-y-[calc(100*var(--u))] ${getCardGridClass(group.length)} ${
-                        idx === safeIndex
-                          ? "z-10 opacity-100"
-                          : "pointer-events-none z-0 opacity-0"
-                      }`}
+                      className={`col-start-1 row-start-1 mx-auto grid w-full items-end justify-items-center gap-x-2.5 gap-y-10 transition-opacity duration-500 ease-in-out md:gap-x-8 md:gap-y-20 lg:max-w-none lg:gap-x-[calc(40*var(--u))] lg:gap-y-[calc(100*var(--u))] ${getCardGridClass(group.length)} ${idx === safeIndex
+                        ? "z-10 opacity-100"
+                        : "pointer-events-none z-0 opacity-0"
+                        }`}
                     >
                       {group.map((member) => (
                         <PersonCard key={member.id} member={member} />

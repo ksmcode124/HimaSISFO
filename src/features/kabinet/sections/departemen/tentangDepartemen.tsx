@@ -32,7 +32,8 @@ function Ribbon({
         aria-hidden
         fill
         unoptimized
-        className="object-fill"
+        draggable={false}
+        className="pointer-events-none select-none object-fill"
       />
       <div className="relative z-10 flex w-full items-center justify-center px-9 py-2.5 lg:px-[calc(68*var(--u))] lg:pt-[calc(18*var(--u))] lg:pb-[calc(20*var(--u))]">
         <span
