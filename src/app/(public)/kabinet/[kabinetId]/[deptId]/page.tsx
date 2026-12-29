@@ -68,10 +68,12 @@ export default function Departemenpage() {
           <WaveDivider className="absolute inset-x-0 top-0 -translate-y-1/2" />
         </div> */}
         <TentangDepartemenSection data={info} proker={proker} />
-        {/* <div aria-hidden className="relative z-20 h-0">
-          <WaveDivider className="absolute inset-x-0 top-0 -translate-y-1/2" />
-        </div> */}
-        <StaffSection data={anggota} />
+        <WaveDivider className="relative z-20 -my-[27%]" />
+        <StaffSection
+          data={anggota}
+          namaDepartemen={info.nama_departemen}
+          logoDepartemen={info.logo_departemen}
+        />
       </ShellLayer>
     </ThemeProvider>
   );

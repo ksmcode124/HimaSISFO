@@ -36,7 +36,7 @@ function Ribbon({
       />
       <div className="relative z-10 flex w-full items-center justify-center px-9 py-2.5 lg:px-[calc(68*var(--u))] lg:pt-[calc(18*var(--u))] lg:pb-[calc(20*var(--u))]">
         <span
-          className={`text-center font-['Poppins'] font-semibold leading-[1.2] ${textClassName}`}
+          className={`pb-0.5 text-center font-['Poppins'] font-semibold leading-[1.35] ${textClassName}`}
           style={ribbon_text_style}
         >
           {label}
@@ -103,7 +103,7 @@ export default function TentangDepartemen({ data, proker }: Props) {
           backgroundColor: "rgba(140, 60, 22, 0.29)",
         }}
       />
-      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-6 py-12 lg:px-0 lg:pb-[calc(96*var(--u))] lg:pt-[calc(64*var(--u))]">
+      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-6 pt-12 pb-28 lg:px-0 lg:pb-[calc(240*var(--u))] lg:pt-[calc(64*var(--u))]">
         <div className="flex w-full flex-col items-center">
           <Ribbon
             label="Tentang Departemen"
@@ -111,7 +111,7 @@ export default function TentangDepartemen({ data, proker }: Props) {
             textClassName="text-xl lg:text-[length:calc(46*var(--u))]"
           />
           <p
-            className="mt-6 w-full max-w-md text-center font-['Poppins'] text-sm leading-relaxed lg:mt-[calc(65*var(--u))] lg:w-[calc(944*var(--u))] lg:max-w-none lg:text-left lg:text-[calc(24*var(--u))] lg:leading-normal"
+            className="mt-6 w-full max-w-md text-center font-['Poppins'] text-sm leading-relaxed lg:mt-[calc(65*var(--u))] lg:w-[calc(944*var(--u))] lg:max-w-none lg:text-justify lg:text-[calc(24*var(--u))] lg:leading-normal"
             style={{ color: body_color }}
           >
             <strong className="font-bold">{data.nama_departemen}</strong>{" "}
@@ -139,7 +139,7 @@ export default function TentangDepartemen({ data, proker }: Props) {
                         textClassName={getProkerTitleSize(item.nama_proker)}
                       />
                       <p
-                        className="mt-4 w-full text-center font-['Poppins'] text-sm leading-relaxed lg:mt-[calc(24*var(--u))] lg:text-left lg:text-[calc(24*var(--u))] lg:leading-normal"
+                        className="mt-4 w-72 px-2 text-center font-['Poppins'] text-sm leading-relaxed lg:mt-[calc(24*var(--u))] lg:w-full lg:px-[calc(20*var(--u))] lg:text-justify lg:text-[calc(24*var(--u))] lg:leading-normal"
                         style={{ color: body_color }}
                       >
                         {item.deskripsi_proker}

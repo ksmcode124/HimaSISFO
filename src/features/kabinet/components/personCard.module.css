@@ -1,6 +1,6 @@
 .outerBox {
   --skew: -15deg;
-  --card-h: calc(100cqw * 390 / 430);
+  --card-h: calc(100cqw * 365 / 430);
   --skew-shift: calc(tan(var(--skew)) * var(--card-h) * -1);
   --card-left: var(--skew-shift);
   --card-width: calc(100cqw - var(--skew-shift));
@@ -15,7 +15,7 @@
   container-type: inline-size;
   width: 100%;
   max-width: calc(470 * var(--u, 1px));
-  aspect-ratio: 430 / 390;
+  aspect-ratio: 430 / 365;
 }
 
 .cardLayer {
@@ -79,12 +79,12 @@
 
 .memberImage {
   position: absolute;
-  bottom: -1px;
-  left: 50%;
+  bottom: calc(var(--card-h) * -0.07);
+  left: 71%;
   width: 96%;
   height: auto;
   max-width: none;
-  transform: translateX(-29%) skewX(calc(var(--skew) * -1));
+  transform: translateX(-50%) skewX(calc(var(--skew) * -1));
   transform-origin: 50% calc(100% - var(--card-h) / 2);
   pointer-events: none;
   user-select: none;
@@ -98,16 +98,16 @@
 
 .structuralPosition {
   position: absolute;
-  top: 44%;
-  left: 3.5%;
+  top: 43%;
+  left: 2.5%;
   padding: 0.6cqw 1.4cqw;
   transform: translateY(-50%);
   writing-mode: vertical-rl;
   text-orientation: upright;
   font-style: italic;
   font-weight: 700;
-  font-size: 6.4cqw;
-  letter-spacing: 1.4cqw;
+  font-size: 5.8cqw;
+  letter-spacing: 1.1cqw;
   line-height: 1;
   background: linear-gradient(180deg, #994d93 0%, #4f384d 100%);
   -webkit-background-clip: text;
@@ -116,8 +116,8 @@
 }
 
 .structuralPositionLong {
-  font-size: 4.8cqw;
-  letter-spacing: 0.65cqw;
+  font-size: 4.4cqw;
+  letter-spacing: 0.55cqw;
 }
 
 .nametag {
