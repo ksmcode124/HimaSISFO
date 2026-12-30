@@ -46,7 +46,7 @@ export default function NavigationBar() {
 
     return (
         <header
-            style={navbar_css_vars(theme)} className="fixed inset-x-0 top-[30px] z-50 px-[30px] lg:top-[41px] lg:px-4">
+            style={navbar_css_vars(theme)} className="@container fixed inset-x-0 top-[30px] z-50 w-full px-[30px] [--u:1px] lg:top-[calc(41*var(--u))] lg:px-[calc(16*var(--u))] lg:[--u:calc(100cqw/1280)]">
 
             <div
                 id="mobile-menu"
@@ -99,26 +99,26 @@ export default function NavigationBar() {
             {/* ini desktop */}
             <nav
                 aria-label="Main navigation"
-                className="mx-auto hidden h-16 w-full max-w-[1055px] items-center justify-between gap-4 rounded-2xl bg-(--nav-bg) px-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] lg:flex"
+                className="mx-auto hidden h-16 w-full max-w-[1055px] items-center justify-between gap-4 rounded-2xl bg-(--nav-bg) px-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] lg:flex lg:h-[calc(64*var(--u))] lg:max-w-[calc(1055*var(--u))] lg:gap-[calc(16*var(--u))] lg:rounded-[calc(16*var(--u))] lg:px-[calc(20*var(--u))]"
             >
 
                 {/* logo */}
-                <Link href="/" className="flex shrink-0 items-center gap-1.5">
-                    <span className="flex size-12 items-center justify-center rounded-[14px] border border-white bg-black-dark/[0.03] shadow-[0_4px_8px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md">
-                        <Image src="/assets/shared/logos/logo-himasisfo.webp" alt="Logo HIMASISFO" width={40} height={40} />
+                <Link href="/" className="flex shrink-0 items-center gap-1.5 lg:gap-[calc(6*var(--u))]">
+                    <span className="flex size-12 items-center justify-center rounded-[14px] border border-white bg-black-dark/[0.03] shadow-[0_4px_8px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md lg:size-[calc(48*var(--u))] lg:rounded-[calc(14*var(--u))]">
+                        <Image src="/assets/shared/logos/logo-himasisfo.webp" alt="Logo HIMASISFO" width={40} height={40} className="lg:size-[calc(40*var(--u))]" />
                     </span>
-                    <span className="font-heading text-xl font-bold text-black-normal">
+                    <span className="font-heading text-xl font-bold text-black-normal lg:text-[length:calc(20*var(--u))]">
                         HIMA<span className="bg-(image:--nav-brand) bg-clip-text text-transparent">SISFO</span>                    </span>
                 </Link>
 
                 {/* menu */}
-                <ul className="flex items-center gap-1 lg:gap-3">
+                <ul className="flex items-center gap-1 lg:gap-[calc(12*var(--u))]">
                     {navItems.map((item) => (
                         <li key={item.href}>
                             <Link
                                 href={item.href}
                                 className={cn(
-                                    "body3 relative rounded-lg px-4 py-2 transition-colors",
+                                    "body3 relative rounded-lg px-4 py-2 transition-colors lg:rounded-[calc(8*var(--u))] lg:px-[calc(16*var(--u))] lg:py-[calc(8*var(--u))] lg:text-[length:calc(14*var(--u))]",
                                     is_active(item.href)
                                         ? "bg-(--nav-active) text-(--nav-active-text)"
                                         : cn(
@@ -136,11 +136,11 @@ export default function NavigationBar() {
                 {/* help */}
                 <Link
                     href="/bantuan"
-                    className="body3 flex shrink-0 items-center gap-2 rounded-xl bg-(--nav-cta) p-1.5 text-(--nav-cta-text) transition-colors hover:bg-(--nav-cta-hover)"
+                    className="body3 flex shrink-0 items-center gap-2 rounded-xl bg-(--nav-cta) p-1.5 text-(--nav-cta-text) transition-colors hover:bg-(--nav-cta-hover) lg:gap-[calc(8*var(--u))] lg:rounded-[calc(12*var(--u))] lg:p-[calc(6*var(--u))] lg:text-[length:calc(14*var(--u))]"
                 >
-                    <span className="rounded-lg bg-white-light/15 px-6 py-1.5">Bantuan</span>
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-white-light/15">
-                        <ArrowUpRight className="size-5" />
+                    <span className="rounded-lg bg-white-light/15 px-6 py-1.5 lg:rounded-[calc(8*var(--u))] lg:px-[calc(24*var(--u))] lg:py-[calc(6*var(--u))]">Bantuan</span>
+                    <span className="flex size-8 items-center justify-center rounded-lg bg-white-light/15 lg:size-[calc(32*var(--u))] lg:rounded-[calc(8*var(--u))]">
+                        <ArrowUpRight className="size-5 lg:size-[calc(20*var(--u))]" />
                     </span>
                 </Link>
             </nav>

@@ -59,14 +59,12 @@ export default function Departemenpage() {
         </h1> 
         */}
 
-        {/* <div aria-hidden className="relative z-20 h-0">
+        <div aria-hidden className="relative z-20 h-0">
           <WaveDivider className="absolute inset-x-0 top-30 -translate-y-1/2" />
-        </div> */}
+        </div>
         <DepartemenHeroSection data={info} />
-        <DepartemenFilosofiSection data={info} />
-        {/* <div aria-hidden className="relative z-20 h-0">
-          <WaveDivider className="absolute inset-x-0 top-0 -translate-y-1/2" />
-        </div> */}
+        <DepartemenFilosofiSection data={info.elemen_departemen} />
+        {/* <WaveDivider className="relative z-20 -my-[27%]" /> */}
         <TentangDepartemenSection data={info} proker={proker} />
         <WaveDivider className="relative z-20 -my-[27%]" />
         <StaffSection

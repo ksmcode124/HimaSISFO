@@ -86,22 +86,22 @@ export function StepCard({
 
   return (
     <div
-      className={`relative w-full max-w-[161px] h-[58px] sm:max-w-[310px] sm:h-[112px] lg:max-w-[473px] lg:h-[171px] flex flex-col select-none ${className}`}
+      className={`relative w-full max-w-[161px] h-[58px] sm:max-w-[310px] sm:h-[112px] lg:max-w-[calc(473*var(--u))] lg:h-[calc(171*var(--u))] flex flex-col select-none ${className}`}
     >
       {/* Layer 1: Latar belakang gradien Linear (#F07E48 0% -> #945739 100%) + Drop Shadow */}
       <div
-        className="absolute bottom-0 left-0 right-[8px] top-[6px] sm:right-[15px] sm:top-[12px] lg:right-[22px] lg:top-[18px] rounded-[9px] sm:rounded-[16px] lg:rounded-[24px] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)] flex items-end p-2 sm:p-3.5 lg:p-5"
+        className="absolute bottom-0 left-0 right-[8px] top-[6px] sm:right-[15px] sm:top-[12px] lg:right-[calc(22*var(--u))] lg:top-[calc(18*var(--u))] rounded-[9px] sm:rounded-[16px] lg:rounded-[calc(24*var(--u))] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)] flex items-end p-2 sm:p-3.5 lg:p-[calc(20*var(--u))]"
         style={{
           background: "linear-gradient(to bottom, #F07E48 0%, #945739 100%)",
         }}
       >
-        <span className="font-title text-center text-[#FFFFFF] text-[14.27px] sm:text-[26px] lg:text-[42px] font-bold uppercase leading-none tracking-normal">
+        <span className="font-title text-center text-[#FFFFFF] text-[14.27px] sm:text-[26px] lg:text-[length:calc(42*var(--u))] font-bold uppercase leading-none tracking-normal">
           {number}
         </span>
       </div>
 
       {/* Layer 2: Kartu putih utama di bagian atas-kanan + Drop Shadow */}
-      <div className="relative flex-1 min-h-0 flex items-center ml-[10px] mb-[6px] sm:ml-[20px] sm:mb-[11px] lg:ml-[30px] lg:mb-[16px] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)]">
+      <div className="relative flex-1 min-h-0 flex items-center ml-[10px] mb-[6px] sm:ml-[20px] sm:mb-[11px] lg:ml-[calc(30*var(--u))] lg:mb-[calc(16*var(--u))] drop-shadow-[1.36px_1.36px_1.36px_rgba(0,0,0,0.25)] sm:drop-shadow-[2.6px_2.6px_2.6px_rgba(0,0,0,0.25)] lg:drop-shadow-[4px_4px_4px_rgba(0,0,0,0.25)]">
         <svg
           viewBox="0 0 443 155"
           fill="none"
@@ -124,7 +124,7 @@ export function StepCard({
         </svg>
 
         {/* Konten Teks + Badge */}
-        <div className="relative z-10 w-full h-full flex items-center justify-between pl-[38px] pr-2.5 py-1 sm:pl-[48px] sm:pr-5 sm:py-2 lg:pl-[104px] lg:pr-7 lg:py-3 overflow-hidden">
+        <div className="relative z-10 w-full h-full flex items-center justify-between pl-[38px] pr-2.5 py-1 sm:pl-[48px] sm:pr-5 sm:py-2 lg:pl-[calc(104*var(--u))] lg:pr-[calc(28*var(--u))] lg:py-[calc(12*var(--u))] overflow-hidden">
           {/* Pakai block/justify-center (bukan flex items-center) agar scrollHeight akurat */}
           <div
             ref={containerRef}
@@ -146,7 +146,7 @@ export function StepCard({
             </div>
           </div>
 
-          {badge && <div className="shrink-0 ml-1.5">{badge}</div>}
+          {badge && <div className="shrink-0 ml-1.5 lg:ml-[calc(6*var(--u))]">{badge}</div>}
         </div>
       </div>
     </div>

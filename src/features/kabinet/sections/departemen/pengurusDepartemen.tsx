@@ -98,7 +98,7 @@ export default function PengurusDepartemen({
       {/* subtle organic pattern overlay */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 opacity-80 mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 z-0 select-none opacity-80 mix-blend-overlay"
         style={{
           backgroundImage:
             "url('/assets/kabinet/advayaCita/components/blob2.svg')",
