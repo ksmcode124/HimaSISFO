@@ -110,7 +110,7 @@ export default function KabinetPage() {
 
       <div className="relative flex w-[342px] items-center justify-center md:w-[500px] lg:w-[1031px]">
 
-        <Card className="h-[199px] w-full gap-0 overflow-hidden rounded-[20px] border-none bg-black py-0 shadow-none md:h-[300px] md:rounded-[40px] lg:h-[549px] lg:rounded-[50px]">
+        <Card className="relative h-[199px] w-full gap-0 overflow-hidden rounded-[20px] border-none bg-black py-0 shadow-none md:h-[300px] md:rounded-[40px] lg:h-[549px] lg:rounded-[50px]">
           <CardContent className="relative h-full w-full bg-black p-0">
             {fotoKabinet.map((foto, i) => (
               <Image
@@ -133,14 +133,16 @@ export default function KabinetPage() {
             ))}
           </CardContent>
         </Card>
-        <div className="absolute -bottom-6 -right-2 z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2F2F2] md:-bottom-9 md:-right-3 md:h-[110px] md:w-[110px] lg:-bottom-[50px] lg:-right-4 lg:h-[220px] lg:w-[220px]">
-          <Image
-            src={logoKabinet.src}
-            alt={logoKabinet.alt}
-            width={141}
-            height={141}
-            className="h-[62%] w-[62%] mb-3 mr-2 lg:mb-6 lg:mr-4 object-contain drop-shadow-2xl"
-          />
+        <div className="absolute -right-px -bottom-px z-10 h-[61px] w-[61px] overflow-hidden rounded-br-[21px] md:h-[91px] md:w-[91px] md:rounded-br-[41px] lg:h-[181px] lg:w-[181px] lg:rounded-br-[51px]">
+          <div className="absolute -right-[11px] -bottom-[11px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2F2F2] md:-right-[19px] md:-bottom-[19px] md:h-[110px] md:w-[110px] lg:-right-[39px] lg:-bottom-[39px] lg:h-[220px] lg:w-[220px]">
+            <Image
+              src={logoKabinet.src}
+              alt={logoKabinet.alt}
+              width={141}
+              height={141}
+              className="mr-1.5 mb-1.5 h-[56%] w-[56%] object-contain drop-shadow-2xl md:mr-2 md:mb-2 lg:mr-5 lg:mb-5"
+            />
+          </div>
         </div>
 
         {/* kiri */}
