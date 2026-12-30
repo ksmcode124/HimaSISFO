@@ -63,7 +63,7 @@ export default function Departemenpage() {
           <WaveDivider className="absolute inset-x-0 top-30 -translate-y-1/2" />
         </div> */}
         <DepartemenHeroSection data={info} />
-        <DepartemenFilosofiSection data={info.elemen_departemen} />
+        <DepartemenFilosofiSection data={info} />
         {/* <div aria-hidden className="relative z-20 h-0">
           <WaveDivider className="absolute inset-x-0 top-0 -translate-y-1/2" />
         </div> */}

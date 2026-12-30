@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Cloud from "../../components/ornaments/cloud";
 import type { Departemen } from "@/lib/types/interface";
+import WaveDivider from "../../components/ornaments/waveDivider";
 
 const asset_dir = "/assets/kabinet/advayaCita/components";
 
@@ -25,7 +26,7 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
 
   return (
     <section
-      className="@container relative z-10 w-full overflow-x-clip [--u:1px] lg:[--u:calc(100cqw/1280)]"
+      className="@container relative w-full overflow-x-clip [--u:1px] lg:[--u:calc(100cqw/1280)]"
       style={
         {
           // warna dasar sama dengan section Profil Kabinet
@@ -36,7 +37,7 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
         } as CSSProperties
       }
     >
-      <div className="relative h-[560px] w-full lg:h-[calc(852*var(--u))]">
+      <div className="relative h-[407px] w-full lg:h-[calc(852*var(--u))]">
         {/* settingan overlay untuk background blobpattern */}
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
@@ -65,13 +66,20 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
           />
         </div>
 
+        {/* gelombang atas */}
+        <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] scale-y-[-1] lg:hidden"
+        >
+          <WaveDivider />
+        </div>
+
         {/* judul */}
-        <div className="absolute inset-x-0 top-[130px] z-10 flex justify-center px-6 lg:top-[calc(283*var(--u))] lg:px-0">
+        <div className="absolute inset-x-0 top-[125px] z-10 flex justify-center px-6 lg:top-[calc(283*var(--u))] lg:px-0">
           <div className="flex w-full items-center justify-center lg:h-[calc(322*var(--u))] lg:w-[calc(956*var(--u))]">
             <h1
-              className="text-balance text-center font-extrabold uppercase leading-none text-[length:calc(44px*var(--fs))] lg:text-[length:calc(128*var(--u)*var(--fs))]"
+              className="text-balance text-center font-['Poppins'] font-bold uppercase leading-[1.4] tracking-[2px] text-[length:calc(33px*var(--fs))] lg:font-['Plus_Jakarta_Sans'] lg:font-extrabold lg:leading-none lg:tracking-normal lg:text-[length:calc(128*var(--u)*var(--fs))]"
               style={{
-                fontFamily: "var(--font-jakarta, 'Plus Jakarta Sans'), sans-serif",
                 color: "var(--kabinet-primary)",
                 filter:
                   "drop-shadow(0 calc(4 * var(--u, 1px)) calc(8 * var(--u, 1px)) rgba(120, 40, 10, 0.35))",
@@ -85,12 +93,11 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
         {/* awan */}
         <Cloud
           side="left"
-          offset={89.5}
-          className="z-[2] hidden lg:block lg:top-[calc(595*var(--u))]"
+          className="z-[2] left-[-136px] top-[167px] w-[289px] rotate-[-171.03deg] lg:left-[calc(89.5*var(--u))] lg:top-[calc(595*var(--u))] lg:w-[calc(550*var(--u))] lg:rotate-0"
         />
         <Cloud
           side="right"
-          className="z-[2] hidden origin-top scale-y-[0.83] lg:block lg:top-[calc(624*var(--u))]"
+          className="z-[2] left-[227px] top-[177px] w-[289px] rotate-[-5.74deg] lg:left-auto lg:right-0 lg:top-[calc(624*var(--u))] lg:w-[calc(527*var(--u))] lg:origin-top lg:scale-y-[0.83] lg:rotate-0"
         />
       </div>
     </section>
