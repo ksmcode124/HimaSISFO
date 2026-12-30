@@ -99,18 +99,18 @@ export default function KabinetPage() {
   const logoKabinet = fotoLogo[indexLogo] || fotoLogo[0];
 
   return (
-    <section className="flex w-full flex-col items-center justify-center text-center
-                        min-h-[326px] gap-2 md:h-[522px] md:gap-6 md:gap-6 lg:min-h-[718px] lg:gap-8
-                        mt-6 md:mt-10 lg:mt-14 lg:mb-15 ">
-      <div className="w-full min-h-[35px] md:min-h-[50px] lg:h-[60px]">
-        <h1 className="font-heading text-[28px] leading-[35px] md:text-[48px] md:leading-[60px] font-bold bg-gradient-to-r from-[#5B93C6] via-[#145A92] to-[#5B93C6] bg-clip-text text-transparent inline-block">
+    <section className="@container relative flex w-full flex-col items-center justify-center text-center
+                        min-h-[326px] gap-2 md:h-[522px] md:gap-6 lg:h-auto lg:min-h-[calc(718*var(--u))] lg:gap-[calc(32*var(--u))]
+                        mt-6 md:mt-10 lg:mt-[calc(56*var(--u))] lg:mb-[calc(60*var(--u))] [--u:1px] lg:[--u:calc(100cqw/1280)]">
+      <div className="w-full min-h-[35px] md:min-h-[50px] lg:h-[calc(60*var(--u))] lg:min-h-0">
+        <h1 className="font-heading text-[28px] leading-[35px] md:text-[48px] md:leading-[60px] lg:text-[length:calc(48*var(--u))] lg:leading-[calc(60*var(--u))] font-bold bg-gradient-to-r from-[#5B93C6] via-[#145A92] to-[#5B93C6] bg-clip-text text-transparent inline-block">
           Kabinet Kami
         </h1>
       </div>
 
-      <div className="relative flex w-[342px] items-center justify-center md:w-[500px] lg:w-[1031px]">
+      <div className="relative flex w-[342px] items-center justify-center md:w-[500px] lg:w-[calc(1031*var(--u))]">
 
-        <Card className="relative h-[199px] w-full gap-0 overflow-hidden rounded-[20px] border-none bg-black py-0 shadow-none md:h-[300px] md:rounded-[40px] lg:h-[549px] lg:rounded-[50px]">
+        <Card className="relative h-[199px] w-full gap-0 overflow-hidden rounded-[20px] border-none bg-black py-0 shadow-none md:h-[300px] md:rounded-[40px] lg:h-[calc(549*var(--u))] lg:rounded-[calc(50*var(--u))]">
           <CardContent className="relative h-full w-full bg-black p-0">
             {fotoKabinet.map((foto, i) => (
               <Image
@@ -133,14 +133,14 @@ export default function KabinetPage() {
             ))}
           </CardContent>
         </Card>
-        <div className="absolute -right-px -bottom-px z-10 h-[61px] w-[61px] overflow-hidden rounded-br-[21px] md:h-[91px] md:w-[91px] md:rounded-br-[41px] lg:h-[181px] lg:w-[181px] lg:rounded-br-[51px]">
-          <div className="absolute -right-[11px] -bottom-[11px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2F2F2] md:-right-[19px] md:-bottom-[19px] md:h-[110px] md:w-[110px] lg:-right-[39px] lg:-bottom-[39px] lg:h-[220px] lg:w-[220px]">
+        <div className="absolute -right-px -bottom-px z-10 h-[61px] w-[61px] overflow-hidden rounded-br-[21px] md:h-[91px] md:w-[91px] md:rounded-br-[41px] lg:h-[calc(181*var(--u))] lg:w-[calc(181*var(--u))] lg:rounded-br-[calc(51*var(--u))]">
+          <div className="absolute -right-[11px] -bottom-[11px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2F2F2] md:-right-[19px] md:-bottom-[19px] md:h-[110px] md:w-[110px] lg:-right-[calc(39*var(--u))] lg:-bottom-[calc(39*var(--u))] lg:h-[calc(220*var(--u))] lg:w-[calc(220*var(--u))]">
             <Image
               src={logoKabinet.src}
               alt={logoKabinet.alt}
               width={141}
               height={141}
-              className="mr-1.5 mb-1.5 h-[56%] w-[56%] object-contain drop-shadow-2xl md:mr-2 md:mb-2 lg:mr-5 lg:mb-5"
+              className="mr-1.5 mb-1.5 h-[56%] w-[56%] object-contain drop-shadow-2xl md:mr-2 md:mb-2 lg:mr-[calc(20*var(--u))] lg:mb-[calc(20*var(--u))]"
             />
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function KabinetPage() {
         <Button
           onClick={handlePrevFoto}
           aria-label="Foto Sebelumnya"
-          className="absolute -left-3 top-1/2 z-10 flex h-[25px] w-[25px] -translate-y-1/2 items-center justify-center rounded-md bg-[#D4D3D3] p-0 text-black hover:bg-[#b0b0b0] active:bg-[#b0b0b0] md:-left-5 md:h-[34px] md:w-[34px] lg:-left-6 lg:h-[41px] lg:w-[41px] lg:rounded-[12px]"
+          className="absolute -left-3 top-1/2 z-10 flex h-[25px] w-[25px] -translate-y-1/2 items-center justify-center rounded-md bg-[#D4D3D3] p-0 text-black hover:bg-[#b0b0b0] active:bg-[#b0b0b0] md:-left-5 md:h-[34px] md:w-[34px] lg:-left-[calc(24*var(--u))] lg:h-[calc(41*var(--u))] lg:w-[calc(41*var(--u))] lg:rounded-[calc(12*var(--u))]"
         >
           <ChevronLeft className="!size-[85%]" strokeWidth={2} />
         </Button>
@@ -158,15 +158,15 @@ export default function KabinetPage() {
         <Button
           onClick={handleNextFoto}
           aria-label="Foto Selanjutnya"
-          className="absolute -right-3 top-1/2 z-10 flex h-[25px] w-[25px] -translate-y-1/2 items-center justify-center rounded-md bg-[#D4D3D3] p-0 text-black hover:bg-[#b0b0b0] active:bg-[#b0b0b0] md:-right-5 md:h-[34px] md:w-[34px] lg:-right-6 lg:h-[41px] lg:w-[41px] lg:rounded-[12px]"
+          className="absolute -right-3 top-1/2 z-10 flex h-[25px] w-[25px] -translate-y-1/2 items-center justify-center rounded-md bg-[#D4D3D3] p-0 text-black hover:bg-[#b0b0b0] active:bg-[#b0b0b0] md:-right-5 md:h-[34px] md:w-[34px] lg:-right-[calc(24*var(--u))] lg:h-[calc(41*var(--u))] lg:w-[calc(41*var(--u))] lg:rounded-[calc(12*var(--u))]"
         >
           <ChevronRight className="!size-[85%]" strokeWidth={2} />
         </Button>
       </div>
 
 
-      <div className="flex h-[60px] w-[264px] items-center justify-center md:h-[50px] md:w-[367px] lg:h-[45px] lg:w-[657px]">
-        <h2 className="title4 text-xl font-semibold md:text-3xl lg:text-4xl">
+      <div className="flex h-[60px] w-[264px] items-center justify-center md:h-[50px] md:w-[367px] lg:h-[calc(45*var(--u))] lg:w-[calc(657*var(--u))]">
+        <h2 className="title4 text-xl font-semibold md:text-3xl lg:text-[length:calc(36*var(--u))]">
           Kabinet Advaya Cita 2026/2027
         </h2>
       </div>

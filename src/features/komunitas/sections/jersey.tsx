@@ -12,21 +12,21 @@ export default function JerseySection({
   if (jerseyImages.length === 0) return null;
 
   return (
-    <section className="flex min-h-[300px] w-full flex-col items-center justify-start bg-gradient-to-b from-[#E4F3FF] via-[#B8DDF8] to-[#8CC9F5] px-0 pb-6 lg:min-h-[580px] lg:pb-10">
+    <section className="@container relative flex min-h-[300px] w-full flex-col items-center justify-start bg-gradient-to-b from-[#E4F3FF] via-[#B8DDF8] to-[#8CC9F5] px-0 pb-6 [--u:1px] lg:min-h-[calc(580*var(--u))] lg:pb-[calc(40*var(--u))] lg:[--u:calc(100cqw/1280)]">
 
       {/* JUDUL */}
-      <div className="mb-3 mt-3 flex items-center justify-center gap-2 lg:mb-5 lg:mt-8 lg:gap-4">
+      <div className="mb-3 mt-3 flex items-center justify-center gap-2 lg:mb-[calc(20*var(--u))] lg:mt-[calc(32*var(--u))] lg:gap-[calc(16*var(--u))]">
         <h1
           style={{
             fontFamily: "'Coolvetica', 'Coolvetica Rg', sans-serif",
             textShadow: "4px 4px 19px rgba(0, 0, 0, 0.3)",
           }}
-          className="text-[calc((100vw-60px)*96/1055)] leading-none tracking-normal text-[#1E87DB] lg:text-[96px]"
+          className="text-[calc((100vw-60px)*96/1055)] leading-none tracking-normal text-[#1E87DB] lg:text-[length:calc(96*var(--u))]"
         >
           JERSEY
         </h1>
 
-        <div className="flex h-[calc((100vw-60px)*68/1055)] w-[calc((100vw-60px)*68/1055)] items-center justify-center rounded-full border-2 border-[#1E87DB] bg-[#EAF6FF] lg:h-[68px] lg:w-[68px]">
+        <div className="flex h-[calc((100vw-60px)*68/1055)] w-[calc((100vw-60px)*68/1055)] items-center justify-center rounded-full border-2 border-[#1E87DB] bg-[#EAF6FF] lg:h-[calc(68*var(--u))] lg:w-[calc(68*var(--u))]">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -45,14 +45,14 @@ export default function JerseySection({
             fontFamily: "'Coolvetica', 'Coolvetica Rg', sans-serif",
             textShadow: "4px 4px 19px rgba(0, 0, 0, 0.3)",
           }}
-          className="text-[calc((100vw-60px)*96/1055)] leading-none tracking-normal text-[#1E87DB] lg:text-[96px]"
+          className="text-[calc((100vw-60px)*96/1055)] leading-none tracking-normal text-[#1E87DB] lg:text-[length:calc(96*var(--u))]"
         >
           KAMI
         </h1>
       </div>
 
       {/* AREA JERSEY */}
-      <div className="relative flex min-h-[240px] w-full items-center justify-center overflow-hidden lg:min-h-[480px]">
+      <div className="relative flex min-h-[240px] w-full items-center justify-center overflow-hidden lg:min-h-[calc(480*var(--u))]">
 
         {/* BACKGROUND WEBP */}
         <Image
@@ -65,11 +65,11 @@ export default function JerseySection({
         />
 
         {/* GAMBAR JERSEY */}
-        <div className="relative z-10 flex min-h-[240px] w-full items-center justify-center gap-2 px-6 py-5 lg:min-h-[480px] lg:gap-8 lg:px-16 lg:py-8">
+        <div className="relative z-10 flex min-h-[240px] w-full items-center justify-center gap-2 px-6 py-5 lg:min-h-[calc(480*var(--u))] lg:gap-[calc(32*var(--u))] lg:px-[calc(64*var(--u))] lg:py-[calc(32*var(--u))]">
           {jerseyImages.map((src, index) => (
             <div
               key={`${src}-${index}`}
-              className="relative h-[210px] min-w-0 flex-1 max-w-[700px] lg:h-[460px]"
+              className="relative h-[210px] min-w-0 flex-1 max-w-[700px] lg:h-[calc(460*var(--u))] lg:max-w-[calc(700*var(--u))]"
             >
               <Image
                 src={src}

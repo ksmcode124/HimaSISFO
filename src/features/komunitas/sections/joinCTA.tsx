@@ -16,17 +16,19 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
   return (
     <section
       className="
-        -mt-px flex w-full items-start overflow-x-clip
+        @container relative -mt-px flex w-full items-start overflow-x-clip
         min-h-[293px]
-        lg:min-h-[499px]
+        [--u:1px]
+        lg:min-h-[calc(499*var(--u))]
+        lg:[--u:calc(100cqw/1280)]
         bg-[#90CAF9]
         px-4 pt-4 pb-8
         sm:px-8 sm:pt-6 sm:pb-12
-        lg:pt-8 lg:pb-14
+        lg:px-[calc(32*var(--u))] lg:pt-[calc(32*var(--u))] lg:pb-[calc(56*var(--u))]
       "
     >
-      <div className="mx-auto w-full max-w-[1280px]">
-        <div className="relative mx-auto w-full max-w-[305px] lg:max-w-[1055px]">
+      <div className="mx-auto w-full max-w-[1280px] lg:max-w-[calc(1280*var(--u))]">
+        <div className="relative mx-auto w-full max-w-[305px] lg:max-w-[calc(1055*var(--u))]">
           {/* Card abu-abu */}
           <div
             aria-hidden="true"
@@ -36,7 +38,8 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
               w-full h-full
               rounded-[24px]
               bg-[#CCDAE4]
-              lg:top-[14px] lg:left-[14px]
+              lg:top-[calc(14*var(--u))] lg:left-[calc(14*var(--u))]
+              lg:rounded-[calc(24*var(--u))]
             "
           />
 
@@ -50,16 +53,17 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
               bg-white
               px-5 py-6
 
-              lg:min-h-[301px]
-              lg:rounded-[24px]
-              lg:px-10
-              lg:py-8
+              lg:min-h-[calc(301*var(--u))]
+              lg:gap-[calc(16*var(--u))]
+              lg:rounded-[calc(24*var(--u))]
+              lg:px-[calc(40*var(--u))]
+              lg:py-[calc(32*var(--u))]
               lg:flex-row
               lg:items-end
             "
           >
             {/* Judul dan Deskripsi */}
-            <div className="max-w-[760px]">
+            <div className="max-w-[760px] lg:max-w-[calc(760*var(--u))]">
               <h2
                 className="
                   font-['Coolvetica']
@@ -69,8 +73,8 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
                   tracking-normal
                   text-[#2196F3]
                   drop-shadow-[2px_2px_7px_#0000004D]
-                  lg:text-[84px]
-                  xl:text-[90px]
+                  lg:text-[length:calc(84*var(--u))]
+                  xl:text-[length:calc(90*var(--u))]
                   lg:leading-none
                 "
               >
@@ -84,7 +88,7 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
 
               <p
                 className="
-                  mt-3 lg:mt-4
+                  mt-3 lg:mt-[calc(16*var(--u))]
                   w-full max-w-[257px]
                   font-['Poppins']
                   text-[14px]
@@ -93,8 +97,8 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
                   tracking-[0px]
                   text-[#2196F3]
 
-                  lg:max-w-[471px]
-                  lg:text-[22px]
+                  lg:max-w-[calc(471*var(--u))]
+                  lg:text-[length:calc(22*var(--u))]
                   lg:font-semibold
                   lg:leading-[1.2]
                   lg:tracking-[0px]
@@ -120,7 +124,7 @@ export default function JoinCTA({ komunitasId }: JoinCTAProps) {
                 hover:bg-[#1685DC]
                 hover:shadow-md
                 active:scale-95
-                lg:mb-4 lg:px-5 lg:py-3 lg:text-[16px]
+                lg:mb-[calc(16*var(--u))] lg:gap-[calc(8*var(--u))] lg:rounded-[calc(8*var(--u))] lg:px-[calc(20*var(--u))] lg:py-[calc(12*var(--u))] lg:text-[length:calc(16*var(--u))]
               "
             >
               <span>Gabung Tim</span>
