@@ -21,7 +21,7 @@ const mask = (css: string): CSSProperties => ({
   WebkitMaskImage: css,
 });
 
-// Ribbon = gambar SVG + teks gradasi di atasnya (pola sama dengan Tentang Departemen)
+// ribbon untuk judul "Filosofi Logo"
 function Ribbon({ label, className }: { label: string; className: string }) {
   return (
     <div className={`relative flex max-w-full items-center justify-center ${className}`}>
@@ -47,7 +47,6 @@ function Ribbon({ label, className }: { label: string; className: string }) {
 }
 
 // Jumlah kartu per baris untuk desktop.
-// 1-3 kartu: satu baris. 4: 2+2. 5: 2+3. Lebih dari 5: maksimal 3 per baris.
 function getRowSizes(count: number): number[] {
   if (count <= 0) return [];
   if (count <= 3) return [count];
@@ -67,7 +66,7 @@ function getRowSizes(count: number): number[] {
 export default function FilosofiLogoSection({ data }: { data: Departemen }) {
   const elemen: ElemenDepartemen[] = data.elemen_departemen ?? [];
 
-  // Pecah kartu menjadi baris-baris sesuai aturan di atas
+  // pecah kartu menjadi baris-baris sesuai aturan di atas
   const rows: ElemenDepartemen[][] = [];
   let cursor = 0;
   for (const size of getRowSizes(elemen.length)) {
@@ -86,9 +85,9 @@ export default function FilosofiLogoSection({ data }: { data: Departemen }) {
         } as CSSProperties
       }
     >
-      {/* Semua elemen mengalir normal (tanpa absolut), jadi tidak menumpuk dengan hero */}
+      {/* elemen tidak absolut, jadi tidak menumpuk dengan hero */}
       <div className="relative flex flex-col items-center px-6 pt-8 lg:block lg:px-0 lg:pt-0">
-        {/* Pola latar: sama dengan hero */}
+        {/* pola latar sama dengan hero */}
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
             src={`${asset_dir}/blobOverlay.webp`}
@@ -116,7 +115,7 @@ export default function FilosofiLogoSection({ data }: { data: Departemen }) {
           />
         </div>
 
-        {/* Judul ribbon: mobile 342x58, desktop 830x162 */}
+        {/* Judul ribbon */}
         <Ribbon
           label="Filosofi Logo"
           className="relative z-10 h-[58px] w-[342px] lg:mx-auto lg:h-[calc(162*var(--u))] lg:w-[calc(830*var(--u))]"
