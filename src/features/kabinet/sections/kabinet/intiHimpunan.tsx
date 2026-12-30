@@ -46,7 +46,7 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 [--inti-fade-stop:94%] md:[--inti-fade-stop:84%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none [--inti-fade-stop:94%] md:[--inti-fade-stop:84%]"
         style={{
           top: "35vw",
           backgroundImage: `url('${default_bg}')`,

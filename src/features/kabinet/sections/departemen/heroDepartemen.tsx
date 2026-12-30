@@ -38,13 +38,14 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
     >
       <div className="relative h-[560px] w-full lg:h-[calc(852*var(--u))]">
         {/* settingan overlay untuk background blobpattern */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden select-none">
           <Image
             src={`${asset_dir}/blobOverlay.webp`}
             alt=""
             fill
             unoptimized
-            className="object-cover opacity-70 mix-blend-overlay"
+            draggable={false}
+            className="pointer-events-none select-none object-cover opacity-70 mix-blend-overlay"
             style={{
               filter: "blur(calc(8 * var(--u, 1px)))",
               ...mask("linear-gradient(to bottom, #000 25%, transparent 70%)"),
@@ -55,7 +56,8 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
             alt=""
             fill
             unoptimized
-            className="object-cover opacity-70 mix-blend-overlay"
+            draggable={false}
+            className="pointer-events-none select-none object-cover opacity-70 mix-blend-overlay"
             style={{
               filter: "blur(calc(35 * var(--u, 1px)))",
               ...mask(

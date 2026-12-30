@@ -68,6 +68,7 @@ function ProkerStainTexture({ flipped }: { flipped: boolean }) {
         height={95}
         unoptimized
         className="pointer-events-none my-5 h-auto w-full max-w-[342px] select-none lg:hidden"
+        draggable={false}
       />
       <svg
         aria-hidden
@@ -99,7 +100,7 @@ export default function TentangDepartemen({ data, proker }: Props) {
       {/* layer blur overlay */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-35 z-0 h-80 opacity-60 blur-[60px] lg:top-[calc(367*var(--u))] lg:h-[calc(813*var(--u))] lg:blur-[calc(100*var(--u))]"
+        className="pointer-events-none absolute inset-x-0 top-35 z-0 h-80 select-none opacity-60 blur-[60px] lg:top-[calc(367*var(--u))] lg:h-[calc(813*var(--u))] lg:blur-[calc(100*var(--u))]"
         style={{
           backgroundColor: "rgba(140, 60, 22, 0.29)",
         }}

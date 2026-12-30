@@ -29,7 +29,15 @@ function Ribbon({
 }) {
   return (
     <div className={`relative max-w-full ${className}`}>
-      <Image src={src} alt="" aria-hidden fill unoptimized className="object-contain" />
+      <Image
+        src={src}
+        alt=""
+        aria-hidden
+        fill
+        unoptimized
+        draggable={false}
+        className="pointer-events-none select-none object-contain"
+      />
       <div className="absolute inset-0 flex items-center justify-center">
         <span
           className={`pb-[2px] font-['Poppins'] font-semibold leading-[1.2] ${text_class}`}
@@ -91,7 +99,7 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
         aria-hidden
         viewBox="0 70 1280 260"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute left-0 top-[312px] z-0 h-[calc(100cqw*195/1280)] w-full lg:top-[calc(470*var(--u))] lg:h-[calc(260*var(--u))]"
+        className="pointer-events-none absolute left-0 top-[312px] z-0 h-[calc(100cqw*195/1280)] w-full select-none lg:top-[calc(470*var(--u))] lg:h-[calc(260*var(--u))]"
       >
         <image
           href={`${asset_dir}/brushbg.svg`}
@@ -112,7 +120,7 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
         aria-hidden
         viewBox="0 390 1280 270"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute left-0 top-[589px] z-0 h-[calc(100cqw*180/1280)] w-full lg:top-[calc(820*var(--u))] lg:h-[calc(270*var(--u))]"
+        className="pointer-events-none absolute left-0 top-[589px] z-0 h-[calc(100cqw*180/1280)] w-full select-none lg:top-[calc(820*var(--u))] lg:h-[calc(270*var(--u))]"
       >
         <image
           href={`${asset_dir}/brushbg.svg`}
@@ -156,7 +164,7 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
         {/* Pola di bagian bawah, memudar ke atas */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-[-18vw] z-0 h-[320px] lg:h-[calc(700*var(--u))]"
+          className="pointer-events-none absolute inset-x-0 bottom-[-18vw] z-0 h-[320px] select-none lg:h-[calc(700*var(--u))]"
           style={{
             background: "var(--profil-bg)",
             maskImage: "linear-gradient(to bottom, transparent, #000 40%)",
@@ -168,7 +176,8 @@ export default function TentangKabinet({ currentKabinet }: TentangKabinetProps) 
             alt=""
             fill
             unoptimized
-            className="object-cover object-bottom opacity-100"
+            draggable={false}
+            className="pointer-events-none select-none object-cover object-bottom opacity-100"
           />
         </div>
 

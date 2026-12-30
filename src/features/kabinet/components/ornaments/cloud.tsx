@@ -28,6 +28,7 @@ export default function Cloud({ side, className = "", offset = 0 }: Props) {
       aria-hidden
       width={cloud.width}
       height={cloud.height}
+      draggable={false}
       unoptimized
       style={{
         width: u(cloud.width),
@@ -35,7 +36,7 @@ export default function Cloud({ side, className = "", offset = 0 }: Props) {
         filter: `drop-shadow(0 ${u(12)} ${u(28)} rgba(67, 42, 65, 0.5))`,
         ...edge,
       }}
-      className={`pointer-events-none absolute max-w-none ${className}`}
+      className={`pointer-events-none absolute max-w-none select-none ${className}`}
     />
   );
 }
