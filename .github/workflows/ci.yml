@@ -27,7 +27,9 @@ jobs:
           npx prisma validate
           npx prisma generate
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: |
+          npx next typegen
+          npx tsc --noEmit
       - name: Build
         env:
           BETTER_AUTH_SECRET: "ci-dummy-secret-at-least-32-chars-long"
