@@ -26,7 +26,7 @@ export async function GET(_: Request, { params }: Params) {
       where: { id_kabinet: kabinetId },
       include: {
         departemen: true,
-        elemen_logo: true,
+        elemen_kabinet: true,
       },
     })
 
@@ -37,7 +37,17 @@ export async function GET(_: Request, { params }: Params) {
       )
     }
 
-    return NextResponse.json(kabinet)
+    return NextResponse.json({
+      ...kabinet,
+      deskripsi: kabinet.tentang_kabinet,
+      elemen_logo: kabinet.elemen_kabinet.map((item) => ({
+        id_elemen_logo: item.id_elemen_kabinet,
+        id_kabinet: item.id_kabinet,
+        nama_elemen: item.nama_elemen,
+        deskripsi_elemen: item.deskripsi,
+        gambar_elemen: item.gambar_logo,
+      })),
+    })
   } catch (error: unknown) {
     if (isZodError(error)) {
       return NextResponse.json({ errors: error.flatten() }, { status: 400 });
@@ -66,10 +76,14 @@ export async function PATCH(req: Request, { params }: Params) {
 
     const body = await req.json()
     const data = updateKabinetSchema.parse(body)
+    const { deskripsi, ...kabinetData } = data
 
     const kabinet = await prisma.kabinet.update({
       where: { id_kabinet: kabinetId },
-      data,
+      data: {
+        ...kabinetData,
+        ...(deskripsi !== undefined ? { tentang_kabinet: deskripsi } : {}),
+      },
     })
 
     return NextResponse.json(kabinet)

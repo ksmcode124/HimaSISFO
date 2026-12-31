@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {prisma} from "@/lib/prisma";
-import { eventSchema } from "@/schemas/event.schema";
+import { updateEventSchema } from "@/schemas/event.schema";
 
 type RouteParams = {
   params: Promise<{ id: string }>;
@@ -14,23 +14,9 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
     }
 
-    const event = await prisma.event.findUnique({
-      where: { id_event: id },
-       select: {
-        id_event: true,
-        judul: true,
-        deskripsi: true,
-        tanggal_mulai: true,
-        tanggal_berakhir: true,
-        gambar_event: true,
-        kabinet: {
-          select: {
-            id_kabinet: true,
-            nama_kabinet: true,
-            tahun_kerja: true
-          }
-        }
-      },
+    const event = await prisma.agenda.findUnique({
+       where: { id_agenda: id },
+       include: { kabinet: true },
     });
 
     if (!event) {
@@ -40,7 +26,17 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
       );
     }
 
-    return NextResponse.json(event);
+    return NextResponse.json({
+      id_event: event.id_agenda,
+      id_kabinet: event.id_kabinet,
+      judul: event.judul,
+      deskripsi: event.deskripsi,
+      tanggal_mulai: event.tanggal_mulai,
+      tanggal_berakhir: event.tanggal_berakhir,
+      gambar_event: event.gambar_agenda,
+      kategori: event.kategori,
+      kabinet: event.kabinet,
+    });
   } catch (error) {
     console.error("GET /api/event/[id] error:", error);
     return new NextResponse("Internal Server Error", { status: 500 });
@@ -58,7 +54,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
     const body = await req.json();
 
     // partial: supaya bisa update sebagian field saja
-    const parsed = eventSchema.partial().safeParse(body);
+    const parsed = updateEventSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         {
@@ -69,12 +65,32 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
       );
     }
 
-    const updated = await prisma.event.update({
-      where: { id_event: id },
-      data: parsed.data,
+    const data = parsed.data;
+    const updated = await prisma.agenda.update({
+      where: { id_agenda: id },
+      data: {
+        ...(data.judul !== undefined ? { judul: data.judul } : {}),
+        ...(data.deskripsi !== undefined ? { deskripsi: data.deskripsi } : {}),
+        ...(data.tanggal_mulai !== undefined ? { tanggal_mulai: data.tanggal_mulai } : {}),
+        ...(data.tanggal_berakhir !== undefined ? { tanggal_berakhir: data.tanggal_berakhir } : {}),
+        ...(data.kategori !== undefined ? { kategori: data.kategori } : {}),
+        ...(data.id_kabinet !== undefined ? { id_kabinet: data.id_kabinet } : {}),
+        ...(data.gambar_event !== undefined ? { gambar_agenda: data.gambar_event || null } : {}),
+      },
+      include: { kabinet: true },
     });
 
-    return NextResponse.json(updated);
+    return NextResponse.json({
+      id_event: updated.id_agenda,
+      id_kabinet: updated.id_kabinet,
+      judul: updated.judul,
+      deskripsi: updated.deskripsi,
+      tanggal_mulai: updated.tanggal_mulai,
+      tanggal_berakhir: updated.tanggal_berakhir,
+      gambar_event: updated.gambar_agenda,
+      kategori: updated.kategori,
+      kabinet: updated.kabinet,
+    });
   } catch (error) {
     console.error("PUT /api/event/[id] error:", error);
     return new NextResponse("Internal Server Error", { status: 500 });
@@ -89,8 +105,8 @@ export async function DELETE(_req: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
     }
 
-    await prisma.event.delete({
-      where: { id_event: id },
+    await prisma.agenda.delete({
+      where: { id_agenda: id },
     });
 
     return NextResponse.json({ message: "Event berhasil dihapus" });

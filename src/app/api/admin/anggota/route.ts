@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const data = createAnggotaSchema.parse(body);
 
     const newAnggota = await prisma.anggota.create({
-      data,
+      data: { nama_anggota: data.nama_anggota },
     });
 
     return NextResponse.json(newAnggota, { status: 201 });

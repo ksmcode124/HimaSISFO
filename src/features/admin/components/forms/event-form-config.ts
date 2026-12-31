@@ -1,4 +1,4 @@
-import { FormField } from "../FormModal";
+import { FormField } from "../formModal";
 
 export const eventFormFields: FormField[] = [
   {
@@ -16,6 +16,14 @@ export const eventFormFields: FormField[] = [
     placeholder: 'Tulis deskripsi event di sini...',
     required: true,
     side: 'right',
+  },
+  {
+    name: 'kategori',
+    label: 'Kategori Event',
+    type: 'text',
+    placeholder: 'Masukkan kategori event',
+    required: true,
+    side: 'left',
   },
   {
     name: 'tanggal_mulai',

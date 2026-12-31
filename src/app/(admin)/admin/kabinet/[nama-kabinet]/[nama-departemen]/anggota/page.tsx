@@ -1,13 +1,13 @@
 'use client'
 
-import { HeaderSection } from '@/features/admin/components/HeaderSection'
-import { AdminTable } from '@/features/admin/components/AdminTable'
-import { FormModal } from '@/features/admin/components/FormModal'
-import { DetailModal } from '@/features/admin/components/DetailModal'
-import { ConfirmationModal } from '@/features/admin/components/ConfirmationModal'
+import { HeaderSection } from '@/features/admin/components/headerSection'
+import { AdminTable } from '@/features/admin/components/adminTable'
+import { FormModal } from '@/features/admin/components/formModal'
+import { DetailModal } from '@/features/admin/components/detailModal'
+import { ConfirmationModal } from '@/features/admin/components/confirmationModal'
 import { useAdminModal } from '@/features/admin/hooks/useAdminModal'
 import { useConfirm } from '@/features/admin/hooks/useConfirm'
-import { anggotaColumns } from '@/features/admin/components/columns/anggota-columns'
+import { anggotaColumns } from '@/features/admin/components/columns/anggotaColumns'
 import { anggotaCreateFields, anggotaEditFields } from '@/features/admin/components/forms/anggota-form-config'
 import { createAnggotaSchema, updateAnggotaSchema } from '@/schemas/anggota.schema'
 import { useParams } from 'next/navigation'
@@ -52,8 +52,9 @@ export default function AnggotaPage() {
             id: r.id_anggota,
             nama_anggota: r.nama_anggota,
             kabinet: nama_kabinet,
-            id_jabatan: da?.id_jabatan ?? -1
-          })}),
+            nama_jabatan: da?.nama_jabatan ?? ''
+          })
+        }),
     createSchema: createAnggotaSchema,
     updateSchema: updateAnggotaSchema
   })
@@ -62,29 +63,29 @@ export default function AnggotaPage() {
     'anggota',
     modal.id,
     (r) => {
-      const da = r.detailAnggota.find((d) => d.id_departemen === id_departemen && d.id_kabinet == d.id_kabinet)
+      const da = r.detailAnggota.find((d) => d.id_departemen === id_departemen && d.id_kabinet === id_kabinet)
       return ({
         id: r.id_anggota,
         nama_anggota: r.nama_anggota,
         foto_anggota: da?.foto_anggota ?? '',
-        id_jabatan: da?.id_jabatan ?? -1,
+        nama_jabatan: da?.nama_jabatan ?? '',
         kabinet: nama_kabinet,
         departemen: nama_departemen
-      })}
+      })
+    }
   )
 
   // Handle delete
   const handleDelete = async (id: number) => {
-    const ok =  await confirm.confirm('delete')
+    const ok = await confirm.confirm('delete')
     if (!ok) return
     await remove(id)
     modal.close()
   }
 
   // Handle create khusus karena 2-step
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleCreateAnggota = async (data: any) => {
-    const ok =  await confirm.confirm('save')
+  const handleCreateAnggota = async (data: z.infer<typeof createAnggotaSchema>) => {
+    const ok = await confirm.confirm('save')
     if (!ok) return
     // 1. Fetch semua anggota
     const allAnggotaRes = await fetch('/api/admin/anggota')
@@ -112,21 +113,28 @@ export default function AnggotaPage() {
     // 4. Create detail anggota
     let fotoUrl: string | undefined
 
-if (data.foto_anggota !== undefined) {
-  if (Array.isArray(data.foto_anggota) && data.foto_anggota.length > 0) {
-    const first = data.foto_anggota[0] as any    
-    fotoUrl = first?.url || first?.fileUrl || (typeof first === "string" ? first : undefined)
-  } else if (typeof data.foto_anggota === "string") {
-    fotoUrl = data.foto_anggota
-  }
-}
+    const uploadedPhoto: unknown = data.foto_anggota
+    if (Array.isArray(uploadedPhoto) && uploadedPhoto.length > 0) {
+      const first: unknown = uploadedPhoto[0]
+      if (typeof first === "string") {
+        fotoUrl = first
+      } else if (first && typeof first === "object") {
+        if ("url" in first && typeof first.url === "string") {
+          fotoUrl = first.url
+        } else if ("fileUrl" in first && typeof first.fileUrl === "string") {
+          fotoUrl = first.fileUrl
+        }
+      }
+    } else if (typeof uploadedPhoto === "string") {
+      fotoUrl = uploadedPhoto
+    }
 
 
     const detailPayload = {
       id_anggota,
       id_kabinet,
       id_departemen,
-      id_jabatan: data.id_jabatan ?? 8,
+      nama_jabatan: data.nama_jabatan,
       foto_anggota: fotoUrl,
     }
 
@@ -149,7 +157,7 @@ if (data.foto_anggota !== undefined) {
           { label: 'Kabinet', href: '/admin/kabinet' },
           { label: nama_kabinet, href: `/admin/kabinet/${slug_kabinet}` },
           { label: nama_departemen, href: `/admin/kabinet/${slug_kabinet}/` },
-          { label: 'Anggota', href: ''}
+          { label: 'Anggota', href: '' }
         ]}
         title={nama_departemen}
         handleAddRequest={() => modal.open('create')}
@@ -188,16 +196,16 @@ if (data.foto_anggota !== undefined) {
         initialData={detail ?? {}}
         submitLabel="Update Anggota"
         onSubmit={async (data) => {
-          const ok =  await confirm.confirm('save')
+          const ok = await confirm.confirm('save')
           if (!ok) return
           if (!detail?.id) return
 
           // Tambahkan id_kabinet dan id_departemen ke payload
-    const payload = {
-      ...data,
-      id_kabinet,
-      id_departemen,
-    }
+          const payload = {
+            ...data,
+            id_kabinet,
+            id_departemen,
+          }
 
           await update({ id: detail.id, data: payload })
           modal.close()
@@ -215,15 +223,15 @@ if (data.foto_anggota !== undefined) {
         }}
         mapDetailToUI={(d) => {
           const detail = d.detailAnggota.find(
-            x => x.id_departemen === id_departemen
+            x => x.id_departemen === id_departemen && x.id_kabinet === id_kabinet
           ) ?? {};
 
           return {
             title: d.nama_anggota,
-            subtitle: detail?.jabatan?.nama_jabatan ?? '',
+            subtitle: detail?.nama_jabatan ?? '',
             meta: [
               { label: 'Kabinet', value: detail.kabinet?.nama_kabinet ?? '' },
-              { label: 'Jabatan', value: detail.jabatan?.nama_jabatan ?? '' },
+              { label: 'Jabatan', value: detail.nama_jabatan ?? '' },
             ],
             deskripsi: '',
             imageUrl: ''

@@ -14,14 +14,14 @@ export const createAnggotaDetailSchema = z.object({
   id_anggota: z.coerce.number().int().positive("id_anggota wajib diisi dan berupa angka positif"),
   id_kabinet: z.coerce.number().int().positive("id_kabinet wajib diisi dan berupa angka positif"),
   id_departemen: z.coerce.number().int().positive("id_departemen wajib diisi dan berupa angka positif"),
-  id_jabatan: z.coerce.number().int().positive("id_jabatan wajib diisi dan berupa angka positif"),
+  nama_jabatan: z.string().trim().min(1, "Jabatan wajib diisi"),
   foto_anggota: z.string().url("Foto anggota harus berupa URL").optional().nullable(),
 });
 
 // PATCH /api/anggota_detail/[id]
 export const updateAnggotaDetailSchema = z
   .object({
-    id_jabatan: z.coerce.number().int().positive().optional(),
+    nama_jabatan: z.string().trim().min(1).optional(),
     id_departemen: z.coerce.number().int().positive().optional(),
     foto_anggota: z.string().url("Foto anggota harus berupa URL").optional().nullable(),
   })

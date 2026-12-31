@@ -1,24 +1,61 @@
 'use client';
 
-import { HeaderSection } from '@/features/admin/components/HeaderSection';
-import { AdminTable } from '@/features/admin/components/AdminTable';
-import { FormModal } from '@/features/admin/components/FormModal';
-import { DetailModal } from '@/features/admin/components/DetailModal';
-import { ConfirmationModal } from '@/features/admin/components/ConfirmationModal';
+import { HeaderSection } from '@/features/admin/components/headerSection';
+import { AdminTable } from '@/features/admin/components/adminTable';
+import { FormModal } from '@/features/admin/components/formModal';
+import { DetailModal } from '@/features/admin/components/detailModal';
+import { ConfirmationModal } from '@/features/admin/components/confirmationModal';
 import { useAdminModal } from '@/features/admin/hooks/useAdminModal';
 import { useConfirm } from '@/features/admin/hooks/useConfirm';
-import { kegiatanColumns } from '@/features/admin/components/columns/kegiatan-columns';
+import { kegiatanColumns } from '@/features/admin/components/columns/kegiatanColumns';
 import { eventSchema, updateEventSchema } from '@/schemas/event.schema';
 import { useAdminEntity, useAdminEntityDetail } from '@/features/admin/hooks/useAdminEntity';
 import { AdminEventRow, AdminEventDetail, EventResponseAdmin } from '@/features/admin/types';
 import { api } from '@/lib/services/api';
 import z from 'zod';
 import { eventFormFields } from '@/features/admin/components/forms/event-form-config';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type { FormField, SelectOption } from '@/features/admin/components/formModal';
 
 export default function EventPage() {
   const modal = useAdminModal();
   const confirm = useConfirm();
+  const [kabinetOptions, setKabinetOptions] = useState<SelectOption[]>([]);
+  const [kabinetLoadError, setKabinetLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    api.get<Array<{ id_kabinet: number; nama_kabinet: string }>>('/api/admin/kabinet')
+      .then(({ data: kabinet }) => {
+        if (active) {
+          setKabinetOptions(kabinet.map((item) => ({
+            value: String(item.id_kabinet),
+            label: item.nama_kabinet,
+          })));
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Gagal memuat daftar kabinet untuk agenda:', error);
+        if (active) setKabinetLoadError('Daftar kabinet gagal dimuat.');
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const formFields = useMemo<FormField[]>(() => [
+    ...eventFormFields,
+    {
+      name: 'id_kabinet',
+      label: 'Kabinet',
+      type: 'select',
+      required: true,
+      side: 'left',
+      options: kabinetOptions,
+    },
+  ], [kabinetOptions]);
 
   // CRUD + list
   const {
@@ -39,7 +76,7 @@ export default function EventPage() {
       res.map((e) => ({
         id: e.id_event,
         title: e.judul,
-        description: e.deskripsi,
+        description: e.deskripsi ?? '',
         end: e.tanggal_berakhir,
         start: e.tanggal_mulai
       })),
@@ -53,11 +90,13 @@ export default function EventPage() {
     modal.id,
     (res) => ({
       id: res.id_event,
+      id_kabinet: res.id_kabinet,
       judul: res.judul,
-      deskripsi: res.deskripsi,
+      deskripsi: res.deskripsi ?? '',
       gambar_event: res.gambar_event ?? '',
       tanggal_mulai: res.tanggal_mulai,
-      tanggal_berakhir: res.tanggal_berakhir
+      tanggal_berakhir: res.tanggal_berakhir,
+      kategori: res.kategori,
     })
   );
 
@@ -66,8 +105,10 @@ export default function EventPage() {
 
     return {
       judul: detail.judul,
-      deskripsi: detail.deskripsi,
+      deskripsi: detail.deskripsi ?? '',
       gambar_event: detail.gambar_event ?? '',
+      id_kabinet: detail.id_kabinet,
+      kategori: detail.kategori,
       tanggal_mulai: detail.tanggal_mulai
         ? new Date(detail.tanggal_mulai)
         : undefined,
@@ -80,7 +121,7 @@ export default function EventPage() {
 
   // Delete
   const handleDelete = async (id: number) => {
-    const ok =  await confirm.confirm('delete')
+    const ok = await confirm.confirm('delete')
     if (!ok) return
     await remove(id);
     modal.close();
@@ -104,13 +145,16 @@ export default function EventPage() {
           onDelete: handleDelete,
         })}
       />
+      {kabinetLoadError && (
+        <p role="alert" className="mt-2 text-sm text-red-600">{kabinetLoadError}</p>
+      )}
 
       {/* CREATE */}
       <FormModal
         open={modal.isCreate}
         onOpenChange={(v) => !v && modal.close()}
         title="Buat Event Baru"
-        fields={eventFormFields}
+        fields={formFields}
         schema={eventSchema}
         initialData={{}}
         submitLabel="Buat Event"
@@ -125,7 +169,7 @@ export default function EventPage() {
         open={modal.isEdit}
         onOpenChange={(v) => !v && modal.close()}
         title="Edit Event"
-        fields={eventFormFields}
+        fields={formFields}
         schema={updateEventSchema}
         initialData={memoInitialData ?? {}}
         submitLabel="Update"
@@ -149,7 +193,7 @@ export default function EventPage() {
           subtitle: d.tanggal_mulai,
           imageUrl: d.gambar_event ?? '',
           meta: [],
-          deskripsi: d.deskripsi,
+          deskripsi: d.deskripsi ?? '',
         })}
         onEdit={(id) => modal.open('edit', id)}
         onDelete={handleDelete}

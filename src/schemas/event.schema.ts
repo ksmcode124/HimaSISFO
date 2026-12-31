@@ -10,8 +10,8 @@ export const eventSchema = z.object({
     .url("Gambar event harus berupa URL yang valid")
     .optional()
     .or(z.literal("")),
-  kategori: z.string().optional(),
-  id_kabinet: z.coerce.number().int("id_kabinet harus angka"),
+  kategori: z.string().min(1, "Kategori event wajib diisi"),
+  id_kabinet: z.coerce.number().int().positive("id_kabinet harus angka positif"),
 });
 
 export const updateEventSchema = z.object({
@@ -25,7 +25,8 @@ export const updateEventSchema = z.object({
     .optional()
     .or(z.literal(""))
     .optional(),
-  kategori: z.string().optional(),
+  kategori: z.string().min(1).optional(),
+  id_kabinet: z.coerce.number().int().positive().optional(),
 }).refine((data) => Object.keys(data).length > 0, {
   message: "Minimal isi 1 field untuk update",
 });

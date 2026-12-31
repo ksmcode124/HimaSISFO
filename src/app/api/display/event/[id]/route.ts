@@ -14,15 +14,15 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
     }
 
-    const event = await prisma.event.findUnique({
-      where: { id_event: id },
+    const event = await prisma.agenda.findUnique({
+      where: { id_agenda: id },
        select: {
-        id_event: true,
+        id_agenda: true,
         judul: true,
         deskripsi: true,
         tanggal_mulai: true,
         tanggal_berakhir: true,
-        gambar_event: true,
+        gambar_agenda: true,
         kategori: true,
       },
     });
@@ -35,11 +35,11 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
     }
 
     const response = {
-      id: event.id_event,
+      id: event.id_agenda,
       title: event.judul,
       start: event.tanggal_mulai,
       end: event.tanggal_berakhir,
-      img: event.gambar_event,
+      img: event.gambar_agenda,
       description: event.deskripsi,
       type: event.kategori,
     }

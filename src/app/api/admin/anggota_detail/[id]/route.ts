@@ -13,12 +13,11 @@ export async function GET(req: Request, { params }: RouteParams) {
     const { id } = detailIdParamSchema.parse(raw);
 
     const detail = await prisma.detail_anggota.findUnique({
-      where: { id_detail: id },
+      where: { id_detail_anggota: id },
       include: {
         anggota: true,
         kabinet: true,
         departemen: true,
-        jabatan: true,
       },
     });
 
@@ -46,9 +45,9 @@ export async function PATCH(req: Request, { params }: RouteParams) {
     const data = updateAnggotaDetailSchema.parse(body);
 
     const updatedDetail = await prisma.detail_anggota.update({
-      where: { id_detail: id },
+      where: { id_detail_anggota: id },
       data: {
-        ...(data.id_jabatan !== undefined ? { id_jabatan: data.id_jabatan } : {}),
+        ...(data.nama_jabatan !== undefined ? { nama_jabatan: data.nama_jabatan } : {}),
         ...(data.id_departemen !== undefined ? { id_departemen: data.id_departemen } : {}),
         ...(data.foto_anggota !== undefined ? { foto_anggota: data.foto_anggota ?? null } : {}),
       },
@@ -83,7 +82,7 @@ export async function DELETE(req: Request, { params }: RouteParams) {
     const { id } = detailIdParamSchema.parse(raw);
 
     await prisma.detail_anggota.delete({
-      where: { id_detail: id },
+      where: { id_detail_anggota: id },
     });
 
     return NextResponse.json({ message: "Penugasan anggota berhasil dihapus" });

@@ -18,15 +18,15 @@ export async function GET(req: NextRequest) {
           }
         : undefined;
 
-    const events = await prisma.event.findMany({
+    const events = await prisma.agenda.findMany({
       where, // ✅ pakai where-nya
       select: {
-        id_event: true,
+        id_agenda: true,
         judul: true,
         deskripsi: true,
         tanggal_mulai: true,
         tanggal_berakhir: true,
-        gambar_event: true,
+        gambar_agenda: true,
         kategori: true,
         kabinet: {
           select: {
@@ -39,11 +39,11 @@ export async function GET(req: NextRequest) {
     });
 
     const response = events.map((event) => ({
-      id: event.id_event,
+      id: event.id_agenda,
       title: event.judul,
       start: event.tanggal_mulai.toISOString(),
       end: event.tanggal_berakhir.toISOString(),
-      img: event.gambar_event,
+      img: event.gambar_agenda,
       description: event.deskripsi,
       type: event.kategori,
       kabinet: {
