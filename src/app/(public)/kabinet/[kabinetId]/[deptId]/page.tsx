@@ -9,8 +9,8 @@ import {
   DepartemenHeroSection,
   DepartemenFilosofiSection,
   TentangDepartemenSection,
-  ProkerSection,
   StaffSection,
+  WaveDivider,
 } from "@/features/kabinet";
 import { Spinner } from "@/components/ui/spinner";
 import { ShellLayer } from "@/components/layout/shellLayer";
@@ -58,12 +58,22 @@ export default function Departemenpage() {
           {info.nama_departemen}
         </h1> 
         */}
-
+        <div aria-hidden className="relative z-20 h-0">
+          <WaveDivider className="absolute inset-x-0 top-4 -translate-y-1/2 lg:top-16" />
+        </div>
+        <div aria-hidden className="relative z-20 h-0">
+          <WaveDivider className="absolute inset-x-0 top-4 -translate-y-1/2 lg:top-16" />
+        </div>
         <DepartemenHeroSection data={info} />
-        <DepartemenFilosofiSection data={info.elemen_departemen} />
-        <TentangDepartemenSection data={info} />
-        <ProkerSection data={proker} />
-        <StaffSection data={anggota} />
+        <DepartemenFilosofiSection data={info} />
+        <WaveDivider className="relative z-20 -my-[27%]" />
+        <TentangDepartemenSection data={info} proker={proker} />
+        <WaveDivider className="relative z-20 -my-[27%]" />
+        <StaffSection
+          data={anggota}
+          namaDepartemen={info.nama_departemen}
+          logoDepartemen={info.logo_departemen}
+        />
       </ShellLayer>
     </ThemeProvider>
   );

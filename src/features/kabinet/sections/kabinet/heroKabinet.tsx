@@ -58,8 +58,9 @@ export default function KabinetHeroSection({
                   src={images[active_index]}
                   alt={`Foto Kabinet ${currentKabinet.nama_kabinet}`}
                   fill
+                  draggable={false}
                   priority
-                  className="object-cover"
+                  className="pointer-events-none select-none object-cover"
                 />
               </motion.div>
             )}

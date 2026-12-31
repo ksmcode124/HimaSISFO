@@ -49,7 +49,7 @@ export default function OverlayBackground({ className = "", flat = false, childr
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
         style={{
           background: `url(${pattern_src}) center top / 100% 100% no-repeat`,
           clipPath: pattern_clip,
@@ -58,7 +58,7 @@ export default function OverlayBackground({ className = "", flat = false, childr
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className="pointer-events-none absolute inset-0 z-[1] select-none"
         style={{
           background: "linear-gradient(180deg, rgba(253, 240, 233, 0.72) 0%, rgba(253, 240, 233, 0) 60%)",
           backdropFilter: "blur(6px)",

@@ -10,11 +10,16 @@ const cloud_by_side = {
 type Props = {
   side: "left" | "right";
   className?: string;
+  offset?: number; //biar geser keluar dari tepi halaman
 };
 
+// ukuran dikali --u supaya ikut skala saat zoom
+const u = (n: number) => `calc(${n} * var(--u, 1px))`;
+
 // Shadow tetap di sini supaya sama di mobile dan desktop.
-export default function Cloud({ side, className = "" }: Props) {
+export default function Cloud({ side, className = "", offset = 0 }: Props) {
   const cloud = cloud_by_side[side];
+  const edge = side === "left" ? { left: u(-offset) } : { right: u(-offset) };
 
   return (
     <Image
@@ -23,12 +28,15 @@ export default function Cloud({ side, className = "" }: Props) {
       aria-hidden
       width={cloud.width}
       height={cloud.height}
+      draggable={false}
       unoptimized
       style={{
+        width: u(cloud.width),
         height: "auto",
-        filter: "drop-shadow(0 calc(12 * var(--u, 1px)) calc(28 * var(--u, 1px)) rgba(67, 42, 65, 0.5))",
+        filter: `drop-shadow(0 ${u(12)} ${u(28)} rgba(67, 42, 65, 0.5))`,
+        ...edge,
       }}
-      className={`pointer-events-none absolute max-w-none ${className}`}
+      className={`pointer-events-none absolute max-w-none select-none ${className}`}
     />
   );
 }

@@ -39,15 +39,14 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
 
   return (
     <section
-      className="relative w-full overflow-hidden pb-18 md:pb-32"
-      style={{
+      className="@container relative w-full overflow-hidden pb-18 md:pb-32 [--u:1px] lg:[--u:calc(100cqw/1280)]" style={{
         background:
           "linear-gradient(180deg, var(--kabinet-bg, #FDF0E9) 65%, var(--kabinet-departemen-bg, #F0D7CB) 100%)",
       }}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 [--inti-fade-stop:94%] md:[--inti-fade-stop:84%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none [--inti-fade-stop:94%] md:[--inti-fade-stop:84%]"
         style={{
           top: "35vw",
           backgroundImage: `url('${default_bg}')`,
@@ -60,22 +59,22 @@ export default function IntiHimpunanSection({ data, colorMap, anggota, logoSrc }
       />
       <WaveDivider className="relative z-10" />
 
-      <div className="relative z-20 mx-auto -mt-[20vw] flex max-w-6xl flex-col items-center px-4 pt-4 md:-mt-[10vw] md:pt-8">
+      <div className="relative z-20 mx-auto -mt-[20vw] flex max-w-6xl flex-col items-center px-4 pt-4 md:-mt-[10vw] md:pt-8 lg:max-w-none">
         {resolvedLogo ? (
           <Image
             src={resolvedLogo}
             alt="Logo Inti Himpunan"
             draggable={false}
-            width={37.5}
-            height={37.5}
-            className="pointer-events-none mb-3 h-37.5 w-37.5 select-none object-contain"
+            width={300}
+            height={300}
+            className="pointer-events-none mb-3 h-37.5 w-37.5 select-none object-contain lg:h-[calc(150*var(--u))] lg:w-[calc(150*var(--u))]"
           />
         ) : (
           <div className="mb-3 h-17.5 w-17.5" aria-hidden />
         )}
 
         <h2
-          className="mb-6 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+          className="mb-6 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl lg:text-[calc(48*var(--u))]"
           style={{
             backgroundImage: "linear-gradient(180deg, #4F384D 0%, #994D93 100%)",
           }}

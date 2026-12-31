@@ -39,7 +39,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
       <svg
         aria-hidden
         viewBox="0 0 1280 946"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-auto w-full"
+        className="pointer-events-none absolute inset-x-0 -top-10 z-[1] h-auto w-full select-none lg:top-[calc(-90*var(--u))]"
       >
         <defs>
           <clipPath id="profil_blob_clip">
@@ -57,7 +57,7 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
           <rect width="1280" height="946" style={{ fill: "var(--profil-bg)" }} />
           <image
             href={`${asset_dir}/blobPattern.webp`}
-            y="100"
+            y="40"
             width="1280"
             height="946"
             preserveAspectRatio="xMidYMid slice"
@@ -90,8 +90,9 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
             alt={`Logo Kabinet ${nama_kabinet}`}
             width={420}
             height={420}
+            draggable={false}
             priority
-            className="pointer-events-none mt-8 h-[215px] w-[215px] object-contain lg:mt-[calc(43*var(--u))] lg:h-auto lg:w-[calc(420*var(--u))]"
+            className="pointer-events-none mt-8 h-[215px] w-[215px] select-none object-contain lg:mt-[calc(43*var(--u))] lg:h-auto lg:w-[calc(420*var(--u))]"
           />
         )}
 
@@ -118,7 +119,8 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
                   alt=""
                   width={72}
                   height={72}
-                  className="h-[72px] w-auto object-contain lg:h-[calc(72*var(--u))]"
+                  draggable={false}
+                  className="pointer-events-none h-[72px] w-auto select-none object-contain lg:h-[calc(72*var(--u))]"
                 />
               )}
               <h3 className="mt-2 font-['Poppins'] text-[18px] font-semibold lg:text-[length:calc(20*var(--u))]">
@@ -131,14 +133,13 @@ export default function ProfileKabinet({ currentKabinet }: ProfileKabinetProps) 
               )}
               {/* awan di mobile */}
               {i === 1 && (
-                <Cloud side="left" className="pointer-events-none z-20 w-57.5 -right-25 top-[calc(100%-70px)] lg:hidden" />
+                <Cloud side="left" className="pointer-events-none z-20 w-[60cqw]! left-[calc(50%-60vw)]! top-[calc(100%-17cqw)] lg:hidden" />
               )}
               {i === 0 && (
-                <Cloud side="right" className="pointer-events-none z-20 w-57.5 -right-25 top-[calc(100%-100px)] lg:hidden" />
+                <Cloud side="right" className="pointer-events-none z-20 w-[48cqw]! right-[calc(50%-55vw)]! top-[calc(100%-17cqw)] lg:hidden" />
               )}
               {i === 2 && (
-                <Cloud side="right" className="pointer-events-none z-20 w-57.5 -right-25 top-[calc(100%-100px)] lg:hidden" />
-              )}
+                <Cloud side="right" className="pointer-events-none z-20 w-[48cqw]! right-[calc(50%-55vw)]! top-[calc(100%-17cqw)] lg:hidden" />)}
             </li>
           ))}
         </ul>

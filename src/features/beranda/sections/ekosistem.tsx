@@ -23,11 +23,11 @@ const ekosistemData = {
   },
 };
 
-const tabBase = "relative w-[122px] md:w-[360px] h-[34px] md:h-[100px] font-semibold text-xs sm:text-base md:text-2xl text-white";
-const tabAktif = "rounded-t-[12px] md:rounded-t-[30px] rounded-b-[12px] md:rounded-b-[30px]";
-const tabNonaktif = "rounded-[12px] md:rounded-[30px]";
+const tabBase = "relative w-[122px] md:w-[360px] h-[34px] md:h-[100px] font-semibold text-xs sm:text-base md:text-2xl text-white lg:w-[calc(360*var(--u))] lg:h-[calc(100*var(--u))] lg:text-[length:calc(24*var(--u))]";
+const tabAktif = "rounded-t-[12px] md:rounded-t-[30px] rounded-b-[12px] md:rounded-b-[30px] lg:rounded-t-[calc(30*var(--u))] lg:rounded-b-[calc(30*var(--u))]";
+const tabNonaktif = "rounded-[12px] md:rounded-[30px] lg:rounded-[calc(30*var(--u))]";
 
-const lengkung = "absolute bottom-[1px] md:bottom-[55px] w-[8px] h-[15px] md:w-[12px] md:h-[15px] pointer-events-none z-10";
+const lengkung = "absolute bottom-[1px] md:bottom-[55px] w-[8px] h-[15px] md:w-[12px] md:h-[15px] pointer-events-none z-10 lg:bottom-[calc(55*var(--u))] lg:w-[calc(12*var(--u))] lg:h-[calc(15*var(--u))]";
 const lengkungKiri = "right-full";
 const lengkungKanan = "left-full";
 
@@ -38,15 +38,10 @@ export default function EkosistemLainnya() {
 
   return (
     <section
-      className="w-full pt-4 sm:pt-6 md:pt-10 flex flex-col items-center"
-      style={{
-        paddingTop: "24px",
-        // paddingBottom: "24px",
-        gap: "16px",
-      }}
+      className="@container relative w-full pt-[24px] gap-[16px] lg:pt-[calc(24*var(--u))] lg:gap-[calc(16*var(--u))] flex flex-col items-center [--u:1px] lg:[--u:calc(100cqw/1280)]"
     >
       <h1
-        className="text-center text-3xl md:text-5xl font-bold mb-5 md:mb-8 bg-clip-text text-transparent bg-gradient-to-r from-[#5B93C6] via-[#145A92] to-[#5B93C6] bg-clip-text text-transparent"
+        className="text-center text-3xl md:text-5xl lg:text-[length:calc(48*var(--u))] font-bold mb-5 md:mb-8 lg:mb-[calc(32*var(--u))] bg-clip-text text-transparent bg-gradient-to-r from-[#5B93C6] via-[#145A92] to-[#5B93C6] bg-clip-text text-transparent"
         // style={{
         //   backgroundImage:
         //     "linear-gradient(90deg, var(--color-blue-light-active) 0%, var(--color-blue-dark-hover) 50%, var(--color-blue-light-active) 100%)",
@@ -57,18 +52,18 @@ export default function EkosistemLainnya() {
 
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[82%] z-0 hidden h-[450px] w-[38%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#C9D6FA] via-[#CDB9F8] to-[#C9D6FA] opacity-70 blur-[70px] md:block"
+        className="pointer-events-none absolute left-1/2 top-[82%] z-0 hidden h-[450px] w-[38%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#C9D6FA] via-[#CDB9F8] to-[#C9D6FA] opacity-70 blur-[70px] md:block lg:h-[calc(450*var(--u))] lg:blur-[calc(70*var(--u))]"
       />
 
-      <div className="relative w-[334px] h-[264px] md:w-[980px] md:h-[574px] mx-auto mt-0">
+      <div className="relative w-[334px] h-[264px] md:w-[980px] md:h-[574px] lg:w-[calc(980*var(--u))] lg:h-[calc(574*var(--u))] mx-auto mt-0">
         {/* Kotak Konten Utama (z-10) */}
         <div
-          className="absolute left-0 right-0 bottom-0 top-[20.12px] md:top-[43px] rounded-[30px] p-4 pt-8 md:p-14 md:pt-[64px] transition-all duration-500 flex items-center border border-white/10 overflow-hidden z-10"
+          className="absolute left-0 right-0 bottom-0 top-[20.12px] md:top-[43px] lg:top-[calc(43*var(--u))] rounded-[30px] lg:rounded-[calc(30*var(--u))] p-4 pt-8 md:p-14 md:pt-[64px] lg:p-[calc(56*var(--u))] lg:pt-[calc(64*var(--u))] transition-all duration-500 flex items-center border border-white/10 overflow-hidden z-10"
           style={{ backgroundColor: data.background }}
         >
           {data.bgImage && (
             <div 
-              className="hidden md:block absolute inset-0 rounded-[30px] pointer-events-none z-0 overflow-hidden"
+              className="hidden md:block absolute inset-0 rounded-[30px] lg:rounded-[calc(30*var(--u))] pointer-events-none z-0 overflow-hidden"
               style={{
                 maskImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 1) 40%)",
                 WebkitMaskImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 1) 40%)",
@@ -94,18 +89,18 @@ export default function EkosistemLainnya() {
 
           <div
             key={activeTab}
-            className="flex flex-row items-center gap-3 md:gap-12 transition-opacity duration-300 z-10 w-full"
+            className="flex flex-row items-center gap-3 md:gap-12 lg:gap-[calc(48*var(--u))] transition-opacity duration-300 z-10 w-full"
           >
-            <div className="flex-shrink-0 w-[76px] h-[86px] md:w-[230px] md:h-[230px] relative flex items-center justify-center">
+            <div className="flex-shrink-0 w-[76px] h-[86px] md:w-[230px] md:h-[230px] lg:w-[calc(230*var(--u))] lg:h-[calc(230*var(--u))] relative flex items-center justify-center">
               <Image src={data.logo} alt={data.title} width={230} height={260} className="w-full h-full object-contain" priority />
             </div>
 
-            <div className="flex flex-col items-start gap-3 md:gap-6 text-white w-full">
-              <p className="title4 text-[10px] sm:text-[11px] md:text-xl font-normal leading-[1.4] md:leading-[1.5] text-justify">
+            <div className="flex flex-col items-start gap-3 md:gap-6 lg:gap-[calc(24*var(--u))] text-white w-full">
+              <p className="title4 text-[10px] sm:text-[11px] md:text-xl lg:text-[length:calc(20*var(--u))] font-normal leading-[1.4] md:leading-[1.5] text-justify">
                 {data.description}
               </p>
 
-              <Button className="bg-[#E3F2FD55] hover:bg-[#E3F2FD33] w-[130px] h-[43px] rounded-[12px] text-xs md:text-sm font-jakarta">
+              <Button className="bg-[#E3F2FD55] hover:bg-[#E3F2FD33] w-[130px] h-[43px] rounded-[12px] text-xs md:text-sm lg:w-[calc(130*var(--u))] lg:h-[calc(43*var(--u))] lg:rounded-[calc(12*var(--u))] lg:text-[length:calc(14*var(--u))] font-jakarta">
                 <a href="#">Lanjut Jelajahi</a>
               </Button>
             </div>
@@ -113,7 +108,7 @@ export default function EkosistemLainnya() {
         </div>
 
         {/* Tab Navigasi Atas */}
-        <div className="absolute top-0 left-0 right-0 flex justify-center gap-[22px] md:gap-[117px] z-20 pointer-events-none">
+        <div className="absolute top-0 left-0 right-0 flex justify-center gap-[22px] md:gap-[117px] lg:gap-[calc(117*var(--u))] z-20 pointer-events-none">
           {/* Tab Program Studi */}
           <button
             type="button"
@@ -128,7 +123,7 @@ export default function EkosistemLainnya() {
                   : ekosistemData.programStudi.background,
             }}
           >
-            <h2 className="font-title text-xs md:font-heading md:text-[40px]">
+            <h2 className="font-title text-xs md:font-heading md:text-[40px] lg:text-[length:calc(40*var(--u))]">
               Program Studi
             </h2>
             <span
@@ -161,7 +156,7 @@ export default function EkosistemLainnya() {
                   : ekosistemData.code.background,
             }}
           >
-            <h2 className="font-title text-xs md:font-heading md:text-[40px]">The Code 124</h2>
+            <h2 className="font-title text-xs md:font-heading md:text-[40px] lg:text-[length:calc(40*var(--u))]">The Code 124</h2>
             <span
               aria-hidden
               className={`${lengkung} ${lengkungKiri} hidden md:block`}
