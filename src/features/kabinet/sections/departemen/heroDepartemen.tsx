@@ -8,7 +8,7 @@ const asset_dir = "/assets/kabinet/advayaCita/components";
 
 const mask = (css: string): CSSProperties => ({
   maskImage: css, //ngasih efek memudar
-  WebkitMaskImage: css, 
+  WebkitMaskImage: css,
 });
 
 export default function DepartemenHeroSection({ data }: { data: Departemen }) {
@@ -37,9 +37,9 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
         } as CSSProperties
       }
     >
-      <div className="relative h-[407px] w-full lg:h-[calc(852*var(--u))]">
+      <div className="relative h-[430px] w-full lg:h-[calc(852*var(--u))]">
         {/* settingan overlay untuk background blobpattern */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden select-none">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[calc(80*var(--u))] bottom-0 overflow-hidden select-none">
           <Image
             src={`${asset_dir}/blobOverlay.webp`}
             alt=""
@@ -49,7 +49,7 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
             className="pointer-events-none select-none object-cover opacity-70 mix-blend-overlay"
             style={{
               filter: "blur(calc(8 * var(--u, 1px)))",
-              ...mask("linear-gradient(to bottom, #000 25%, transparent 70%)"),
+              ...mask("linear-gradient(to bottom, #000 10%, transparent 65%)"),
             }}
           />
           <Image
@@ -62,29 +62,29 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
             style={{
               filter: "blur(calc(35 * var(--u, 1px)))",
               ...mask(
-                "linear-gradient(to bottom, transparent 25%, #000 75%, #000 calc(100% - 120 * var(--u, 1px)), transparent 100%)",
+                "linear-gradient(to bottom, transparent 10%, #000 55%, #000 calc(100% - 120 * var(--u, 1px)), transparent 100%)",
               ),
             }}
           />
         </div>
 
         {/* gelombang atas */}
-        <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] scale-y-[-1] lg:hidden"
+        {/* <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] scale-y-[-1] lg:hidden"
         >
           <WaveDivider />
-        </div>
+        </div> */}
 
         {/* judul */}
         <div className="absolute inset-x-0 top-[125px] z-10 flex justify-center px-6 lg:top-[calc(283*var(--u))] lg:px-0">
-          <div className="flex w-full items-center justify-center lg:h-[calc(322*var(--u))] lg:w-[calc(956*var(--u))]">
+          <div className="flex w-full items-start justify-center lg:min-h-[calc(322*var(--u))] lg:w-[calc(956*var(--u))]">
             <h1
               className="text-balance text-center font-['Poppins'] font-bold uppercase leading-[1.4] tracking-[2px] text-[length:calc(33px*var(--fs))] lg:font-['Plus_Jakarta_Sans'] lg:font-extrabold lg:leading-none lg:tracking-normal lg:text-[length:calc(128*var(--u)*var(--fs))]"
               style={{
                 color: "var(--kabinet-primary)",
                 filter:
-                  "drop-shadow(0 calc(4 * var(--u, 1px)) calc(8 * var(--u, 1px)) rgba(120, 40, 10, 0.35))",
+                  "drop-shadow(calc(3 * var(--u, 1px)) calc(3 * var(--u, 1px)) calc(7 * var(--u, 1px)) rgba(154, 66, 24, 0.7))",
               }}
             >
               {judul}
@@ -95,11 +95,11 @@ export default function DepartemenHeroSection({ data }: { data: Departemen }) {
         {/* awan */}
         <Cloud
           side="left"
-          className="z-[2] left-[-136px] top-[167px] w-[289px] rotate-[-171.03deg] lg:left-[calc(89.5*var(--u))] lg:top-[calc(595*var(--u))] lg:w-[calc(550*var(--u))] lg:rotate-0"
+          className="z-[2] max-lg:!left-[-65px] top-[255px] max-lg:!w-[230px] lg:left-[calc(89.5*var(--u))] lg:top-[calc(595*var(--u))] lg:w-[calc(550*var(--u))]"
         />
         <Cloud
           side="right"
-          className="z-[2] left-[227px] top-[177px] w-[289px] rotate-[-5.74deg] lg:left-auto lg:right-0 lg:top-[calc(624*var(--u))] lg:w-[calc(527*var(--u))] lg:origin-top lg:scale-y-[0.83] lg:rotate-0"
+          className="z-[2] max-lg:!left-auto max-lg:!right-[-65px] top-[265px] max-lg:!w-[225px] origin-top scale-y-[0.83] lg:right-0 lg:top-[calc(624*var(--u))] lg:w-[calc(527*var(--u))]"
         />
       </div>
     </section>

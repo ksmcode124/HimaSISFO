@@ -105,7 +105,7 @@ export default function TentangDepartemen({ data, proker }: Props) {
           backgroundColor: "rgba(140, 60, 22, 0.29)",
         }}
       />
-      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-6 pt-12 pb-28 lg:px-0 lg:pb-[calc(240*var(--u))] lg:pt-[calc(64*var(--u))]">
+      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-6 pt-24 pb-28 lg:px-0 lg:pb-[calc(240*var(--u))] lg:pt-[calc(240*var(--u))]">
         <div className="flex w-full flex-col items-center">
           <Ribbon
             label="Tentang Departemen"

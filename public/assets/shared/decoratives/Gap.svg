@@ -8,12 +8,12 @@
 <path d="M1295 123C1295 123 1218.27 234.351 1160.84 245.604C1096.36 258.238 1039.32 253.764 974.124 245.604C851.059 230.2 812.172 347.628 688.289 341.684C591.032 337.017 499.78 289.243 402.454 292.143C293.693 295.383 272.074 330.707 164.175 316.663C94.7157 307.622 24.3808 281.218 15.8613 277.953L15 277.621V169.621C15 169.621 90.0857 199.02 164.175 208.663C272.074 222.707 293.693 187.383 402.454 184.143C499.78 181.243 591.032 229.017 688.289 233.684C812.172 239.628 851.059 122.2 974.124 137.604C1039.32 145.764 1096.36 150.238 1160.84 137.604C1218.27 126.351 1295 15 1295 15V123Z" fill="url(#paint3_linear_1665_15114)"/>
 </g>
 <defs>
-<filter id="filter0_f_1665_15114" x="0" y="108" width="1310" height="598.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_f_1665_15114" x="0" y="90" width="1310" height="630" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="7.5" result="effect1_foregroundBlur_1665_15114"/>
 </filter>
-<filter id="filter1_f_1665_15114" x="0" y="0" width="1310" height="356.902" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter1_f_1665_15114" x="0" y="-20" width="1310" height="400" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="7.5" result="effect1_foregroundBlur_1665_15114"/>

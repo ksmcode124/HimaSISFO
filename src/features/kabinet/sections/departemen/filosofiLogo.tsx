@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import WaveDivider from "../../components/ornaments/waveDivider";
 import type { Departemen, ElemenDepartemen } from "@/lib/types/interface";
 
 const asset_dir = "/assets/kabinet/advayaCita/components";
@@ -36,7 +35,7 @@ function Ribbon({ label, className }: { label: string; className: string }) {
       />
       <div className="relative z-10 flex w-full items-center justify-center px-9 py-2.5 lg:px-[calc(68*var(--u))]">
         <span
-          className="text-center font-['Plus_Jakarta_Sans'] text-[25px] font-bold leading-[1.2] lg:text-[length:calc(60*var(--u))] lg:leading-none"
+          className="pb-1 text-center font-['Plus_Jakarta_Sans'] text-[25px] font-bold leading-[1.25] lg:pb-[calc(6*var(--u))] lg:text-[length:calc(60*var(--u))] lg:leading-[1.2]"
           style={ribbon_text_style}
         >
           {label}
@@ -76,7 +75,7 @@ export default function FilosofiLogoSection({ data }: { data: Departemen }) {
 
   return (
     <section
-      className="@container relative isolate w-full overflow-x-clip [--u:1px] lg:[--u:calc(100cqw/1280)]"
+      className="@container relative w-full overflow-x-clip [--u:1px] lg:[--u:calc(100cqw/1280)]"
       style={
         {
           "--dept-bg":
@@ -85,31 +84,20 @@ export default function FilosofiLogoSection({ data }: { data: Departemen }) {
         } as CSSProperties
       }
     >
-      {/* elemen tidak absolut, jadi tidak menumpuk dengan hero */}
-      <div className="relative flex flex-col items-center px-6 pt-8 lg:block lg:px-0 lg:pt-0">
-        {/* pola latar sama dengan hero */}
+      {/* elemen tidak absolut, jadi tidak menumpuk dengan hero/awan */}
+      <div className="relative flex flex-col items-center px-6 pt-24 pb-44 lg:block lg:px-0 lg:pt-[calc(310*var(--u))] lg:pb-[calc(520*var(--u))]">
+        {/* pola latar: bersih di area atas/ribbon, lalu memudar masuk mulai tengah logo ke bawah */}
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
             src={`${asset_dir}/blobOverlay.webp`}
             alt=""
             fill
             unoptimized
-            className="object-cover opacity-70 mix-blend-overlay"
+            className="object-cover opacity-30 mix-blend-overlay"
             style={{
-              filter: "blur(calc(8 * var(--u, 1px)))",
-              ...mask("linear-gradient(to bottom, #000 25%, transparent 70%)"),
-            }}
-          />
-          <Image
-            src={`${asset_dir}/blobOverlay.webp`}
-            alt=""
-            fill
-            unoptimized
-            className="object-cover opacity-70 mix-blend-overlay"
-            style={{
-              filter: "blur(calc(35 * var(--u, 1px)))",
+              filter: "blur(calc(6 * var(--u, 1px)))",
               ...mask(
-                "linear-gradient(to bottom, transparent 25%, #000 75%, #000 calc(100% - 120 * var(--u, 1px)), transparent 100%)",
+                "linear-gradient(to bottom, transparent 40%, #000 52%)",
               ),
             }}
           />
@@ -128,39 +116,40 @@ export default function FilosofiLogoSection({ data }: { data: Departemen }) {
             alt={`Logo ${data.nama_departemen}`}
             width={440}
             height={440}
-            className="relative z-10 mt-6 h-[208px] w-[208px] object-contain lg:mx-auto lg:mt-[calc(23*var(--u))] lg:block lg:h-[calc(440*var(--u))] lg:w-[calc(440*var(--u))] lg:left-[calc(25*var(--u))]"
+            draggable={false}
+            className="pointer-events-none relative z-10 mt-10 h-[208px] w-[208px] select-none object-contain lg:mx-auto lg:mt-[calc(64*var(--u))] lg:block lg:h-[calc(440*var(--u))] lg:w-[calc(440*var(--u))] lg:left-[calc(25*var(--u))]"
           />
         )}
 
         {/* Kartu: mobile satu kolom, desktop mengikuti pola baris. Semua ukurannya sama */}
-        <div className="relative z-10 mt-2 flex w-full flex-col items-center gap-6 lg:mt-[calc(-25*var(--u))] lg:gap-[calc(41*var(--u))]">
+        <div className="relative z-10 mt-8 flex w-full flex-col items-center gap-6 lg:mt-[calc(40*var(--u))] lg:gap-[calc(41*var(--u))]">
           {rows.map((row, r) => (
             <ul
               key={r}
-              className="flex w-full flex-col items-center gap-6 lg:flex-row lg:justify-center lg:gap-[calc(54*var(--u))]"
+              className={`flex w-full flex-col items-center gap-6 lg:flex-row lg:justify-center ${row.length === 2 ? "lg:gap-[calc(118*var(--u))]" : "lg:gap-[calc(54*var(--u))]"
+                }`}
             >
               {row.map((item) => (
                 <li
                   key={item.id}
-                  className="flex min-h-[232px] w-full max-w-[342px] flex-col justify-center rounded-[20px] px-6 py-6 text-left lg:h-[calc(300*var(--u))] lg:min-h-0 lg:w-[calc(360*var(--u))] lg:max-w-none lg:rounded-[calc(16*var(--u))] lg:px-[calc(36*var(--u))] lg:py-[calc(24*var(--u))] lg:text-center"
+                  className="flex min-h-0 w-full max-w-[342px] flex-col justify-center rounded-[16px] px-5 py-4 text-left lg:h-[calc(280*var(--u))] lg:w-[calc(360*var(--u))] lg:max-w-none lg:rounded-[calc(16*var(--u))] lg:px-[calc(36*var(--u))] lg:py-[calc(24*var(--u))] lg:text-center"
                   style={{
                     background: "var(--kabinet-bg)",
-                    borderWidth: "calc(2 * var(--u))",
+                    borderWidth: "calc(3 * var(--u))",
                     borderStyle: "solid",
-                    borderColor: "var(--kabinet-primary)",
+                    borderColor: "var(--color-primary-brown-dark, #AF4B1B)",
                   }}
                 >
-                  {/* min-h dua baris supaya isi kartu sejajar */}
                   <h3
-                    className="min-h-[43px] font-['Poppins'] text-[18px] font-bold leading-[1.2] lg:min-h-[calc(58*var(--u))] lg:text-[length:calc(24*var(--u))]"
-                    style={{ color: "var(--kabinet-primary)" }}
+                    className="font-['Poppins'] text-[18px] font-bold leading-[1.2] lg:text-[length:calc(24*var(--u))]"
+                    style={{ color: "var(--color-primary-brown-dark, #AF4B1B)" }}
                   >
                     {item.nama_elemen}
                   </h3>
                   {item.deskripsi_elemen && (
                     <p
-                      className="mt-2 font-['Poppins'] text-[14px] leading-[22px] lg:mt-[calc(12*var(--u))] lg:text-[length:calc(18*var(--u))] lg:leading-[calc(27*var(--u))]"
-                      style={{ color: body_color }}
+                      className="mt-2.5 text-justify font-['Poppins'] text-[14px] leading-[1.45] lg:mt-[calc(14*var(--u))] lg:text-[length:calc(16*var(--u))] lg:leading-[calc(24*var(--u))]"
+                      style={{ color: "var(--color-primary-brown-dark, #AF4B1B)" }}
                     >
                       {item.deskripsi_elemen}
                     </p>
@@ -171,15 +160,6 @@ export default function FilosofiLogoSection({ data }: { data: Departemen }) {
           ))}
         </div>
 
-        {/* Gelombang bawah: di aliran setelah kartu, jadi tidak menabrak kartu */}
-        <div
-          aria-hidden
-          className="pointer-events-none relative z-0 mt-12 h-[260px] w-full lg:mt-[calc(60*var(--u))] lg:h-[calc(263*var(--u))]"
-        >
-          <div className="absolute inset-x-0 bottom-0">
-            <WaveDivider />
-          </div>
-        </div>
       </div>
     </section>
   );
